@@ -4,7 +4,8 @@
 import base64, io, re, pathlib, sys
 from PIL import Image
 
-ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent / 'sansu-mori'
+project = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else project if (project / 'index.html').exists() else project / 'sansu-mori'
 SRC = ROOT / 'index.html'
 OUT = ROOT / '算数の森-Canva向け版.html'
 BASE = 'https://sunny-lotus.github.io/sansu-mori/'
