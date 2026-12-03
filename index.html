@@ -152,6 +152,23 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .methods .ansrow{flex-direction:column;align-items:stretch;gap:8px}
 .methods .ansrow .lbl{min-width:0}
 .methods .ansrow input{width:100%}
+/* 分数の 森 */
+.fx{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;font-size:.82em}
+.fx b{font-weight:inherit;padding:0 3px}.fx b:first-child{border-bottom:2px solid currentColor}
+.fw{margin-left:2px}
+.fexp{font-family:"Klee One",serif;font-weight:600}
+.fbig{font-size:36px;margin:4px 0 8px}
+.fans{align-items:center}
+.ansrow input.fin{width:2.4em;padding:2px 6px;text-align:center}
+.fbox{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.fbox i{display:block;align-self:stretch;border-top:3px solid var(--ink)}
+.fbox b{font-family:"Klee One",serif;font-size:28px;font-weight:600}
+.fcol{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.fcol small{font-size:13px}
+.fnote{font-size:13px;margin:8px 0 0}
+.ftape{display:block;width:100%;max-width:640px;height:auto;touch-action:manipulation;user-select:none}
+.fline .ftape{max-width:680px}
+.fmsg{margin:4px 0 0;font-size:20px}
 .tool{margin-top:16px;padding-top:16px;border-top:2px dashed var(--line)}
 .tool h4{margin:0 0 8px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tool h4 button{font-size:13px;padding:2px 12px;border-radius:999px}
@@ -328,11 +345,30 @@ const M_INTRO = [
   [["hana", "happy", "いよいよ 池の おく！ 花だんの 広さを はかろう。"], ["niji", "normal", "1辺が 1mの 正方形の 広さが 1m²（1平方メートル）。長さが m なら、面積は m² で 答えるよ。"], ["hana", "idea", "考え方は cm² と 同じ。切り方の 道具も 使えるよ。"]],
 ];
 
+/* ================= 分数の 森（問題は 仮。先生チェックは まだ：仕様書/算数の森_分数の森_問題一覧.csv） ================= */
+// x・y は [整数, 分子]。分母は d
+const F_CAMPS = [
+  { name: "1より 大きい 分数", mat: "konomi", qs: [{ d: 4, k: 5 }, { d: 3, k: 7 }, { d: 5, k: 8 }, { d: 4, k: 10 }, { d: 6, k: 11 }, { d: 3, k: 6 }] },
+  { name: "仮分数と 帯分数", mat: "konomi", qs: [{ t: "k2t", w: 0, n: 11, d: 4 }, { t: "t2k", w: 2, n: 3, d: 5 }, { t: "k2t", w: 0, n: 17, d: 6 }, { t: "t2k", w: 1, n: 4, d: 7 }, { t: "k2t", w: 0, n: 15, d: 5 }, { t: "t2k", w: 3, n: 2, d: 3 }] },
+  { name: "大きさの 等しい 分数", mat: "konomi", qs: [{ a: 1, b: 2, c: 4 }, { a: 1, b: 3, c: 6 }, { a: 2, b: 3, c: 6 }, { a: 1, b: 2, c: 8 }, { a: 3, b: 4, c: 8 }, { a: 2, b: 5, c: 10 }] },
+  { name: "たし算", mat: "konomi", qs: [{ x: [0, 5], y: [0, 7], d: 8 }, { x: [2, 4], y: [0, 7], d: 9 }, { x: [1, 3], y: [2, 4], d: 5 }, { x: [3, 3], y: [0, 7], d: 6 }, { x: [1, 2], y: [2, 3], d: 4 }, { x: [2, 5], y: [1, 6], d: 7 }] },
+  { name: "ひき算", mat: "konomi", qs: [{ x: [3, 0], y: [0, 2], d: 3 }, { x: [2, 1], y: [0, 5], d: 7 }, { x: [3, 3], y: [0, 7], d: 8 }, { x: [4, 0], y: [1, 2], d: 5 }, { x: [2, 1], y: [0, 3], d: 4 }, { x: [3, 2], y: [1, 5], d: 6 }] },
+];
+const F_INTRO = [
+  [["hana", "happy", "分数の 森へ ようこそ！"], ["niji", "normal", "1を 同じ 大きさに 分けた 1つ分を 「分の1」と いうよ。1を 4つに 分けたら 1つ分は 4分の1。"], ["hana", "idea", "下の テープを タップすると、0から ぬれるよ。↑の ところまで ぬってみよう！"]],
+  [["niji", "normal", "分子が 分母と 同じか 大きい 分数を 仮分数、整数と 分数を あわせた 分数を 帯分数と いうよ。"], ["hana", "idea", "下の テープで 「1に まとめる」「1を ばらす」を ためしてみて！"]],
+  [["hana", "happy", "テープを 折ると、分け方は かわるのに、ぬった ところの 長さは かわらないんだって！"], ["niji", "normal", "下の 「折る」を おしてみよう。ぬった ところの 数は どう かわるかな？"]],
+  [["niji", "normal", "分数の たし算は、1/□ が いくつ分 あるかを たすよ。"], ["hana", "idea", "下の 「つなぐ」で 2本の テープを つないでみよう。はみ出した ところは 「1に まとめる」！"]],
+  [["hana", "happy", "いよいよ 森の おく！ ひき算だよ。"], ["niji", "normal", "分数の ところが ひけない ときは、整数の 1を ばらすと ひけるように なるよ。"], ["hana", "idea", "下の テープで 「1を ばらす」と 「ひく」を ためしてみよう。"]],
+];
+
 const paintedCampImg = (name) => `https://sunny-lotus.github.io/sansu-mori/common/img/camp/painted/${name}.png`;
 // きちょうな 素材の 仮の 絵（先生の 絵が できたら 入れかえる）
 const RARE_ART = (() => {
   const W = (vb, body) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"><g stroke="#5a3b22" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`);
   return {
+    "mat-konomi": W("0 0 120 120", `<path d="M60 30 Q24 34 24 70 Q26 106 60 108 Q94 106 96 70 Q96 34 60 30Z" fill="#a8672f"/><path d="M60 36 Q50 70 60 104" fill="none" stroke-width="3"/><path d="M60 30 Q62 16 72 10" fill="none"/><path d="M68 16 Q92 4 104 20 Q86 30 68 16Z" fill="#7cb342"/><path d="M40 56 Q38 72 44 84" fill="none" stroke="#e8b98a" stroke-width="6"/>`),
+    "rare-kinnomi": W("0 0 120 120", `<path d="M60 30 Q24 34 24 70 Q26 106 60 108 Q94 106 96 70 Q96 34 60 30Z" fill="#f2c230"/><path d="M60 36 Q50 70 60 104" fill="none" stroke-width="3"/><path d="M60 30 Q62 16 72 10" fill="none"/><path d="M68 16 Q92 4 104 20 Q86 30 68 16Z" fill="#9ccc65"/><path d="M40 56 Q38 72 44 84" fill="none" stroke="#fff6c8" stroke-width="7"/><path d="M100 64 L104 76 L116 80 L104 84 L100 96 L96 84 L84 80 L96 76Z" fill="#fff3a0" stroke-width="3"/>`),
     "rare-kira": W("0 0 120 120", `<path d="M30 52 Q30 104 60 112 Q90 104 90 52Z" fill="#f2c230"/><path d="M22 52 Q24 26 60 24 Q96 26 98 52Z" fill="#c98a1a"/><path d="M60 24 V10" fill="none"/><path d="M44 64 Q42 84 52 96" fill="none" stroke="#fff6c8" stroke-width="7"/><path d="M100 70 L104 82 L116 86 L104 90 L100 102 L96 90 L84 86 L96 82Z" fill="#fff3a0" stroke-width="3"/><path d="M14 80 L17 88 L25 91 L17 94 L14 102 L11 94 L3 91 L11 88Z" fill="#fff3a0" stroke-width="3"/>`),
     "rare-shinju": W("0 0 120 110", `<path d="M10 70 Q14 102 60 104 Q106 102 110 70Z" fill="#f6c9c0"/><path d="M30 76 Q32 92 38 98 M60 76 V100 M90 76 Q88 92 82 98" fill="none" stroke-width="3"/><circle cx="60" cy="48" r="30" fill="#f7f1fa"/><path d="M44 36 Q50 28 60 28" fill="none" stroke="#ffffff" stroke-width="7"/><path d="M98 14 L101 23 L110 26 L101 29 L98 38 L95 29 L86 26 L95 23Z" fill="#fff3a0" stroke-width="3"/>`),
   };
@@ -348,12 +384,14 @@ const MATS = [
   { key: "maki", name: "まき", img: "https://sunny-lotus.github.io/sansu-mori/common/img/camp/mat-maki.png" },
   { key: "tane", name: "花のたね", img: "https://sunny-lotus.github.io/sansu-mori/common/img/camp/mat-tane.png" },
   { key: "ishi", name: "石", img: paintedCampImg("mat-ishi") },
+  { key: "konomi", name: "木の実", img: RARE_ART["mat-konomi"] },
 ];
 // きちょうな 素材：場所ごとに 1つ。ときどき 出て、おいた ものの 色を かえられる（花畑・秋の森の ぶんは、場所を 作る ときに たす）
 // colors は [記号, 名前, 見本の 色, いまの 絵に かける フィルター]
 const RARES = [
   { key: "kira", name: "きらきらどんぐり", area: "gaisu", img: RARE_ART["rare-kira"], colors: [["g", "金色", "#e8b400", "sepia(1) saturate(2.4) hue-rotate(6deg) brightness(1.06)"], ["o", "オレンジ", "#f08a24", "sepia(1) saturate(3.4) hue-rotate(-16deg) brightness(1.02)"], ["r", "赤", "#d9412b", "sepia(1) saturate(4.5) hue-rotate(-44deg) brightness(.92)"]] },
   { key: "shinju", name: "しんじゅ", area: "menseki", img: RARE_ART["rare-shinju"], colors: [["b", "水色", "#5ab8e6", "sepia(1) saturate(2.6) hue-rotate(160deg) brightness(1.05)"], ["p", "むらさき", "#9a6bd0", "sepia(1) saturate(2.2) hue-rotate(228deg) brightness(.98)"], ["k", "ピンク", "#ef86b4", "sepia(1) saturate(2.8) hue-rotate(290deg) brightness(1.08)"]] },
+  { key: "kinnomi", name: "きんの 木の実", area: "bunsu", img: RARE_ART["rare-kinnomi"], colors: [["w", "わかば色", "#8cc63f", "sepia(1) saturate(2.5) hue-rotate(40deg) brightness(1.02)"], ["c", "くり色", "#8b5a2b", "sepia(1) saturate(1.6) hue-rotate(-20deg) brightness(.8)"], ["n", "よぞら色", "#3b5bab", "sepia(1) saturate(2.4) hue-rotate(190deg) brightness(.85)"]] },
 ];
 const RARE_RATE = 1 / 8; // 1問 おわるごとに 出る わりあい（まちがいや ヒントに かんけい なく 同じ）
 const rareOf = (k) => RARES.find((r) => r.key === k);
@@ -406,7 +444,7 @@ const num = (s) => { s = String(s || "").replace(/[０-９]/g, (c) => String.fro
 
 /* ================= ほぞん（この端末だけ。べつの端末へは QR） ================= */
 const KEY = "sansu-mori-v1";
-function blank() { return { cleared: [false, false, false, false, false], mats: { donguri: 0, maki: 0, tane: 0, ishi: 0 }, area: { menseki: [false, false, false, false, false] }, rare: { kira: 0, shinju: 0 }, col: {}, lv: {}, pos: {} }; }
+function blank() { return { cleared: [false, false, false, false, false], mats: { donguri: 0, maki: 0, tane: 0, ishi: 0, konomi: 0 }, area: { menseki: [false, false, false, false, false], bunsu: [false, false, false, false, false] }, rare: { kira: 0, shinju: 0, kinnomi: 0 }, col: {}, lv: {}, pos: {} }; }
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.cleared)) return Object.assign(blank(), s); } catch (e) {}
   const b = blank();
@@ -415,13 +453,14 @@ function load() {
   return b;
 }
 // 前の きろくに ない 材料や 場所を おぎなう
-function fixProg(p) { p.mats = Object.assign({ donguri: 0, maki: 0, tane: 0, ishi: 0 }, p.mats); p.area = Object.assign({ menseki: [false, false, false, false, false] }, p.area); p.rare = Object.assign({ kira: 0, shinju: 0 }, p.rare); p.col = p.col || {}; return p; }
+function fixProg(p) { p.mats = Object.assign({ donguri: 0, maki: 0, tane: 0, ishi: 0, konomi: 0 }, p.mats); p.area = Object.assign({ menseki: [false, false, false, false, false], bunsu: [false, false, false, false, false] }, p.area); p.rare = Object.assign({ kira: 0, shinju: 0, kinnomi: 0 }, p.rare); p.col = p.col || {}; return p; }
 let prog = fixProg(load());
 function save() { try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) {} }
 // 学ぶ 場所。がい数の 森の きろくは 前と 同じ prog.cleared、ほかは prog.area に のこす
 const AREAS = {
   gaisu: { name: "がい数の 森", img: "https://sunny-lotus.github.io/sansu-mori/common/img/gaisu-mori.png", camps: CAMPS, intro: INTRO, fns: [camp1, camp2, camp3, camp4, camp5], end: "森の おく" },
   menseki: { name: "面積の 池", img: "https://sunny-lotus.github.io/sansu-mori/common/img/spot-ike.png", camps: M_CAMPS, intro: M_INTRO, fns: [m1, m2, m3, m4, m4], end: "池の おく" },
+  bunsu: { name: "分数の 森", img: "https://sunny-lotus.github.io/sansu-mori/common/img/spot-aki.png", camps: F_CAMPS, intro: F_INTRO, fns: [f1, f2, f3, f4, f5], end: "森の おく" },
 };
 let area = "gaisu";
 const A = () => AREAS[area];
@@ -429,10 +468,10 @@ const clr = (a) => (a || area) === "gaisu" ? prog.cleared : prog.area[a || area]
 const nowCamp = () => { const i = clr().indexOf(false); return i < 0 ? 4 : i; };
 const stateOf = (i) => clr()[i] ? "done" : i === nowCamp() ? "now" : "todo";
 // QR に 入れる 中身：続きの データだけ（名前などは 入れない）
-function packSave() { return btoa(unescape(encodeURIComponent(JSON.stringify({ c: prog.cleared.map((x) => x ? 1 : 0).join(""), m: [prog.mats.donguri, prog.mats.maki, prog.mats.tane, prog.mats.ishi], a: prog.area.menseki.map((x) => x ? 1 : 0).join(""), r: RARES.map((x) => prog.rare[x.key] || 0), k: Object.fromEntries(Object.entries(prog.col).map(([k, v]) => [k, (v.c || "0") + v.u])), l: prog.lv, p: prog.pos })))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function packSave() { return btoa(unescape(encodeURIComponent(JSON.stringify({ c: prog.cleared.map((x) => x ? 1 : 0).join(""), m: [prog.mats.donguri, prog.mats.maki, prog.mats.tane, prog.mats.ishi, prog.mats.konomi || 0], a: prog.area.menseki.map((x) => x ? 1 : 0).join(""), f: (prog.area.bunsu || []).map((x) => x ? 1 : 0).join(""), r: RARES.map((x) => prog.rare[x.key] || 0), k: Object.fromEntries(Object.entries(prog.col).map(([k, v]) => [k, (v.c || "0") + v.u])), l: prog.lv, p: prog.pos })))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 function unpackSave(s) {
   const o = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))));
-  return { cleared: o.c.split("").map((x) => x === "1"), mats: { donguri: o.m[0] | 0, maki: o.m[1] | 0, tane: o.m[2] | 0, ishi: o.m[3] | 0 }, area: { menseki: (o.a || "00000").split("").map((x) => x === "1") }, rare: Object.fromEntries(RARES.map((x, i) => [x.key, (o.r || [])[i] | 0])), col: Object.fromEntries(Object.entries(o.k || {}).map(([k, v]) => [k, { c: v[0] === "0" ? "" : v[0], u: v.slice(1) }])), lv: o.l || {}, pos: o.p || {} };
+  return { cleared: o.c.split("").map((x) => x === "1"), mats: { donguri: o.m[0] | 0, maki: o.m[1] | 0, tane: o.m[2] | 0, ishi: o.m[3] | 0, konomi: o.m[4] | 0 }, area: { menseki: (o.a || "00000").split("").map((x) => x === "1"), bunsu: (o.f || "00000").split("").map((x) => x === "1") }, rare: Object.fromEntries(RARES.map((x, i) => [x.key, (o.r || [])[i] | 0])), col: Object.fromEntries(Object.entries(o.k || {}).map(([k, v]) => [k, { c: v[0] === "0" ? "" : v[0], u: v.slice(1) }])), lv: o.l || {}, pos: o.p || {} };
 }
 
 /* ================= 画面の じょうたい ================= */
@@ -466,14 +505,15 @@ function gainRare(key) {
 function vForest() {
   const done = prog.cleared.filter(Boolean).length, any = Object.keys(prog.lv).length;
   const msg = !any && !done ? [["hana", "happy", "さんすうの森へ ようこそ！"], ["niji", "normal", "がい数の 森で 問題を といて、材料を もって かえろう。キャンプ場が すこしずつ 大きく なるよ。"]]
-    : [["hana", "happy", done === 5 ? "がい数の 森の おくまで 行ったね！ すごい！" : `がい数の 森は キャンプ ${done}／5。ゆっくりで いいよ。`], ["niji", "normal", !prog.area.menseki.some(Boolean) ? "あたらしく 「面積の 池」に 行けるように なったよ！ 石が もらえるんだ。" : any ? "キャンプ場も にぎやかに なってきたね。" : "材料が たまったら、キャンプ場で ものを つくってみよう。"]];
+    : [["hana", "happy", done === 5 ? "がい数の 森の おくまで 行ったね！ すごい！" : `がい数の 森は キャンプ ${done}／5。ゆっくりで いいよ。`], ["niji", "normal", !prog.area.bunsu.some(Boolean) ? "あたらしく 「分数の 森」に 行けるように なったよ！ 木の実が もらえるんだ。" : !prog.area.menseki.some(Boolean) ? "あたらしく 「面積の 池」に 行けるように なったよ！ 石が もらえるんだ。" : any ? "キャンプ場も にぎやかに なってきたね。" : "材料が たまったら、キャンプ場で ものを つくってみよう。"]];
   return `<header class="bar"><h1 class="k">さんすうの森</h1><span class="sp"></span>${matsHTML()}
       <button class="link" onclick="readQR()">QRを よみこむ</button><button class="link" onclick="location.href='https://sunny-lotus.github.io/manabi-portal/'">まなびひろばへ</button></header>
     <div class="forest" id="forest">
       <button class="spot" style="left:27%;top:96%" onclick="go('site')"><span class="mini">${boardHTML(true)}</span><span class="tag k">きみの キャンプ場</span></button>
       <button class="spot" style="left:76%;top:70%" onclick="area='gaisu';go('map')"><img class="mtn" src="https://sunny-lotus.github.io/sansu-mori/common/img/gaisu-mori.png" alt=""><span class="tag k">がい数の 森（キャンプ ${done}／5）</span></button>
       <button class="spot" style="left:13%;top:56%" onclick="area='menseki';go('map')"><span class="isle open"><img src="https://sunny-lotus.github.io/sansu-mori/common/img/spot-ike.png" alt=""></span><span class="tag k">面積の 池（キャンプ ${prog.area.menseki.filter(Boolean).length}／5）</span></button>
-      ${[["spot-hana", 33, 32], ["spot-aki", 62, 30]].map(([f, x, y]) =>
+      <button class="spot" style="left:62%;top:30%" onclick="area='bunsu';go('map')"><span class="isle open"><img src="https://sunny-lotus.github.io/sansu-mori/common/img/spot-aki.png" alt=""></span><span class="tag k">分数の 森（キャンプ ${prog.area.bunsu.filter(Boolean).length}／5）</span></button>
+      ${[["spot-hana", 33, 32]].map(([f, x, y]) =>
         `<button class="spot" style="left:${x}%;top:${y}%" disabled><span class="isle"><img src="https://sunny-lotus.github.io/sansu-mori/common/img/${f}.png" alt=""><b>？</b></span><span class="tag k">まだ ひみつの 場所</span></button>`).join("")}
       <div class="guide">${talkHTML(msg)}</div>
     </div>`;
@@ -961,6 +1001,204 @@ function m4(q) {
   return { card, tool, say: s };
 }
 
+/* ================= 分数の 森の キャンプ ================= */
+// 分数の 表し方（たての 分数）
+const fx = (n, d) => `<span class="fx"><b>${n}</b><b>${d}</b></span>`;
+const fm = (w, n, d) => (w ? `<span class="fw">${w}</span>` : "") + (n || !w ? fx(n, d) : "");
+const fNorm = (N, D) => { const w = Math.floor(N / D), n = N % D; return { w, n }; };
+const fShow = (N, D) => { const { w, n } = fNorm(N, D); return n ? fm(w, n, D) : `<span class="fw">${w}</span>`; };
+const fTot = (p, d) => p[0] * d + p[1];
+// 答えの らん。mode：any（帯分数でも 仮分数でも）・mixed（帯分数か 整数）・improper（仮分数）・num（分子だけ。分母は c）
+function fAnsHTML(mode, ansHTML, c) {
+  if (solved) return ansHTML ? `<div class="ansrow"><span class="k fexp" style="font-size:30px">${ansHTML}</span></div>` : "";
+  X.v = X.v || {};
+  const inp = (id, label) => `<input id="${id}" class="fin" inputmode="numeric" autocomplete="off" aria-label="${label}" value="${X.v[id] || ""}" oninput="X.v[this.id]=this.value" onkeydown="if(event.key==='Enter')fCheck()">`;
+  const whole = mode === "any" || mode === "mixed" ? `<span class="fcol">${inp("fw", "整数")}<small>整数</small></span>` : "";
+  const box = mode === "num" ? `<span class="fbox">${inp("fn", "分子")}<i></i><b class="k">${c}</b></span>`
+    : `<span class="fbox">${inp("fn", "分子")}<i></i>${inp("fd", "分母")}</span><span class="fcol"><small>分子</small><small style="margin-top:28px">分母</small></span>`;
+  return `<div class="ansrow fans">${whole}${box}<button class="dark" onclick="fCheck()">こたえる</button></div>
+    ${mode === "any" ? `<p class="fnote">帯分数でも 仮分数でも いいよ。整数が ない ときは 整数の らんは 空けておこう。</p>` : mode === "mixed" ? `<p class="fnote">分数の ところが ない ときは、整数だけ 入れよう。</p>` : ""}`;
+}
+function fRead() { const g = (id) => { const e = $(id); return e ? num(e.value) : null; }; return { w: g("fw"), n: g("fn"), d: g("fd") }; }
+// 入れた 答えを 「分子／分母」に（たりなければ null）
+function fVal(a) {
+  if (a.n == null && a.d == null) return a.w != null ? { N: a.w, D: 1, int: true } : null;
+  if (a.n == null || !a.d) return null;
+  return { N: (a.w || 0) * a.d + a.n, D: a.d };
+}
+const fEq = (v, N, D) => v && v.N * D === N * v.D;
+// それぞれの キャンプの 答えあわせ（true／null＝まだ 入っていない／まちがいの わけ）
+const F_RULE = [
+  (q, a) => { const v = fVal(a); if (!v) return null; if (fEq(v, q.k, q.d)) return true; return a.d && a.d !== q.d ? "den" : "num"; },
+  (q, a) => {
+    const v = fVal(a); if (!v) return null; const N = q.w * q.d + q.n;
+    if (!fEq(v, N, q.d)) return "val";
+    if (q.t === "k2t") { if (!v.int && !(a.w > 0) && N >= q.d) return "form"; if (a.n != null && a.d && a.n >= a.d) return "carry"; return true; }
+    return a.w > 0 || v.int ? "form" : true;
+  },
+  (q, a) => { if (a.n == null) return null; return a.n * q.b === q.a * q.c ? true : "val"; },
+  (q, a) => {
+    const v = fVal(a); if (!v) return null; const N = fTot(q.x, q.d) + fTot(q.y, q.d);
+    if (a.d === 2 * q.d) return "den2";
+    if (!fEq(v, N, q.d)) return "val";
+    return a.w > 0 && a.n != null && a.d && a.n >= a.d ? "carry" : true;
+  },
+  (q, a) => {
+    const v = fVal(a); if (!v) return null; const N = fTot(q.x, q.d) - fTot(q.y, q.d);
+    if (!fEq(v, N, q.d)) return a.n === Math.abs(q.x[1] - q.y[1]) && q.x[1] < q.y[1] ? "swap" : "val";
+    return a.w > 0 && a.n != null && a.d && a.n >= a.d ? "carry" : true;
+  },
+];
+function fCheck() {
+  const q = F_CAMPS[ci].qs[qi], a = fRead(), r = F_RULE[ci](q, a);
+  if (r === null) return;
+  if (r === true) { solved = true; X.why = null; render(); } else { X.why = r; wrong(a); }
+}
+
+// テープ（1を d こに 分けた ますが units こ ならぶ）。fill(i) で ますの 色、whole(u) が true の ときは その 1を ひとまとまりに かく
+function tapeSVG(id, units, d, fill, o = {}) {
+  const W = 640, x0 = 24, U = (W - 48) / units, cw = U / d, h = o.h || 46, y0 = o.y || 12;
+  let g = "";
+  for (let u = 0; u < units; u++) {
+    if (o.whole && o.whole(u)) {
+      g += `<rect x="${x0 + u * U}" y="${y0}" width="${U}" height="${h}" fill="${o.wholeFill || "#9fd38a"}" stroke="#2b2118" stroke-width="1"/><text x="${x0 + u * U + U / 2}" y="${y0 + h / 2 + 8}" text-anchor="middle" font-size="22" font-weight="700" fill="#2b2118" font-family="Klee One" pointer-events="none">1</text>`;
+      continue;
+    }
+    for (let j = 0; j < d; j++) {
+      const i = u * d + j, f = fill(i);
+      g += `<rect data-i="${i}" x="${x0 + i * cw}" y="${y0}" width="${cw}" height="${h}" fill="${f || "#fff"}" stroke="#2b2118" stroke-width="1"/>`;
+      if (o.cross && o.cross(i)) g += `<path d="M${x0 + i * cw + 4} ${y0 + 6}L${x0 + (i + 1) * cw - 4} ${y0 + h - 6}M${x0 + (i + 1) * cw - 4} ${y0 + 6}L${x0 + i * cw + 4} ${y0 + h - 6}" stroke="#d9483b" stroke-width="3" pointer-events="none"/>`;
+      if (o.num && o.num(i)) g += `<text x="${x0 + (i + .5) * cw}" y="${y0 + h / 2 + 6}" text-anchor="middle" font-size="${cw < 22 ? 12 : 16}" font-weight="700" fill="#2b2118" font-family="BIZ UDPGothic" pointer-events="none">${o.num(i)}</text>`;
+    }
+  }
+  for (let u = 0; u <= units; u++) g += `<path d="M${x0 + u * U} ${y0 - 8}V${y0 + h + 8}" stroke="#2b2118" stroke-width="3"/>` + (o.nums === false ? "" : `<text x="${x0 + u * U}" y="${y0 + h + 30}" text-anchor="middle" font-size="18" font-weight="700" fill="#2b2118" font-family="Klee One">${u}</text>`);
+  if (o.line != null) g += `<path d="M${x0 + o.line * U} ${y0 - 10}V${y0 + h + 10}" stroke="#d9483b" stroke-width="3" stroke-dasharray="7 5"/>`;
+  const H = y0 + h + (o.nums === false ? 12 : 38);
+  return `<svg id="${id}" class="ftape" viewBox="0 0 ${W} ${H}" ${o.tap ? `onclick="${o.tap}(event)" style="cursor:pointer"` : ""} aria-label="${o.label || "分数の テープ"}">${g}</svg>`;
+}
+const tapI = (e) => { const t = e.target.closest && e.target.closest("[data-i]"); return t ? +t.dataset.i : null; };
+const fSay = (lines) => lines; // そのまま
+const C_A = "#f6c58a", C_B = "#9cc9ef", C_W = "#9fd38a";
+
+/* ---------- ①：1より 大きい 分数 ---------- */
+function f1(q) {
+  const { d, k } = q, units = 3, lvl = Math.min(miss, 3);
+  if (X.k == null) X.k = 0;
+  const kk = solved || lvl >= 3 ? k : X.k;
+  // 数直線
+  const W = 640, x0 = 24, U = (W - 48) / units, cw = U / d, y = 62;
+  let g = `<path d="M${x0} ${y}H${x0 + units * U + 10}" stroke="#2b2118" stroke-width="3"/>`;
+  for (let i = 0; i <= units * d; i++) {
+    const X0 = x0 + i * cw, big = i % d === 0;
+    g += `<path d="M${X0} ${y - (big ? 14 : 8)}V${y + (big ? 14 : 8)}" stroke="#2b2118" stroke-width="${big ? 3 : 2}"/>`;
+    if (big) g += `<text x="${X0}" y="${y + 38}" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2118" font-family="Klee One">${i / d}</text>`;
+    if ((lvl >= 2 || solved) && i > 0 && i <= k) g += `<text x="${X0}" y="${y - 20}" text-anchor="middle" font-size="${cw < 24 ? 11 : 14}" font-weight="700" fill="#c47f00" font-family="BIZ UDPGothic">${i}</text>`;
+  }
+  const ax = x0 + k * cw;
+  g += `<path d="M${ax} ${y - 52}V${y - (lvl >= 2 || solved ? 36 : 18)}" stroke="#d9483b" stroke-width="4"/><path d="M${ax - 9} ${y - (lvl >= 2 || solved ? 46 : 28)}L${ax} ${y - (lvl >= 2 || solved ? 34 : 16)}L${ax + 9} ${y - (lvl >= 2 || solved ? 46 : 28)}" fill="none" stroke="#d9483b" stroke-width="4"/>`;
+  const line = `<svg class="ftape" viewBox="0 0 ${W} ${y + 48}" aria-label="0から3までの 数直線。1を ${d}等分">${g}</svg>`;
+  const card = `<h3 class="k">↓の めもりは いくつかな？ 仮分数で 答えよう。</h3><div class="fline">${line}</div>${fAnsHTML("improper", fx(k, d) + (k % d === 0 ? `（${k / d}）` : ""))}`;
+  const tool = `<h4>テープを タップすると、0から そこまで ぬれるよ <button onclick="X.k=0;render()">けす</button></h4>
+    ${tapeSVG("ft1", units, d, (i) => (i < kk ? C_A : null), { tap: solved ? "" : "f1Tap", label: "テープ。タップした ところまで ぬれる" })}
+    <p class="k fmsg">${kk ? `${fx(1, d)} が ${kk}こ 分` : `1めもりは、1を ${d}こに 分けた 1つ分だよ。`}</p>`;
+  let s;
+  if (solved) s = [say("hana", "happy", `せいかい！ ${fx(k, d)} だね。`), say("niji", "normal", `${fx(1, d)} の ${k}こ 分。${k >= d ? "分子が 分母より 大きいから、1より 大きいね。" : ""}`)];
+  else if (lvl === 0) s = [say("hana", "normal", `↓の ところまで、${fx(1, d)} が いくつ 分 あるかな？`), say("niji", "normal", "下の テープを ↓の ところまで ぬって、ためしても いいよ。")];
+  else if (lvl === 1) s = [say("hana", "think", X.why === "den" ? "分母は、1を いくつに 分けたか だよ。" : "分母は あってるよ！ 分子を もう一度 数えよう。", 1), say("niji", "normal", X.why === "den" ? "0から 1までの 間が、いくつに 分かれて いるか 数えてみよう。" : `0から ↓まで、めもりを いくつ すすんだかな？`, 1)];
+  else if (lvl === 2) s = [say("niji", "idea", "めもりに 番号を つけたよ。", 1), say("hana", "normal", "↓の ところの 番号が、分子に なるね！", 1)];
+  else s = [say("niji", "idea", `いっしょに テープを ↓まで ぬったよ。${fx(1, d)} が いくつ分 あるかな？`, 1), say("hana", "happy", `その 数を 分子に、${d}を 分母に 入れてみよう！`, 1)];
+  return { card, tool, say: s };
+}
+function f1Tap(e) { const i = tapI(e); if (i == null || solved) return; X.k = X.k === i + 1 ? i : i + 1; render(); }
+
+/* ---------- ②：仮分数と 帯分数 ---------- */
+function f2(q) {
+  const { t, d } = q, N = q.w * d + q.n, units = Math.ceil(N / d), lvl = Math.min(miss, 3), k2t = t === "k2t", W0 = Math.floor(N / d), R = N % d;
+  if (X.g == null) X.g = !k2t; // 仮分数は ばらばら、帯分数は まとまりから はじめる
+  const g = solved || lvl >= 2 ? k2t : X.g, nums = X.nums || lvl >= 2;
+  const ask = k2t ? `${fx(N, d)} を 帯分数${R ? "" : "か 整数"}に なおそう。` : `${fm(q.w, q.n, d)} を 仮分数に なおそう。`;
+  const ans = k2t ? fShow(N, d) : fx(N, d);
+  const card = `<h3 class="k fexp">${ask}</h3>${fAnsHTML(k2t ? "mixed" : "improper", ans)}`;
+  const tool = `<h4>テープで たしかめよう
+      <button onclick="X.g=true;render()">1に まとめる</button><button onclick="X.g=false;render()">1を ばらす</button><button onclick="X.nums=!X.nums;render()">${X.nums ? "番号を けす" : "番号を つける"}</button></h4>
+    ${tapeSVG("ft2", units, d, (i) => (i < N ? C_A : null), { whole: (u) => g && (u + 1) * d <= N, wholeFill: C_W, num: nums && !g ? (i) => (i < N ? i + 1 : "") : null, label: "テープ" })}
+    <p class="k fmsg">${lvl >= 2 || solved ? (g ? `1が ${W0}こ と、${fx(1, d)} が ${R}こ` : `${fx(1, d)} が ${N}こ`) : g ? "みどりの まとまりが 1だよ。" : `1つの ますが ${fx(1, d)} だよ。`}</p>`;
+  let s;
+  if (solved) s = [say("hana", "happy", `せいかい！ ${fx(N, d)} ＝ ${fShow(N, d)}`), say("niji", "normal", `${fx(d, d)} で 1。${k2t ? `${d}こずつ まとめると わかるね。` : `1を ばらすと ${fx(1, d)} が ${d}こ ずつ だね。`}`)];
+  else if (lvl === 0) s = [say("hana", "normal", "答えを 入れてみよう。"), say("niji", "normal", `下の テープで ${k2t ? "「1に まとめる」" : "「1を ばらす」"}を ためしても いいよ。`)];
+  else if (lvl === 1) s = [say("hana", "think", X.why === "form" ? (k2t ? "それは 仮分数の ままだよ。整数と 分数を あわせた 形に しよう。" : "それは 帯分数の 形だよ。整数を ばらして、分数だけに しよう。") : X.why === "carry" ? "分子が 分母より 大きいよ。まだ 1に まとめられるね。" : `${fx(d, d)} で 1 だったね。`, 1), say("niji", "normal", k2t ? `${fx(N, d)} の 中に、1が いくつ あるかな？` : `1は ${fx(1, d)} が ${d}こ。${q.w}こ 分だと いくつかな？`, 1)];
+  else if (lvl === 2) s = [say("niji", "idea", k2t ? `テープを ${d}こずつ 1に まとめたよ。` : "テープを ばらして 番号を つけたよ。", 1), say("hana", "normal", k2t ? "みどりの 1が いくつと、のこりが いくつ かな？" : "いちばん 大きい 番号が 分子だね！", 1)];
+  else s = [say("niji", "idea", k2t ? `いっしょに やろう。${N}こを ${d}こずつ 分けると、${N} ÷ ${d}。みどりの まとまりの 数が 整数、のこりの 数が 分子だよ。` : `いっしょに やろう。${d} × ${q.w} で 1の 分の ますの 数。それに ${q.n} を たすと…`, 1), say("hana", "happy", "下の テープを 数えて、入れてみよう！", 1)];
+  return { card, tool, say: s };
+}
+
+/* ---------- ③：大きさの 等しい 分数 ---------- */
+function f3(q) {
+  const { a, b, c } = q, lvl = Math.min(miss, 3), need = Math.round(Math.log2(c / b)), ansN = a * c / b;
+  if (X.f == null) X.f = 0;
+  const f = solved || lvl >= 2 ? need : Math.min(X.f, 4), dd = b * 2 ** f, colored = a * 2 ** f;
+  const card = `<h3 class="k">□に 入る 数は いくつかな？</h3><div class="fexp fbig">${fx(a, b)} ＝ ${solved ? fx(ansN, c) : fx("□", c)}</div>${fAnsHTML("num", "", c)}`;
+  const tool = `<h4>テープを 半分に 折ると、分け方が 2ばいに なるよ
+      <button onclick="X.f=Math.min(4,X.f+1);render()">折る</button><button onclick="X.f=0;render()">もとに もどす</button></h4>
+    ${tapeSVG("ft3a", 1, b, (i) => (i < a ? C_B : null), { h: 28, nums: false, label: `${b}等分の テープ` })}
+    ${tapeSVG("ft3", 1, dd, (i) => (i < colored ? C_A : null), { num: lvl >= 3 || solved ? (i) => (i < colored ? i + 1 : "") : null, line: lvl >= 2 || solved ? a / b : null, label: "折った テープ" })}
+    <p class="k fmsg">${f ? `${f}回 折って、${dd}等分に なったよ。${dd === c ? "　分母と 同じ！" : ""}` : "上と 同じ テープだよ。"}</p>`;
+  let s;
+  if (solved) s = [say("hana", "happy", `せいかい！ ${fx(a, b)} ＝ ${fx(ansN, c)}`), say("niji", "normal", "分け方が かわっても、ぬった ところの 長さは 同じ。だから 大きさが 等しいんだね。")];
+  else if (lvl === 0) s = [say("hana", "normal", "□に 入る 数を 入れてみよう。"), say("niji", "normal", `下の テープを 折って、${c}等分に してみよう。`)];
+  else if (lvl === 1) s = [say("hana", "think", "おしい！ ぬった ところの 長さを 見てみよう。", 1), say("niji", "normal", `${c}等分に なるまで 「折る」を おしてみて。ぬった ますは いくつに なったかな？`, 1)];
+  else if (lvl === 2) s = [say("niji", "idea", `${c}等分に なるまで 折ったよ。赤い 線が ${fx(a, b)} の ところ。`, 1), say("hana", "normal", "赤い 線までの ますを 数えよう！", 1)];
+  else s = [say("niji", "idea", "いっしょに ますに 番号を つけたよ。", 1), say("hana", "happy", "赤い 線の ところの 番号を、入れてみよう！", 1)];
+  return { card, tool, say: s };
+}
+
+/* ---------- ④：たし算 ---------- */
+function f4(q) {
+  const { x, y, d } = q, Nx = fTot(x, d), Ny = fTot(y, d), N = Nx + Ny, lvl = Math.min(miss, 3);
+  const units = Math.max(Math.ceil(N / d), 1);
+  if (X.s == null) X.s = 0;
+  const st = solved ? 2 : Math.max(X.s, lvl >= 3 ? 2 : lvl >= 2 ? 1 : 0);
+  const card = `<h3 class="k">計算 しよう。</h3><div class="fexp fbig">${fm(x[0], x[1], d)} ＋ ${fm(y[0], y[1], d)} ＝ ${solved ? fShow(N, d) : ""}</div>${fAnsHTML("any", "")}`;
+  let tapes;
+  if (st === 0) tapes = tapeSVG("ft4a", units, d, (i) => (i < Nx ? C_A : null), { whole: (u) => (u + 1) * d <= x[0] * d, wholeFill: C_A, h: 36, label: "1つ目の 数" }) + tapeSVG("ft4b", units, d, (i) => (i < Ny ? C_B : null), { whole: (u) => (u + 1) * d <= y[0] * d, wholeFill: C_B, h: 36, label: "2つ目の 数" });
+  else tapes = tapeSVG("ft4", units, d, (i) => (i < Nx ? C_A : i < N ? C_B : null), { whole: (u) => st === 2 && (u + 1) * d <= N, wholeFill: C_W, label: "つないだ テープ" });
+  const pn = x[1] + y[1];
+  const tool = `<h4>テープで たしかめよう
+      <button onclick="X.s=1;render()">つなぐ</button><button onclick="X.s=2;render()">1に まとめる</button><button onclick="X.s=0;render()">もとに もどす</button></h4>
+    ${tapes}
+    <p class="k fmsg">${st === 0 ? "オレンジと 水色の 2本の テープだよ。" : st === 1 ? (lvl >= 2 ? `整数は ${x[0]} ＋ ${y[0]}、分数は ${fx(x[1], d)} ＋ ${fx(y[1], d)} ＝ ${fx(pn, d)}` : "つないだよ。1より 長い ところは いくつ あるかな？") : "みどりが 1の まとまり だよ。"}</p>`;
+  let s;
+  if (solved) s = [say("hana", "happy", `せいかい！ ${fShow(N, d)}。`), say("niji", "normal", pn >= d ? `分子が ${d}を こえたから、1を くり上げたんだね。` : "ばっちり！")];
+  else if (lvl === 0) s = [say("hana", "normal", "答えを 入れてみよう。"), say("niji", "normal", "下の テープで、2本を つないでも いいよ。")];
+  else if (lvl === 1) s = [say("hana", "think", X.why === "den2" ? "分母まで たしちゃったかな？" : X.why === "carry" ? "あと ちょっと！ 分子が 分母より 大きく なって いるよ。" : "おしい！", 1), say("niji", "normal", X.why === "den2" ? `${fx(1, d)} が いくつ分かを たすから、分母は ${d}の まま だよ。` : X.why === "carry" ? `${fx(d, d)} を 1に まとめて、整数に 1 くり上げよう。` : "整数は 整数どうし、分数は 分数どうし たそう。", 1)];
+  else if (lvl === 2) s = [say("niji", "idea", "テープを つないだよ。整数と 分数に 分けて たしたよ。", 1), say("hana", "normal", pn >= d ? `${fx(pn, d)} は 1より 大きいね。1に まとめられるかな？` : "あわせると いくつかな？", 1)];
+  else s = [say("niji", "idea", `いっしょに 1に まとめたよ。みどりの 1が いくつと、のこりの ${fx(1, d)} が いくつ かな？`, 1), say("hana", "happy", "数えて、入れてみよう！", 1)];
+  return { card, tool, say: s };
+}
+
+/* ---------- ⑤：ひき算 ---------- */
+function f5(q) {
+  const { x, y, d } = q, Nx = fTot(x, d), Ny = fTot(y, d), N = Nx - Ny, lvl = Math.min(miss, 3), units = Math.max(Math.ceil(Nx / d), 1);
+  const needBreak = x[1] < y[1];
+  const br = solved || lvl >= 2 ? needBreak : !!X.b, took = solved || lvl >= 3 ? true : !!X.t;
+  const loose = x[1] + (br ? d : 0); // ばらばらの ますの 数
+  const wholes = x[0] - (br ? 1 : 0);
+  const can = loose >= y[1];
+  const cross = (i) => took && can && i >= Nx - Ny && i < Nx;
+  const card = `<h3 class="k">計算 しよう。</h3><div class="fexp fbig">${fm(x[0], x[1], d)} － ${fm(y[0], y[1], d)} ＝ ${solved ? fShow(N, d) : ""}</div>${fAnsHTML("any", "")}`;
+  const tool = `<h4>テープで たしかめよう
+      <button onclick="X.b=true;render()">1を ばらす</button><button onclick="X.t=true;render()">ひく</button><button onclick="X.b=false;X.t=false;render()">もとに もどす</button></h4>
+    ${tapeSVG("ft5", units, d, (i) => (i < Nx ? C_A : null), { whole: (u) => u < wholes && !(took && can && (u + 1) * d > Nx - Ny), wholeFill: C_A, cross, label: "ひかれる 数の テープ" })}
+    <p class="k fmsg">${X.t && !can && !br ? `${fx(x[1], d)} から ${fx(y[1], d)} は ひけないね。「1を ばらす」を おしてみよう。` : took && can ? `${fm(y[0], y[1], d)} 分に ×を つけたよ。のこりは いくつ かな？` : br ? `1を ばらして、${fx(1, d)} が ${loose}こ に なったよ。` : "まとまりが 1、ますが " + fx(1, d) + " だよ。"}</p>`;
+  let s;
+  if (solved) s = [say("hana", "happy", `せいかい！ ${fShow(N, d)}。`), say("niji", "normal", needBreak ? "1を ばらしたから ひけたんだね。" : "ばっちり！")];
+  else if (lvl === 0) s = [say("hana", "normal", "答えを 入れてみよう。"), say("niji", "normal", "下の テープで 「ひく」を ためしても いいよ。")];
+  else if (lvl === 1) s = [say("hana", "think", X.why === "swap" ? "分子を 大きい ほうから ひいちゃったかな？" : X.why === "carry" ? "あと ちょっと！ 分子が 分母より 大きいよ。" : "おしい！", 1), say("niji", "normal", X.why === "carry" ? `${fx(d, d)} を 1に まとめよう。` : needBreak ? `${fx(x[1], d)} から ${fx(y[1], d)} は ひけないね。整数の 1を ばらそう。` : "整数は 整数どうし、分数は 分数どうし ひこう。", 1)];
+  else if (lvl === 2) s = [say("niji", "idea", `いっしょに 1を ばらしたよ。${fm(x[0], x[1], d)} は ${fm(wholes, loose, d)} と 同じ。`, 1), say("hana", "normal", "これなら ひけるね！ 下の 「ひく」を おしてみよう。", 1)];
+  else s = [say("niji", "idea", "いっしょに ひいて、×を つけたよ。", 1), say("hana", "happy", `のこった まとまりの 1と、${fx(1, d)} の ますを 数えて、入れてみよう！`, 1)];
+  return { card, tool, say: s };
+}
+
 /* ================= キャンプ場 ================= */
 // 色かえ：いまの 絵に フィルターを かけて 色を かえる。きれいに 見えない ものは、あとで 先生の 色ちがいの 絵に する
 const colOf = (k) => (prog.col[k] && prog.col[k].c) || "";
@@ -1130,7 +1368,7 @@ function askLoad(code) {
   let data = null; try { data = unpackSave(code); } catch (e) {}
   if (!data) { showModal(`<h2 class="k">QRを 読めなかったよ</h2><p class="k">もう一度 読んでみてね。</p><div class="row"><button class="dark" onclick="closeModal()">とじる</button></div>`); return; }
   window.__load = data;
-  const camps = data.cleared.filter(Boolean).length + data.area.menseki.filter(Boolean).length;
+  const camps = data.cleared.filter(Boolean).length + data.area.menseki.filter(Boolean).length + (data.area.bunsu || []).filter(Boolean).length;
   showModal(`<div class="lions">${L("hana", "happy")}${L("niji", "normal")}</div><h2 class="k">つづきが 見つかったよ</h2>
     <p class="k">クリアした キャンプ ${camps}こ、つくった もの ${Object.keys(data.lv).length}こ。<br>この 端末で つづける？（いまの この端末の きろくは 上書きされるよ）</p>
     <div class="row"><button onclick="closeModal()">やめる</button><button class="dark" onclick="prog=fixProg(Object.assign(blank(),window.__load));save();closeModal();room='site';render()">つづける</button></div>`);
