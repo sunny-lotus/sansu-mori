@@ -597,6 +597,9 @@ function sideHTML(body) {
 }
 function wrong(v) { miss++; last = v; render(); }
 function nextQ() {
+  // 2回おし・おしっぱなしで 材料が ふえないように（とけた 問題 1つに 1回だけ）
+  if (!solved) return; solved = false;
+  if (document.activeElement) document.activeElement.blur();
   // 1問 おわるごとに 材料を もらえる（まちがえても、ヒントを つかっても もらえる）
   gain(A().camps[ci].mat, 1);
   // きちょうな 素材は ときどき 出る。キャンプを はじめて クリアした ときは かならず 1こ
@@ -1082,7 +1085,7 @@ document.addEventListener("pointerdown", (e) => {
 });
 
 /* ================= QR と おしらせ ================= */
-function showModal(html) { const m = $("modal"); m.innerHTML = `<div class="box">${html}</div>`; m.hidden = false; }
+function showModal(html) { if (document.activeElement) document.activeElement.blur(); const m = $("modal"); m.innerHTML = `<div class="box">${html}</div>`; m.hidden = false; }
 function closeModal() { if (typeof qrStop === "function") qrStop(); $("modal").hidden = true; }
 function showQR() {
   const url = "https://sunny-lotus.github.io/sansu-mori/#load=" + packSave();
@@ -1277,6 +1280,8 @@ function stopCampLionWave(node) {
 document.addEventListener('animationend', e => {
   if (e.animationName === 'camp-wave' && e.target.matches?.('#board .camp-lion')) stopCampLionWave(e.target);
 });
+// Enter の おしっぱなし（くりかえし入力）は つかわない
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) { e.preventDefault(); e.stopPropagation(); } }, true);
 document.addEventListener('keydown', e => {
   const node = e.target.closest?.('#board .camp-lion'), delta = {ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[e.key];
   if (!node || view !== 'site' || !delta) return;
