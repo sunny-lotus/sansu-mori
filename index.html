@@ -236,10 +236,10 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .modal .lions .lion{height:100%}
 .modal h2{font-size:28px;margin:8px 0}
 .modal p{font-size:16px;margin:0 0 16px}
-.modal .qr img{width:240px;height:240px;image-rendering:pixelated}
+.modal .qr img{width:min(360px,70vw);height:auto;aspect-ratio:1;image-rendering:pixelated}
 .modal .qrcam video{width:100%;max-width:320px;border:2px solid var(--ink);border-radius:var(--r);background:#000}
 .modal .btnlike{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:var(--r);padding:8px 16px;background:var(--white);font-weight:700;cursor:pointer}
-.modal .qr img.qrcard{width:240px;height:auto;image-rendering:auto}
+.modal .qr img.qrcard{width:min(360px,70vw);height:auto;aspect-ratio:auto;image-rendering:auto}
 .modal .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 .modal .colprev{display:flex;justify-content:center;height:120px;margin:4px 0 8px}
 .modal .colprev img{height:100%;width:auto;max-width:100%;object-fit:contain}
@@ -489,8 +489,50 @@ const clr = (a) => (a || area) === "gaisu" ? prog.cleared : prog.area[a || area]
 const nowCamp = () => { const i = clr().indexOf(false); return i < 0 ? 4 : i; };
 const stateOf = (i) => clr()[i] ? "done" : i === nowCamp() ? "now" : "todo";
 // QR に 入れる 中身：続きの データだけ（名前などは 入れない）
-function packSave() { return btoa(unescape(encodeURIComponent(JSON.stringify({ c: prog.cleared.map((x) => x ? 1 : 0).join(""), m: [prog.mats.donguri, prog.mats.maki, prog.mats.tane, prog.mats.ishi, prog.mats.konomi || 0], a: prog.area.menseki.map((x) => x ? 1 : 0).join(""), f: (prog.area.bunsu || []).map((x) => x ? 1 : 0).join(""), r: RARES.map((x) => prog.rare[x.key] || 0), k: Object.fromEntries(Object.entries(prog.col).map(([k, v]) => [k, (v.c || "0") + v.u])), l: prog.lv, p: prog.pos, d: prog.daily })))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+// 2026-12-04：QRが こまかすぎて 読めない子が 多かったので、みじかい 形（"2." で はじまる）に した。
+// 前の 形（JSON を base64 に したもの。"eyJ" で はじまる）の QRも、そのまま 読める。
+// QR_KEYS の 順番は かえない（前に 作った QRが ずれるため）。新しい ものは さいごに 足す。36こまで。
+const QR_KEYS = ["tent", "fire", "seat", "flower", "hammock", "lantern", "house", "treehouse", "swing", "nut-garland",
+  "t-nebukuro", "t-makura", "t-lamp", "t-ehon", "t-shikimono", "t-kago", "t-nut-lantern",
+  "h-table", "h-isu", "h-bed", "h-hondana", "h-danro", "h-mado", "h-ueki", "h-poster", "h-nut-basket",
+  "lion-hana", "lion-niji", "h-lion-hana", "h-lion-niji"];
+const b36 = (n) => Math.max(0, Math.round(n) || 0).toString(36);
+const pos2 = (v) => b36(Math.min(1295, Math.max(0, Math.round(v * 10)))).padStart(2, "0");
+function packSaveOld() { return btoa(unescape(encodeURIComponent(JSON.stringify({ c: prog.cleared.map((x) => x ? 1 : 0).join(""), m: [prog.mats.donguri, prog.mats.maki, prog.mats.tane, prog.mats.ishi, prog.mats.konomi || 0], a: prog.area.menseki.map((x) => x ? 1 : 0).join(""), f: (prog.area.bunsu || []).map((x) => x ? 1 : 0).join(""), r: RARES.map((x) => prog.rare[x.key] || 0), k: Object.fromEntries(Object.entries(prog.col).map(([k, v]) => [k, (v.c || "0") + v.u])), l: prog.lv, p: prog.pos, d: prog.daily })))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function packSave() {
+  const keys = new Set([...Object.keys(prog.lv), ...Object.keys(prog.pos), ...Object.keys(prog.col)]);
+  // QR_KEYS に ない ものが あったら、前の 形で 作る（データを なくさないため）
+  if ([...keys].some((k) => QR_KEYS.indexOf(k) < 0 || QR_KEYS.indexOf(k) > 35)) return packSaveOld();
+  if ([...Object.values(prog.col)].some((v) => /[^a-z]/.test((v.c || "") + (v.u || "")))) return packSaveOld();
+  const bits = [...prog.cleared, ...prog.area.menseki, ...(prog.area.bunsu || [false, false, false, false, false])].reduce((n, x, i) => n + (x ? 2 ** i : 0), 0);
+  const ents = QR_KEYS.map((k, i) => {
+    if (!keys.has(k)) return "";
+    const p = prog.pos[k], c = prog.col[k];
+    return i.toString(36) + b36(prog.lv[k] || 0) + (p ? pos2(p[0]) + pos2(p[1]) : "") + (c && (c.c || c.u) ? "-" + (c.c || "0") + (c.u || "") : "");
+  }).filter(Boolean);
+  const d = prog.daily ? b36(Number(prog.daily.replace(/-/g, ""))) : "";
+  return ["2", b36(bits), [prog.mats.donguri, prog.mats.maki, prog.mats.tane, prog.mats.ishi, prog.mats.konomi || 0].map(b36).join("-"), RARES.map((x) => b36(prog.rare[x.key] || 0)).join("-"), ents.join("_"), d].join(".");
+}
+function unpackSave2(s) {
+  const f = s.split(".");
+  if (f.length !== 6 || f[0] !== "2") throw new Error("bad");
+  const n = (x) => { if (!/^[0-9a-z]+$/.test(x)) throw new Error("bad"); return parseInt(x, 36); };
+  const bits = n(f[1]), bit = (i) => Math.floor(bits / 2 ** i) % 2 === 1, five = (o) => [0, 1, 2, 3, 4].map((i) => bit(o + i));
+  const m = f[2].split("-").map(n), r = f[3].split("-").map(n);
+  if (m.length !== 5) throw new Error("bad");
+  const lv = {}, pos = {}, col = {};
+  for (const e of f[4] ? f[4].split("_") : []) {
+    const [head, cp] = e.split("-"), k = QR_KEYS[n(head[0])];
+    if (!k || !(head.length === 2 || head.length === 6)) throw new Error("bad");
+    const l = n(head[1]); if (l) lv[k] = l;
+    if (head.length === 6) pos[k] = [n(head.slice(2, 4)) / 10, n(head.slice(4, 6)) / 10];
+    if (cp) { if (!/^[a-z0]+$/.test(cp)) throw new Error("bad"); col[k] = { c: cp[0] === "0" ? "" : cp[0], u: cp.slice(1) }; }
+  }
+  const ds = f[5] ? String(n(f[5])) : "", daily = ds.length === 8 ? `${ds.slice(0, 4)}-${ds.slice(4, 6)}-${ds.slice(6, 8)}` : "";
+  return { cleared: five(0), mats: { donguri: m[0], maki: m[1], tane: m[2], ishi: m[3], konomi: m[4] }, area: { menseki: five(5), bunsu: five(10) }, rare: Object.fromEntries(RARES.map((x, i) => [x.key, r[i] | 0])), col, lv, pos, daily: validDailyDate(daily) ? daily : "" };
+}
 function unpackSave(s) {
+  if (s.startsWith("2.")) return unpackSave2(s);
   const o = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))));
   return { cleared: o.c.split("").map((x) => x === "1"), mats: { donguri: o.m[0] | 0, maki: o.m[1] | 0, tane: o.m[2] | 0, ishi: o.m[3] | 0, konomi: o.m[4] | 0 }, area: { menseki: (o.a || "00000").split("").map((x) => x === "1"), bunsu: (o.f || "00000").split("").map((x) => x === "1") }, rare: Object.fromEntries(RARES.map((x, i) => [x.key, (o.r || [])[i] | 0])), col: Object.fromEntries(Object.entries(o.k || {}).map(([k, v]) => [k, { c: v[0] === "0" ? "" : v[0], u: v.slice(1) }])), lv: o.l || {}, pos: o.p || {}, daily: validDailyDate(o.d) ? o.d : "" };
 }
@@ -1393,7 +1435,7 @@ function closeModal() { if (typeof qrStop === "function") qrStop(); $("modal").h
 function showQR() {
   const url = "https://sunny-lotus.github.io/sansu-mori/#load=" + packSave();
   let img = "";
-  try { const qr = qrcode(0, "M"); qr.addData(url); qr.make(); img = qr.createImgTag(6, 8, "QRコード"); } catch (e) { img = "<p>QRコードを 作れなかったよ。</p>"; }
+  try { const qr = qrcode(0, "L"); qr.addData(url); qr.make(); img = qr.createImgTag(6, 8, "QRコード"); } catch (e) { img = "<p>QRコードを 作れなかったよ。</p>"; }
   showModal(`<div class="lions">${L("niji", "normal")}</div><h2 class="k">べつの 端末で つづける</h2>
     <p class="k">べつの 端末の カメラで、この QR を 読んでね。<br>キャンプ場と、クリアした キャンプが そのまま つづくよ。</p>
     <div class="qr" id="qrbox">${img}</div>
@@ -1403,7 +1445,7 @@ function showQR() {
 // QR を 画像（PNG）に して ほぞんする。名前などは 入れない。ほぞんできない ところ（Canva など）では、画像を 長おし／右クリックで ほぞんしてもらう
 function saveQR() {
   const url = "https://sunny-lotus.github.io/sansu-mori/#load=" + packSave();
-  let qr; try { qr = qrcode(0, "M"); qr.addData(url); qr.make(); } catch (e) { return; }
+  let qr; try { qr = qrcode(0, "L"); qr.addData(url); qr.make(); } catch (e) { return; }
   const n = qr.getModuleCount(), cell = Math.max(4, Math.floor(400 / (n + 8))), size = cell * (n + 8), W = size + 48, H = size + 200;
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
   const g = cv.getContext("2d");
@@ -1425,7 +1467,7 @@ function saveQR() {
 }
 // QR から 来たとき：この端末で つづけるか きく
 function checkLoad() {
-  const m = location.hash.match(/^#load=([A-Za-z0-9_-]+)$/); if (!m) return;
+  const m = location.hash.match(/^#load=([A-Za-z0-9_.-]+)$/); if (!m) return;
   history.replaceState(null, "", location.pathname);
   askLoad(m[1]);
 }
@@ -1459,7 +1501,7 @@ function readQR() {
 const qrSay = (t) => { const m = $("qrmsg"); if (m) m.textContent = t; };
 // 読めた 文字から 続きの データを とりだす
 function qrFound(text) {
-  const m = String(text).match(/#load=([A-Za-z0-9_-]+)/);
+  const m = String(text).match(/#load=([A-Za-z0-9_.-]+)/);
   if (!m) { qrSay("さんすうの森の QRじゃ ないみたい。べつの QRを ためしてね。"); return false; }
   qrStop(); askLoad(m[1]); return true;
 }
