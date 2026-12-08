@@ -7,7 +7,7 @@ from PIL import Image
 project = pathlib.Path(__file__).resolve().parent.parent
 ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else project if (project / 'index.html').exists() else project / 'sansu-mori'
 SRC = ROOT / 'index.html'
-OUT = ROOT / '算数の森-Canva向け版.html'
+OUT = ROOT / (sys.argv[2] if len(sys.argv) > 2 else '算数の森-Canva向け版.html')  # 2つ目に 名前を 書くと、べつの 名前で 作る
 BASE = 'https://sunny-lotus.github.io/sansu-mori/'
 CANVA_PORTAL = 'https://penguin-90wz32.my.canva.site/dahzri1h10u'  # まなびひろば（Canva版）
 
@@ -88,6 +88,8 @@ jsqr = '/* jsQR, Copyright Cosmo Wolfe.\n' + jsqr_license + '\n*/\n' + (ROOT / '
 s = s.replace('<head>', '<head>\n<script>' + jsqr.replace('</script', '<\\/script') + '</script>')
 s = re.sub(r'function loadJsQR\(\) \{[\s\S]*?\n\}', 'function loadJsQR() { return Promise.resolve(window.jsQR); }', s, count=1)
 s = re.sub(r'<link\b[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', '', s)
+# 花畑の 読み上げの 声も 中に 入れる
+need('function loadVoice() {', (ROOT / 'common/voice.js').read_text(encoding='utf-8') + 'function loadVoice() {')
 # 5) まなびひろばへ もどる ボタンは Canva版へ
 need("location.href='https://sunny-lotus.github.io/manabi-portal/'", "location.href='" + CANVA_PORTAL + "'")
 
