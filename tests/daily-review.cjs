@@ -53,7 +53,7 @@ try {
   assert.equal(run('prog.rare.kinnomi'), 2);
   // Render every cleared question and all hint levels through the existing frame.
   let questions = 0;
-  for (const area of ['gaisu', 'menseki', 'bunsu']) {
+  for (const area of ['gaisu', 'menseki', 'bunsu', 'kawari']) {
     for (let camp = 0; camp < 5; camp++) {
       run(`closeModal();prog=blank();clr('${area}')[${camp}]=true;save();`);
       const choices = json('dailyChoices()');
@@ -76,6 +76,11 @@ try {
       } else if (area === 'menseki') {
         d.getElementById('a1').value = run('mAnswer(ci,A().camps[ci].qs[qi])');
         run('mCheck()');
+        assert(run('solved'));
+      } else if (area === 'kawari') {
+        const choice = run('!!A().camps[ci].qs[qi].c');
+        if (!choice) d.getElementById('a1').value = run('kAnswer(A().camps[ci].qs[qi])');
+        run(choice ? 'kCheck(kAnswer(A().camps[ci].qs[qi]))' : 'kCheck()');
         assert(run('solved'));
       } else if (area === 'bunsu') {
         const q = json('A().camps[ci].qs[qi]');

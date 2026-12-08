@@ -47,7 +47,7 @@ def need(a, b):
 dyn = {}
 for p in sorted((ROOT / 'common/img').rglob('*')):
     rel = p.relative_to(ROOT).as_posix()
-    if p.is_file() and (rel.startswith('common/img/camp/') or re.search(r'/(hana-[a-z]+|niji|spot-hana)\.png$', rel)):
+    if p.is_file() and (rel.startswith('common/img/camp/') or re.search(r'/(hana-[a-z]+|niji)\.png$', rel)):
         if p.stem in ('ground-frame',):
             continue
         dyn[rel] = data_uri(rel)
@@ -55,7 +55,6 @@ assets = 'const __canvaAssets=' + '{' + ','.join(f'"{k}":"{v}"' for k, v in dyn.
 need(f'<script src="{BASE}common/lions.js"></script>', '<script>\n' + assets + lions + '\n</script>')
 need(f'<script src="{BASE}common/qrcode.min.js"></script>', '<script>\n' + qr + '\n</script>')
 need('const paintedCampImg = (name) => `' + BASE + 'common/img/camp/painted/${name}.png`;', 'const paintedCampImg = (name) => __canvaAsset("common/img/camp/painted/" + name + ".png");')
-need(BASE + 'common/img/${f}.png', '${__canvaAsset("common/img/" + f + ".png")}')
 need('`' + BASE + 'common/img/camp/${n}.png`', '__canvaAsset("common/img/camp/" + n + ".png")')
 
 # 3) のこりの 絵の URL は、その場で データに
