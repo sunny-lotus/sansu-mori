@@ -191,6 +191,19 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .kpick button.ng{background:#fbe1dd}
 .ksvg{display:block;max-width:100%;height:auto;cursor:pointer;touch-action:manipulation;user-select:none}
 .kbig{font-size:20px;margin:16px 0}
+.ktbl td input{width:48px;height:36px;border:none;text-align:center;background:var(--white);padding:0}
+.ktbl td input.ng{background:#fbe1dd}
+.kpick button.hit{outline:3px solid var(--now);outline-offset:2px}
+.kfree button.on{background:var(--now-soft)}
+.kread{margin-left:auto;display:flex;gap:8px}
+.kread button,.side .kread button{font-size:13px;padding:2px 12px;border-radius:999px;color:var(--ink)}
+ruby{ruby-position:over}
+rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans-serif}
+.nb{white-space:nowrap}
+.kw .qcard{padding:16px 24px}
+.kw .ktblbox{margin-bottom:8px}
+@media(max-width:820px){.kw .qcard{padding:16px}.kw .step{flex-wrap:wrap}}
+.furi .talk .bub{line-height:1.9;padding:4px 12px}
 @media(max-width:820px){.ktbl td{min-width:28px;font-size:16px}.ktbl th{padding:0 4px;font-size:13px}.ktbl td.dots{min-width:16px;padding:0}}
 .tool{margin-top:16px;padding-top:16px;border-top:2px dashed var(--line)}
 .tool h4{margin:0 0 8px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -390,15 +403,35 @@ const F_INTRO = [
 
 /* ================= 変わり方の 花畑（問題は 仮。先生チェックは まだ：仕様書/算数の森_変わり方の花畑_問題一覧.csv） ================= */
 // t：x＝□から ○／y＝○から □／step＝1ふえると いくつずつ／eq＝えらぶ（ok が 正かいの 番号）。s は K_SCENE の 名前
+// h：ヒント4だん目（さいごの 計算を 小さく 分ける）
 const K_CAMPS = [
-  { name: "表を 作ろう", mat: "hanabira", qs: [{ s: "himo", t: "x", v: 3 }, { s: "himo", t: "x", v: 5 }, { s: "himo", t: "step" }, { s: "himo", t: "y", v: 8 }] },
-  { name: "たすと いつも 同じ", mat: "hanabira", qs: [{ s: "hana10", t: "x", v: 3 }, { s: "hana10", t: "dir", c: ["1本 ふえる", "1本 へる", "かわらない"], ok: 1 },
-    { s: "hana10", t: "eq", c: [["□＋10＝○", (x) => `${x}＋10＝${x + 10}`], ["□＋○＝10", (x) => `${x}＋${10 - x}＝10`], ["□×9＝○", (x) => `${x}×9＝${x * 9}`]], ok: 1 }, { s: "hana24", t: "x", v: 9 }] },
-  { name: "ちがいが いつも 同じ", mat: "hanabira", qs: [{ s: "sankaku", t: "x", v: 5 }, { s: "sankaku", t: "step" },
-    { s: "sankaku", t: "eq", c: [["□×3＝○", (x) => `${x}×3＝${x * 3}`], ["□＋○＝4", (x, y) => `${x}＋${y}＝${x + y}`], ["□＋2＝○", (x) => `${x}＋2＝${x + 2}`]], ok: 2 }, { s: "toshi", t: "x", v: 20 }] },
-  { name: "何倍かな", mat: "hanabira", qs: [{ s: "kaidan", t: "x", v: 5 }, { s: "kaidan", t: "step" },
-    { s: "kaidan", t: "eq", c: [["□×4＝○", (x) => `${x}×4＝${x * 4}`], ["□＋3＝○", (x) => `${x}＋3＝${x + 3}`], ["□＋○＝5", (x, y) => `${x}＋${y}＝${x + y}`]], ok: 0 }, { s: "fukuro", t: "x", v: 8 }] },
-  { name: "大きい数も 式で", mat: "hanabira", qs: [{ s: "sankaku", t: "x", v: 30 }, { s: "kaidan", t: "x", v: 30 }, { s: "kaidan", t: "y", v: 60 }, { s: "himo", t: "y", v: 50 }] },
+  { name: "表を 作ろう", mat: "hanabira", qs: [
+    { s: "himo", t: "x", v: 3, h: "3の つぎの 数が 答えだよ。" },
+    { s: "himo", t: "fill", h: "ひもの さいごの 番号が、4回 切った ときの 本数だよ。" },
+    { s: "himo", t: "x", v: 5, h: "5の つぎの 数が 答えだよ。" },
+    { s: "himo", t: "step", h: "2の つぎは 3。いくつ すすんだかな？" },
+    { s: "himo", t: "eq", c: [["□×2＝○", (x) => `${x}×2＝${x * 2}`], ["□＋1＝○", (x) => `${x}＋1＝${x + 1}`], ["□＋○＝3", (x, y) => `${x}＋${y}＝${x + y}`]], ok: 1 },
+    { s: "himo", t: "y", v: 8, h: "8の 1つ 前の 数が 答えだよ。" }] },
+  { name: "たすと いつも 同じ", mat: "hanabira", qs: [
+    { s: "hana10", t: "x", v: 3, h: "3から 10まで 数えよう。4、5、6、7、8、9、10。いくつ すすんだかな？" },
+    { s: "hana10", t: "dir", c: ["1本 ふえる", "1本 へる", "かわらない"], ok: 1 },
+    { s: "hana10", t: "eq", c: [["□＋10＝○", (x) => `${x}＋10＝${x + 10}`], ["□＋○＝10", (x) => `${x}＋${10 - x}＝10`], ["□×9＝○", (x) => `${x}×9＝${x * 9}`]], ok: 1 },
+    { s: "hana24", t: "x", v: 9, h: "9を 4と 5に 分けるよ。24－4＝20。20から あと 5を ひくと？" }] },
+  { name: "ちがいが いつも 同じ", mat: "hanabira", qs: [
+    { s: "sankaku", t: "x", v: 5, h: "5から 2つ すすむよ。6、その つぎは？" },
+    { s: "sankaku", t: "step", h: "3の つぎは 4。いくつ すすんだかな？" },
+    { s: "sankaku", t: "eq", c: [["□×3＝○", (x) => `${x}×3＝${x * 3}`], ["□＋○＝4", (x, y) => `${x}＋${y}＝${x + y}`], ["□＋2＝○", (x) => `${x}＋2＝${x + 2}`]], ok: 2 },
+    { s: "toshi", t: "x", v: 20, h: "20から 5つ すすむよ。21、22、23、24、その つぎは？" }] },
+  { name: "何倍かな", mat: "hanabira", qs: [
+    { s: "kaidan", t: "x", v: 5, h: "5×3＝15。15に あと 5を たすと？" },
+    { s: "kaidan", t: "step", h: "4から 8まで 数えよう。5、6、7、8。いくつ すすんだかな？" },
+    { s: "kaidan", t: "eq", c: [["□×4＝○", (x) => `${x}×4＝${x * 4}`], ["□＋3＝○", (x) => `${x}＋3＝${x + 3}`], ["□＋○＝5", (x, y) => `${x}＋${y}＝${x + y}`]], ok: 0 },
+    { s: "fukuro", t: "x", v: 8, h: "8×5＝40。40に あと 8を たすと？" }] },
+  { name: "大きい数も 式で", mat: "hanabira", qs: [
+    { s: "sankaku", t: "x", v: 30, h: "30から 2つ すすむよ。31、その つぎは？" },
+    { s: "kaidan", t: "x", v: 30, h: "まず 3×4＝12。30は 3の 10倍だから、12を 10倍すると？" },
+    { s: "kaidan", t: "y", v: 60, h: "60を 40と 20に 分けるよ。40÷4＝10、20÷4＝5。10と 5を 合わせると？" },
+    { s: "himo", t: "y", v: 50, h: "50の 1つ 前の 数が 答えだよ。" }] },
 ];
 const K_INTRO = [
   [["hana", "happy", "変わり方の 花畑へ ようこそ！"], ["niji", "normal", "1つの 数が 変わると、いっしょに 変わる 数が あるよ。表に すると、変わり方が よく わかるんだ。"], ["hana", "idea", "下の ひもを タップして 切ってみよう。表が うまって いくよ！"]],
@@ -586,9 +619,9 @@ let view = "forest", ci = 0, qi = 0, miss = 0, solved = false, last = null, X = 
 const $ = (id) => document.getElementById(id);
 const L = (k, m) => `<span class="lion">${Lions.svg(k, m)}</span>`;
 let dailySession = null;
-const go = (v) => { if (dailySession) { dailySession = null; solved = false; } view = v; if (v !== "site") room = "site"; render(); window.scrollTo(0, 0); };
+const go = (v) => { kHush(); if (dailySession) { dailySession = null; solved = false; } view = v; if (v !== "site") room = "site"; render(); window.scrollTo(0, 0); };
 function startCamp(i) { dailySession = null; view = "camp"; ci = i; qi = 0; newQ(); intro = 0; render(); window.scrollTo(0, 0); }
-function newQ() { miss = 0; solved = false; last = null; X = {}; nl = null; mini = null; m3Drag = false; }
+function newQ() { kHush(); miss = 0; solved = false; last = null; X = {}; nl = null; mini = null; m3Drag = false; }
 function matsHTML(bump) { return `<div class="mats" id="mats">${MATS.map((m) => `<span class="mat ${bump === m.key ? "bump" : ""}" title="${m.name}"><img src="${m.img}" alt="${m.name}">${prog.mats[m.key]}</span>`).join("")}${RARES.filter((r) => prog.rare[r.key] > 0).map((r) => `<span class="mat rare ${bump === r.key ? "bump" : ""}" title="${r.name}"><img src="${r.img}" alt="${r.name}">${prog.rare[r.key]}</span>`).join("")}</div>`; }
 function talkHTML(lines, ctl) {
   return `<div class="talk">${lines.map(([who, mood, t, cls]) => `<div class="row ${who} ${cls || ""}">${L(who, mood)}<div class="bub k">${t}</div></div>`).join("")}${ctl || ""}</div>`;
@@ -697,7 +730,7 @@ function vMap() {
         ${pts.map(([x, y], i) => campSVG(i, x, y, [true, false, true, false, false][i])).join("")}
       </svg>
       <aside class="guide">${talkHTML(msg)}
-        <div class="camps" style="margin-top:16px">${a.camps.map((c, i) => `<button class="${stateOf(i)}" onclick="startCamp(${i})"><span class="num">${i + 1}</span><span class="k">${c.name}</span></button>`).join("")}</div>
+        <div class="camps" style="margin-top:16px">${a.camps.map((c, i) => `<button class="${stateOf(i)}" onclick="startCamp(${i})"><span class="num">${i + 1}</span><span class="k">${c.name}</span></button>`).join("")}${kFreeOK() ? `<button onclick="startFree()"><span class="num">？</span><span class="k">自分で 数を 決めて ためす</span></button>` : ""}</div>
       </aside></div></main>`;
 }
 
@@ -759,14 +792,14 @@ function moveNL(e) { const svg = $("nlsvg"); if (!svg) return; const x = svgX(sv
 
 /* ================= キャンプの中（共通のわく） ================= */
 function vCamp() {
-  const c = A().camps[ci], q = c.qs[qi], body = A().fns[ci](q);
+  const c = A().camps[ci], q = c.qs[qi], body = A().fns[ci](q), kw = area === "kawari";
   const stepIndex = dailySession ? 0 : qi;
   return `<header class="bar"><button class="back" onclick="go('${dailySession ? "forest" : "map"}')">◀ ${dailySession ? "森へ" : A().name}</button><h1 class="k">${dailySession ? "きょうの 1問" : "キャンプ" + (ci + 1)}　${c.name}</h1><span class="sp"></span>${matsHTML()}</header>
-  <main><div class="campv">
+  <main><div class="campv${kw ? " kw" + (kFuri ? " furi" : "") : ""}">
     <section class="qcard">
-      <div class="step">${(dailySession ? [q] : c.qs).map((_, i) => `<i class="${i < stepIndex || (i === stepIndex && solved) ? "ok" : i === stepIndex ? "cur" : ""}"></i>`).join("")} もんだい ${dailySession ? "1／1" : (qi + 1) + "／" + c.qs.length}</div>
-      ${body.card}
-      ${body.tool ? `<div class="tool">${body.tool}</div>` : ""}
+      <div class="step">${(dailySession ? [q] : c.qs).map((_, i) => `<i class="${i < stepIndex || (i === stepIndex && solved) ? "ok" : i === stepIndex ? "cur" : ""}"></i>`).join("")} もんだい ${dailySession ? "1／1" : (qi + 1) + "／" + c.qs.length}${kw ? kReadQ() : ""}</div>
+      ${kRuby(body.card)}
+      ${body.tool ? `<div class="tool">${kRuby(body.tool)}</div>` : ""}
     </section>
     <aside class="side" id="side">${sideHTML(body)}</aside>
   </div></main>`;
@@ -776,13 +809,13 @@ function sideHTML(body) {
   if (intro >= 0 && !solved) {
     const introduction = dailySession ? [["hana", "happy", "きょうの 1問だよ！ 前に といた 問題を、いっしょに ためそう。"], ["niji", "normal", "道具も ヒントも つかって いいよ。ゆっくり 考えよう。"]] : A().intro[ci];
     const lines = introduction.slice(0, intro + 1).slice(-2), more = intro < introduction.length - 1;
-    return talkHTML(lines, `<div class="ctl"><button onclick="intro=-1;render()">とばす</button><button class="dark" onclick="${more ? "intro++" : "intro=-1"};render()">${more ? "つぎへ ▶" : "はじめる ▶"}</button></div>`);
+    return talkHTML(kTalk(lines), `<div class="ctl">${kReadHint()}<button onclick="intro=-1;render()">とばす</button><button class="dark" onclick="${more ? "intro++" : "intro=-1"};render()">${more ? "つぎへ ▶" : "はじめる ▶"}</button></div>`);
   }
-  const lvl = solved ? 0 : Math.min(miss, 3);
-  return `${talkHTML(body.say)}
+  const top = area === "kawari" ? 5 : 3, lvl = solved ? 0 : Math.min(miss, top); // 花畑は 5だん目で 答えを いっしょに たしかめる（かならず 進める）
+  return `${talkHTML(kTalk(body.say))}${kReadHint()}
     ${solved ? `<button class="dark" onclick="nextQ()">${dailySession ? "きょうの 1問を おわる" : qi < A().camps[ci].qs.length - 1 ? "つぎの もんだい ▶" : "キャンプ クリア！"}</button>`
-      : `<div class="lvl">ヒント ${[1, 2, 3].map((i) => `<i class="${lvl >= i ? "on" : ""}"></i>`).join("")}</div>
-         ${lvl < 3 ? `<button class="more" onclick="miss++;render()">もっと ヒント</button>` : ""}`}`;
+      : `<div class="lvl">ヒント ${Array.from({ length: top }, (_, i) => i + 1).map((i) => `<i class="${lvl >= i ? "on" : ""}"></i>`).join("")}</div>
+         ${lvl < top ? `<button class="more" onclick="miss++;render()">${lvl === 4 ? "らいおんと いっしょに たしかめる" : "もっと ヒント"}</button>` : ""}`}`;
 }
 function wrong(v) { miss++; last = v; render(); }
 function nextQ() {
@@ -804,7 +837,7 @@ function nextQ() {
   showModal(`<div class="lions">${L("hana", "happy")}${L("niji", "normal")}</div>
     <h2 class="k">${top ? A().end + "に ついた！" : `キャンプ${ci + 1} クリア！`}</h2>
     <p class="k">${top ? A().name + "を さいごまで すすんだね。すごいよ！" : first ? `テントが 緑に なったよ。おまけの 材料${rare ? `と、きちょうな ${rare.name}` : ""}も もらえるよ。` : "もう一度 クリアできたね。"}</p>
-    <div class="row"><button onclick="closeModal();go('map')">${A().name}へ</button><button class="dark" onclick="closeModal();go('site')">キャンプ場へ</button></div>`);
+    <div class="row">${kFreeOK() ? `<button onclick="closeModal();startFree()">自分で 数を 決めて ためす</button>` : ""}<button onclick="closeModal();go('map')">${A().name}へ</button><button class="dark" onclick="closeModal();go('site')">キャンプ場へ</button></div>`);
 }
 const say = (who, mood, t, hint) => [who, mood, t, hint ? "hint" : ""];
 
@@ -1377,9 +1410,9 @@ const kHana = (T) => ({
 const K_SCENE = {
   himo: {
     x: ["切る 回数", "回"], y: ["ひもの 数", "本"], f: (x) => x + 1, g: (y) => y - 1, x0: 1, max: 9, big: 60, add: "1回 切る", head: "1本の ひもを はさみで 切るよ。",
-    ask: (v) => `${v}回 切ると、ひもは 何本に なるかな？`, askY: (v) => `ひもを ${v}本に するには、何回 切れば いいかな？`, step: "1回 ふえると、ひもは 何本ずつ ふえるかな？", stepHead: "切る 回数が",
+    ask: (v) => `${v}回 切ると、ひもは 何本に なるかな？`, askY: (v) => `ひもを ${v}本に するには、何回 切れば いいかな？`, step: "1回 ふえると、ひもは 何本ずつ ふえるかな？", stepHead: "切る 回数が", eqAsk: "切る 回数を □回、ひもの 数を ○本と すると、どの 式かな？",
     rule: "切る 回数に 1を たすと、ひもの 数に なって いるね。", eq: "□＋1＝○", fx: (x) => `□に ${x}を 入れると、${x}＋1。`, gx: (y) => `□＋1＝${y}。□は ${y}－1 で 出せるよ。`,
-    pic: (n) => { const k = n + 1, gap = 10, w = (300 - gap * n) / k; let g = `<rect width="304" height="72" fill="transparent"/>`; for (let i = 0; i < k; i++) { const a = 5 + i * (w + gap), b = a + w - 6; g += `<path d="M${a} 48H${b}" stroke="#2b2118" stroke-width="11" stroke-linecap="round"/><path d="M${a} 48H${b}" stroke="#7fbfe8" stroke-width="7" stroke-linecap="round"/>`; }
+    pic: (n, num) => { const k = n + 1, gap = 10, w = (300 - gap * n) / k; let g = `<rect width="304" height="72" fill="transparent"/>`; for (let i = 0; i < k; i++) { const a = 5 + i * (w + gap), b = a + w - 6; g += `<path d="M${a} 48H${b}" stroke="#2b2118" stroke-width="11" stroke-linecap="round"/><path d="M${a} 48H${b}" stroke="#7fbfe8" stroke-width="7" stroke-linecap="round"/>${num ? kNum((a + b) / 2, 48, i + 1) : ""}`; }
       for (let i = 1; i < k; i++) { const x = i * (w + gap) - 3; g += `<path d="M${x - 5} 12L${x + 3} 34M${x + 5} 12L${x - 3} 34" ${K_PEN} fill="none"/><circle cx="${x - 6}" cy="9" r="4" fill="#fff" ${K_PEN}/><circle cx="${x + 6}" cy="9" r="4" fill="#fff" ${K_PEN}/>`; }
       return kSVG(304, 72, g, "切った ひも"); },
   },
@@ -1396,7 +1429,7 @@ const K_SCENE = {
   toshi: {
     x: ["弟の 年れい", "才"], y: ["お兄さんの 年れい", "才"], f: (x) => x + 5, g: (y) => y - 5, x0: 7, max: 25, big: 25, add: "1年 すすめる", head: "弟は 7才、お兄さんは 12才。",
     ask: (v) => `弟が ${v}才の とき、お兄さんは 何才かな？`, rule: "2人の 年れいの ちがいは、いつも 5才だね。", eq: "□＋5＝○", fx: (x) => `□に ${x}を 入れると、${x}＋5。`,
-    pic: (n) => { let g = `<rect width="304" height="76" fill="transparent"/>`; [[n, 8, "弟"], [n + 5, 42, "兄"]].forEach(([k, y, t], r) => { g += `<text x="12" y="${y + 19}" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2118" font-family="Klee One">${t}</text>`; for (let i = 0; i < k; i++) g += `<rect x="${28 + i * 9}" y="${y}" width="9" height="26" fill="${r && i >= n ? "#f6c58a" : "#cfe9c0"}" stroke="#2b2118" stroke-width="1"/>`; }); return kSVG(304, 76, g, "2人の 年れいの テープ"); },
+    pic: (n) => { let g = `<rect width="304" height="76" fill="transparent"/>`; [[n, 8, ["おと", "うと"]], [n + 5, 42, ["あに"]]].forEach(([k, y, t], r) => { g += `<text x="13" y="${y + 18 - (t.length - 1) * 7}" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118" font-family="Klee One">${t.map((w, i) => `<tspan x="13" dy="${i * 14}">${w}</tspan>`).join("")}</text>`; for (let i = 0; i < k; i++) g += `<rect x="${28 + i * 9}" y="${y}" width="9" height="26" fill="${r && i >= n ? "#f6c58a" : "#cfe9c0"}" stroke="#2b2118" stroke-width="1"/>`; }); return kSVG(304, 76, g, "2人の 年れいの テープ"); },
   },
   kaidan: {
     x: ["だんの 数", "だん"], y: ["まわりの 長さ", "cm"], f: (x) => x * 4, g: (y) => y / 4, x0: 1, max: 6, big: 40, add: "1だん ふやす", shape: true, head: "1辺が 1cmの 正方形で 階だんを 作るよ。",
@@ -1421,38 +1454,56 @@ function kMove(d) {
   X.n = Math.max(s.x0, Math.min(top, X.n + d)); X.top = Math.max(X.top, X.n); render();
 }
 function kTap(e) { const t = e.target.closest("[data-d]"); kMove(t ? +t.dataset.d : 1); }
+// 表に 自分で 数を 入れる 問題（切る 回数 1〜4）
+const K_FILL = [1, 2, 3, 4];
+function kFill() {
+  if (solved) return;
+  const s = K_SCENE[A().camps[ci].qs[qi].s], v = K_FILL.map((x) => num(X.fill[x])), blank = v.indexOf(null);
+  if (blank >= 0) { document.querySelectorAll(".ktbl input")[blank].focus(); return; }
+  X.ng = K_FILL.filter((x, i) => v[i] !== s.f(x));
+  if (!X.ng.length) { solved = true; X.n = X.top = 4; render(); return; }
+  X.ng.forEach((x) => { X.fill[x] = ""; }); wrong(null);
+}
 function kCheck(i) {
   if (solved) return;
   const q = A().camps[ci].qs[qi], v = i == null ? num($("a1").value) : i; if (v === null) return;
   if (v === kAnswer(q)) { solved = true; render(); } else wrong(v);
 }
 function kawari(q) {
-  const s = K_SCENE[q.s], lvl = Math.min(miss, 3), pick = q.t === "eq" || q.t === "dir", ans = kAnswer(q), COLS = 6, end = s.x0 + COLS - 1;
+  const s = K_SCENE[q.s], lvl = Math.min(miss, 5), fill = q.t === "fill", pick = q.t === "eq" || q.t === "dir", ans = kAnswer(q), COLS = fill ? 4 : 6, end = s.x0 + COLS - 1;
   if (X.n == null) { X.n = s.x0; X.top = s.x0; }
   const askX = q.t === "x" ? q.v : null; // ○を きかれている □。とけるまで「？」
   // ヒント2だん目からは、きかれている ところ（図に かける とき）まで いっしょに うごかす
   if (lvl >= 2 && !X.led) { X.led = true; if (askX && askX <= s.max) { X.n = askX; X.top = Math.max(X.top, askX); } }
+  if (fill) { X.fill = X.fill || {}; X.ng = X.ng || []; if (lvl >= 3 && !X.led3) { X.led3 = true; X.n = 4; K_FILL.slice(0, 3).forEach((x) => { X.fill[x] = String(s.f(x)); }); X.ng = X.ng.filter((x) => x > 3); } }
+  const gone = pick && lvl >= 4 && !solved ? [0, 1, 2].find((i) => i !== q.ok) : -1; // ヒント4だん目で けす こたえ
   const open = (x) => solved || x <= X.top || lvl >= 2;
-  const yOf = (x) => (x === askX && !solved ? "？" : s.f(x));
+  const yOf = (x) => ((fill || x === askX) && !solved ? "？" : s.f(x));
   // 表：はじめの 6つと、きかれている 大きい 数
   const xs = Array.from({ length: COLS }, (_, i) => s.x0 + i), far = q.t === "x" && q.v > end ? [q.v, solved ? ans : "？"] : q.t === "y" ? [solved ? ans : "？", q.v] : null;
   const cls = (x) => (x === askX ? "ask" : x === X.n ? "cur" : "");
-  const row = (n, mark, top) => `<tr><th><span class="k">${n[0]}</span><small>${mark}（${n[1]}）</small></th>${xs.map((x) => `<td class="${cls(x)}">${top ? x : open(x) ? yOf(x) : ""}</td>`).join("")}${far ? `<td class="dots">…</td><td class="ask">${far[top ? 0 : 1]}</td>` : ""}</tr>`;
+  const row = (n, mark, top) => `<tr><th><span class="k">${n[0]}</span><small>${mark}（${n[1]}）</small></th>${xs.map((x) => `<td class="${cls(x)}">${top ? x : fill && !solved ? `<input inputmode="numeric" autocomplete="off" class="k ${X.ng.includes(x) ? "ng" : ""}" aria-label="${x}回の とき" value="${X.fill[x] || ""}" oninput="X.fill[${x}]=this.value.replace(/[^0-9０-９]/g,'')" onkeydown="if(event.key==='Enter')kFill()">` : open(x) ? yOf(x) : ""}</td>`).join("")}${far ? `<td class="dots">…</td><td class="ask">${far[top ? 0 : 1]}</td>` : ""}</tr>`;
   const table = `<div class="ktblbox"><table class="ktbl">${row(s.x, "□", true)}${row(s.y, "○", false)}</table></div>`;
-  const ask = q.t === "x" ? s.ask(q.v) : q.t === "y" ? s.askY(q.v) : q.t === "step" ? s.stepHead + " " + s.step : q.t === "dir" ? s.dir : s.eqAsk;
+  const ask = fill ? "切った ひもを 数えて、表に 数を 入れよう。" : q.t === "x" ? s.ask(q.v) : q.t === "y" ? s.askY(q.v) : q.t === "step" ? s.stepHead + " " + s.step : q.t === "dir" ? s.dir : s.eqAsk;
   const unit = q.t === "y" ? s.x[1] : s.y[1], x2 = s.x0 + 1, x3 = s.x0 + 2;
-  const btn = (c, i) => { const eq = q.t === "eq", sub = eq && lvl >= 3 && !solved ? `<small>□が ${x3}なら ${c[1](x3, s.f(x3))}</small>` : ""; return `<button class="k ${solved && i === q.ok ? "ok" : !solved && last === i ? "ng" : ""}" ${solved ? "disabled" : ""} onclick="kCheck(${i})">${eq ? c[0] : c}${sub}</button>`; };
-  const answer = pick ? `<div class="kpick">${q.c.map(btn).join("")}</div>` : mAnsHTML(ans, unit).replaceAll("mCheck()", "kCheck()");
+  const btn = (c, i) => { const eq = q.t === "eq", sub = eq && lvl >= 3 && !solved ? `<small>□が ${x3}なら ${c[1](x3, s.f(x3))}</small>` : ""; return `<button class="k ${solved && i === q.ok ? "ok" : !solved && last === i ? "ng" : ""} ${!solved && lvl >= 5 && i === q.ok ? "hit" : ""}" ${solved || i === gone ? "disabled" : ""} onclick="kCheck(${i})">${eq ? c[0] : c}${sub}</button>`; };
+  const answer = fill ? (solved ? "" : `<div class="ansrow"><button class="dark" onclick="kFill()">こたえる</button></div>`) : pick ? `<div class="kpick">${q.c.map(btn).join("")}</div>` : mAnsHTML(ans, unit).replaceAll("mCheck()", "kCheck()");
   const card = `<h3 class="k kq">${s.head}<br>${ask}</h3>${table}${answer}`;
   const n = X.n, cap = ci === 4 ? s.big : s.max;
   const now = `${s.x[0]} ${n}${s.x[1]} → ${s.y[0]} ${yOf(n)}${s.y[1]}`;
-  const numOn = X.num || (lvl >= 2 && s.shape);
-  const tool = `<h4>さわって 表を うめよう
+  const numOn = X.num || (lvl >= 2 && (s.shape || fill));
+  const tool = `<h4>${fill ? "さわって 数えよう" : "さわって 表を うめよう"}
       <button onclick="kMove(1)" ${n >= cap ? "disabled" : ""}>${s.add}</button>${ci === 4 ? `<button onclick="kMove(10)" ${n >= cap ? "disabled" : ""}>10 ふやす</button>` : ""}<button onclick="kMove(-1)" ${n <= s.x0 ? "disabled" : ""}>1つ もどす</button>${s.shape ? `<button onclick="X.num=!X.num;render()">${X.num ? "番号を けす" : "まわりに 番号"}</button>` : ""}</h4>
     ${n <= s.max ? s.pic(n, numOn) : `<p class="k kbig">図に かくのは たいへん！ 表と 式で 考えよう。</p>`}
     <p class="k fmsg">${now}</p>`;
   let t;
-  if (solved) t = [say("hana", "happy", `せいかい！ ${q.t === "eq" ? q.c[q.ok][0] : q.t === "dir" ? q.c[q.ok] : ans + unit}。`), say("niji", "normal", q.t === "step" ? "表を 横に 見ると、ふえ方が わかるね。" : q.t === "dir" ? "片方が ふえると、もう片方が へる 変わり方も あるんだね。" : `${s.rule}式は ${s.eq}。`)];
+  if (solved) t = [say("hana", "happy", `せいかい！ ${fill ? "表が できたね" : q.t === "eq" ? q.c[q.ok][0] : q.t === "dir" ? q.c[q.ok] : ans + unit}。`), say("niji", "normal", fill ? "表に すると、2つの 数の 変わり方が 見えて くるよ。" : q.t === "step" ? "表を 横に 見ると、ふえ方が わかるね。" : q.t === "dir" ? "片方が ふえると、もう片方が へる 変わり方も あるんだね。" : `${s.rule}式は ${s.eq}。`)];
+  else if (lvl >= 5) t = [say("niji", "idea", `いっしょに たしかめよう。答えは ${q.t === "eq" ? q.c[q.ok][0] : q.t === "dir" ? q.c[q.ok] : fill ? K_FILL.map((x) => s.f(x)).join("、") : ans + unit} だよ。`, 1), say("hana", "happy", pick ? "光って いる 答えを おして、先へ すすもう！" : "同じ 数を 入れて、先へ すすもう！", 1)];
+  else if (lvl === 4) t = [say("niji", "idea", q.t === "eq" ? "合わない 式を 1つ けしたよ。のこりは 2つ。" : q.t === "dir" ? "9より 8の ほうが 小さいね。数が 小さく なる ことを「へる」と いうよ。" : "小さく 分けて 考えよう。", 1), say("hana", "happy", q.t === "eq" ? `□が ${x3}の とき、○が ${s.f(x3)}に なるのは どっちかな？` : q.t === "dir" ? "青い 花は どっちかな？ えらんでみよう！" : q.h, 1)];
+  else if (fill) t = lvl === 0 ? [say("hana", "normal", "「1回 切る」を おして、ひもの 数を 数えてみよう。"), say("niji", "normal", "こんどは きみが 表を 作る 番だよ。")]
+    : lvl === 1 ? [say("hana", "think", "おしい！ もう一度 数えてみよう。", 1), say("niji", "normal", "「1つ もどす」で、1回 切った ところから 見てみて。", 1)]
+    : lvl === 2 ? [say("niji", "idea", "ひもに 番号を つけたよ。", 1), say("hana", "normal", "さいごの 番号が、ひもの 数だよ。", 1)]
+    : [say("niji", "idea", "3回までは いっしょに 入れたよ。", 1), say("hana", "happy", "4回 切った ときの ひもを 数えて、入れてみよう！", 1)];
   else if (lvl === 0) t = [say("hana", "normal", pick ? "どれかな？ えらんでみよう。" : "答えを 入れてみよう。"), say("niji", "normal", far && n <= s.x0 ? "まず 小さい 数で 表を 作って、きまりを さがそう。" : "下の 図を さわると、表が うまって いくよ。")];
   else if (q.t === "step") t = lvl === 1 ? [say("hana", "think", last === s.f(s.x0) ? "それは はじめの 数だね。知りたいのは、ふえた 分だよ。" : "おしい！ 表を 横に 見てみよう。", 1), say("niji", "normal", "下の 図を 1つずつ ふやして、○の 数を くらべてみて。", 1)]
     : lvl === 2 ? [say("niji", "idea", "表を ぜんぶ うめたよ。○の 行を 横に 見てね。", 1), say("hana", "normal", "となりの 数と、いくつ ちがうかな？", 1)]
@@ -1467,6 +1518,83 @@ function kawari(q) {
     : lvl === 2 ? [say("niji", "idea", "表を うめたよ。どの れつも、たてに 見てね。", 1), say("hana", "normal", s.rule, 1)]
     : [say("niji", "idea", `式に すると ${s.eq}。`, 1), say("hana", "happy", (q.t === "x" ? s.fx(q.v) : s.gx(q.v)) + "計算して、入れてみよう！", 1)];
   return { card, tool, say: t };
+}
+
+/* ---------- 花畑：自分で 数を 決めて ためす（5つの キャンプが おわった 子） ---------- */
+const K_FREE = [["himo", "ひも", 100], ["hana24", "24本の 花", 23], ["sankaku", "三角形", 100], ["kaidan", "階だん", 100], ["fukuro", "どんぐり", 100]];
+let KF = null;
+const kFreeOK = () => area === "kawari" && clr().every(Boolean);
+function kfSet(s) { kHush(); KF = { s, x: null, miss: 0, done: false, msg: "", log: [] }; }
+function startFree() { area = "kawari"; intro = -1; solved = false; kfSet("himo"); go("kfree"); }
+function kfGo() {
+  const v = num($("a1").value), max = K_FREE.find((f) => f[0] === KF.s)[2]; if (v === null) return;
+  KF.done = false; KF.msg = "";
+  if (KF.x === null) { if (v < 1 || v > max) KF.msg = `1から ${max}までの 数に してね。`; else { KF.x = v; KF.miss = 0; } }
+  else if (v === K_SCENE[KF.s].f(KF.x)) { KF.log = [...KF.log.filter((x) => x !== KF.x), KF.x].slice(-6); KF.done = true; KF.x = null; }
+  else KF.miss++;
+  kHush(); render();
+}
+function vFree() {
+  const s = K_SCENE[KF.s], x = KF.x, m = Math.min(KF.miss, 3), max = K_FREE.find((f) => f[0] === KF.s)[2];
+  const row = (n, mark, f) => `<tr><th><span class="k">${n[0]}</span><small>${mark}（${n[1]}）</small></th>${KF.log.map((v) => `<td>${f(v)}</td>`).join("")}<td class="ask">${x === null ? "" : mark === "□" ? x : "？"}</td></tr>`;
+  const card = `<div class="kpick kfree" style="margin-bottom:16px">${K_FREE.map(([k, n]) => `<button class="k ${k === KF.s ? "on" : ""}" onclick="kfSet('${k}');render()">${n}</button>`).join("")}</div>
+    <h3 class="k kq">${s.head}<br>${x === null ? `□の 数を 自分で 決めよう。1から ${max}まで。` : s.ask(x)}</h3>
+    <div class="ktblbox"><table class="ktbl">${row(s.x, "□", (v) => v)}${row(s.y, "○", s.f)}</table></div>
+    <div class="ansrow"><input id="a1" inputmode="numeric" autocomplete="off" aria-label="${x === null ? "ためす 数" : "こたえ"}" onkeydown="if(event.key==='Enter')kfGo()"><span class="k" style="font-size:20px">${x === null ? s.x[1] : s.y[1]}</span><button class="dark" onclick="kfGo()">${x === null ? "この 数で ためす" : "こたえる"}</button>${x === null ? "" : `<button onclick="KF.x=null;KF.miss=0;kHush();render()">数を かえる</button>`}</div>`;
+  const t = KF.msg ? [say("hana", "think", KF.msg)]
+    : x === null ? [say("hana", "happy", KF.done ? "せいかい！ 表に 入ったよ。" : "すきな 数で ためせるよ。"), say("niji", "normal", KF.done ? "つぎは どんな 数に する？ 大きい 数でも 同じ きまりかな？" : "大きい 数でも、きまりは 同じかな？")]
+    : m === 0 ? [say("niji", "normal", "どんな 式だったかな？ 思い出して、計算してみよう。")]
+    : m === 1 ? [say("niji", "idea", s.rule, 1)]
+    : m === 2 ? [say("niji", "idea", `式に すると ${s.eq}。`, 1), say("hana", "happy", s.fx(x) + "計算して、入れてみよう！", 1)]
+    : [say("niji", "idea", `いっしょに たしかめよう。答えは ${s.f(x)}${s.y[1]} だよ。`, 1), say("hana", "happy", "同じ 数を 入れて、先へ すすもう！", 1)];
+  return `<header class="bar"><button class="back" onclick="go('map')">◀ ${A().name}</button><h1 class="k">自分で 数を 決めて ためす</h1><span class="sp"></span>${matsHTML()}</header>
+  <main><div class="campv kw${kFuri ? " furi" : ""}"><section class="qcard"><div class="step">${kReadQ()}</div>${kRuby(card)}</section>
+  <aside class="side">${talkHTML(kTalk(t))}${kReadHint()}${x !== null && m < 3 ? `<button class="more" onclick="KF.miss++;render()">もっと ヒント</button>` : ""}</aside></div></main>`;
+}
+
+/* ---------- 花畑：ふりがなと 読み上げ ---------- */
+// 読みは、花畑に 出てくる ことばを 1つずつ 見て 手で 書いた。［漢字, 読み, あとに つづく字］。ことばを 足したら、ここにも 足す
+let kFuri = true; try { kFuri = localStorage.getItem("sansu-mori-furigana") !== "off"; } catch (e) {}
+const K_YOMI = `正三角形:せいさんかくけい 三角形:さんかくけい 正方形:せいほうけい 花畑:はなばたけ 花+だん:か 花:はな 回数:かいすう 本数:ほんすう 番号:ばんごう 計算:けいさん 反対:はんたい 片方:かたほう 自分:じぶん 問題:もんだい 道具:どうぐ 一度:いちど 何倍:なんばい 何本:なんぼん 何回:なんかい 何才:なんさい 何:なん 数+え:かぞ 数:かず 変:か 方:かた 表:ひょう 切:き 答:こた 入+っ:はい 入:い 下:した 図:ず 作:つく 番:ばん 赤:あか 青:あお 分+け:わ 分:ぶん 色:いろ 横:よこ 長:なが 階:かい 式:しき 弟:おとうと 兄:にい 年:ねん 才:さい 回:かい 倍:ばい 見:み 左:ひだり 右:みぎ 行:ぎょう 小:ちい 大:おお 知:し 同:おな 合:あ 考:かんが 出+せ:だ 出+し:だ 出:で 前:まえ 調:しら 線:せん 光:ひか 先:さき 決:き 思:おも 辺:ぺん 問:もん`.split(" ").map((w) => { const [a, y] = w.split(":"), [k, n] = a.split("+"); return [k, y, n || ""]; });
+const kHon = (d) => ("1680".includes(d) ? "ぽん" : d === "3" ? "ぼん" : "ほん");
+function kYomi(t) {
+  let o = "";
+  for (let i = 0; i < t.length;) {
+    if (t.startsWith("2人", i)) { o += "<ruby>2人<rt>ふたり</rt></ruby>"; i += 2; continue; }
+    const w = K_YOMI.find(([k, , n]) => t.startsWith(k + n, i));
+    if (w) { o += `<ruby>${w[0]}<rt>${w[1]}</rt></ruby>`; i += w[0].length; continue; }
+    if (t[i] === "本") { o += `<ruby>本<rt>${kHon(t[i - 1] || "")}</rt></ruby>`; i++; continue; }
+    o += t[i++];
+  }
+  return o;
+}
+// 文字の ところだけに つける（図の 中と、タグの 中は さわらない）。文節の とちゅうで 改行しない
+function kRuby(h) {
+  if (area !== "kawari" || !kFuri) return h;
+  return h.split(/(<svg[\s\S]*?<\/svg>)/).map((p) => p.startsWith("<svg") ? p : p.replace(/(<[^>]*>)|([^<]+)/g, (m, tag, t) => tag || t.replace(/[^\s、。]+[、。」！？]*/g, (w) => { const y = kYomi(w); return y === w ? w : `<span class="nb">${y}</span>`; }))).join("");
+}
+const kTalk = (lines) => lines.map(([a, b, t, c]) => [a, b, kRuby(t), c]);
+const kReadQ = () => `<span class="kread"><button onclick="kFuriSet()">ふりがな ${kFuri ? "ON" : "OFF"}</button><button onclick="kSpeak('.qcard h3, .kpick:not(.kfree) button',this)">もんだいを きく</button></span>`;
+const kReadHint = () => area === "kawari" ? `<span class="kread"><button onclick="kSpeak('.side .bub',this)">らいおんの 話を きく</button></span>` : "";
+function kFuriSet() { kFuri = !kFuri; try { localStorage.setItem("sansu-mori-furigana", kFuri ? "on" : "off"); } catch (e) {} render(); }
+let kTalking = null;
+function kHush() { kTalking = null; try { speechSynthesis.cancel(); } catch (e) {} }
+// 声に 出す ための 文に する（□・○・記号・読みまちがえやすい ことば）
+function kVoice(t) {
+  return t.replace(/\s+/g, " ").replace(/([。？！])[。 ]+/g, "$1 ").replace(/1辺/g, "いっぺん").replace(/2人/g, "ふたり").replace(/何cm/g, "なんセンチメートル").replace(/cm/g, "センチメートル").replace(/○の 行/g, "まるの ぎょう")
+    .replace(/□/g, "しかく").replace(/○/g, "まる").replace(/＋/g, " たす ").replace(/－/g, " ひく ").replace(/×/g, " かける ").replace(/÷/g, " わる ").replace(/＝/g, " は ");
+}
+function kSpeak(sel, b) {
+  if (kTalking === sel) { kHush(); return; }
+  kHush();
+  const no = () => { b.textContent = "この 端末では 声が 出ないよ"; };
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { no(); return; }
+  const text = [...document.querySelectorAll(sel)].map((e) => { const c = e.cloneNode(true); c.querySelectorAll("rt").forEach((r) => r.remove()); c.querySelectorAll("br,small").forEach((r) => r.replaceWith("。")); return c.textContent; }).join("。 ");
+  const u = new SpeechSynthesisUtterance(kVoice(text)), v = speechSynthesis.getVoices().filter((x) => /^ja/i.test(x.lang));
+  u.lang = "ja-JP"; u.rate = 0.9; if (v.length) u.voice = v.find((x) => x.localService) || v[0];
+  u.onend = () => { if (kTalking === sel) kTalking = null; };
+  u.onerror = (e) => { if (e.error === "canceled" || e.error === "interrupted") return; kTalking = null; no(); };
+  kTalking = sel; kSpeak.u = u; speechSynthesis.speak(u);
 }
 
 /* ================= キャンプ場 ================= */
@@ -1712,11 +1840,11 @@ async function qrFile(file) {
 /* ================= 表示 ================= */
 function render() {
   cancelCampLionDrag();
-  $("app").innerHTML = view === "forest" ? vForest() : view === "map" ? vMap() : view === "site" ? vSite() : vCamp();
+  $("app").innerHTML = view === "forest" ? vForest() : view === "map" ? vMap() : view === "site" ? vSite() : view === "kfree" ? vFree() : vCamp();
   document.body.classList.toggle("outdoor", view === "forest" || view === "map");
   document.body.classList.toggle("forestbg", view === "forest" || view === "map");
   fitForest();
-  const first = document.querySelector(".qcard input:not([disabled])"); if (first && !solved && intro < 0) first.focus({ preventScroll: true });
+  const ins = [...document.querySelectorAll(".qcard input:not([disabled])")], first = ins.find((e) => !e.value) || ins[0]; if (first && !solved && intro < 0) first.focus({ preventScroll: true });
 }
 // Positions share the existing local save and QR transfer data.
 const campLionNames = { hana: 'はなまらいおん', niji: 'にじまらいおん' };

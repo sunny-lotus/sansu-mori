@@ -79,8 +79,9 @@ try {
         assert(run('solved'));
       } else if (area === 'kawari') {
         const choice = run('!!A().camps[ci].qs[qi].c');
-        if (!choice) d.getElementById('a1').value = run('kAnswer(A().camps[ci].qs[qi])');
-        run(choice ? 'kCheck(kAnswer(A().camps[ci].qs[qi]))' : 'kCheck()');
+        if (run("A().camps[ci].qs[qi].t === 'fill'")) run("X.fill={1:'2',2:'3',3:'4',4:'5'};kFill();");
+        else if (!choice) d.getElementById('a1').value = run('kAnswer(A().camps[ci].qs[qi])');
+        if (!run('solved')) run(choice ? 'kCheck(kAnswer(A().camps[ci].qs[qi]))' : 'kCheck()');
         assert(run('solved'));
       } else if (area === 'bunsu') {
         const q = json('A().camps[ci].qs[qi]');
