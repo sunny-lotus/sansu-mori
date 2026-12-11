@@ -1,7 +1,7 @@
 # 算数の森 Canva向け版を つくる（index.html から、絵と スクリプトを 1つの HTML に まとめる）
 # つかい方： python build.py
 # できるもの： ../sansu-mori/算数の森-Canva向け版.html
-import base64, io, re, pathlib, sys
+import base64, io, os, re, pathlib, sys
 from PIL import Image
 
 project = pathlib.Path(__file__).resolve().parent.parent
@@ -88,8 +88,12 @@ jsqr = '/* jsQR, Copyright Cosmo Wolfe.\n' + jsqr_license + '\n*/\n' + (ROOT / '
 s = s.replace('<head>', '<head>\n<script>' + jsqr.replace('</script', '<\\/script') + '</script>')
 s = re.sub(r'function loadJsQR\(\) \{[\s\S]*?\n\}', 'function loadJsQR() { return Promise.resolve(window.jsQR); }', s, count=1)
 s = re.sub(r'<link\b[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', '', s)
-# 花畑の 読み上げの 声も 中に 入れる
-need('function loadVoice() {', (ROOT / 'common/voice.js').read_text(encoding='utf-8') + 'function loadVoice() {')
+# 読み上げの 声：Canva版は 先に 作った 声を 入れない（2026-12-10 先生「声はそもそもなしで」。ぜんぶ 入れると 18.7MB）。
+# 「きく」ボタンは 端末の 声で 読む。VOICE_AREAS=kawari,gaisu などと 書くと、その 場所の 声だけ 入れる
+want = [a for a in os.environ.get('VOICE_AREAS', '').split(',') if a]
+voices = 'window.K_VOICE = window.K_VOICE || {}; window.K_VOICE_DONE = {gaisu: 1, menseki: 1, bunsu: 1, kawari: 1};\n'
+voices += ''.join(p.read_text(encoding='utf-8') for p in sorted((ROOT / 'common').glob('voice-*.js')) if p.stem[6:] in want)
+need('function loadVoice(a) {', voices.replace('</script', '<\\/script') + 'function loadVoice(a) {')
 # 5) まなびひろばへ もどる ボタンは Canva版へ
 need("location.href='https://sunny-lotus.github.io/manabi-portal/'", "location.href='" + CANVA_PORTAL + "'")
 

@@ -200,6 +200,9 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .kfree button.on{background:var(--now-soft)}
 .kread{margin-left:auto;display:flex;gap:8px}
 .kread button,.side .kread button{font-size:13px;padding:2px 12px;border-radius:999px;color:var(--ink)}
+.step .kread button{padding:0 12px;line-height:18px}
+.kread button{white-space:nowrap}
+@media(max-width:820px){.step{flex-wrap:wrap}}
 ruby{ruby-position:over}
 rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans-serif}
 .nb{white-space:nowrap}
@@ -340,7 +343,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
   <details><summary>音量</summary><div class="sound-volumes">
   <label for="volume-bgm">BGM <output id="value-bgm">18%</output></label><input id="volume-bgm" type="range" min="0" max="100" value="18">
   <label for="volume-se">効果音 <output id="value-se">32%</output></label><input id="volume-se" type="range" min="0" max="100" value="32">
-  <small>花畑の読み上げ：VOICEVOX:ずんだもん、VOICEVOX:四国めたん。録音音源：<a href="https://versilian-studios.com/vcsl/" target="_blank" rel="noopener">VCSL</a>（Versilian Studios・協力演奏者、CC0）。フルート・チェロ：<a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">VSCO 2 CE</a>（CC0）。BGM「こもれびの小道」第2版。<a href="https://github.com/sunny-lotus/sansu-mori/blob/main/docs/music/SPEC.md" target="_blank" rel="noopener">曲の仕様・制作記録</a>。効果音：<a href="https://kenney.nl/assets/interface-sounds" target="_blank" rel="noopener">Kenney</a>（Interface Sounds / Impact Sounds / RPG Audio、CC0）。<a href="https://github.com/sunny-lotus/sansu-mori/blob/main/docs/sfx/SPEC.md" target="_blank" rel="noopener">効果音の選定記録</a></small></div></details></div>
+  <small>読み上げ：VOICEVOX:ずんだもん、VOICEVOX:四国めたん。録音音源：<a href="https://versilian-studios.com/vcsl/" target="_blank" rel="noopener">VCSL</a>（Versilian Studios・協力演奏者、CC0）。フルート・チェロ：<a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">VSCO 2 CE</a>（CC0）。BGM「こもれびの小道」第2版。<a href="https://github.com/sunny-lotus/sansu-mori/blob/main/docs/music/SPEC.md" target="_blank" rel="noopener">曲の仕様・制作記録</a>。効果音：<a href="https://kenney.nl/assets/interface-sounds" target="_blank" rel="noopener">Kenney</a>（Interface Sounds / Impact Sounds / RPG Audio、CC0）。<a href="https://github.com/sunny-lotus/sansu-mori/blob/main/docs/sfx/SPEC.md" target="_blank" rel="noopener">効果音の選定記録</a></small></div></details></div>
   <p id="sound-status" role="status">音を出すときは ONにしてね。</p>
 </section>
 <div id="app"></div>
@@ -623,7 +626,7 @@ const $ = (id) => document.getElementById(id);
 const L = (k, m) => `<span class="lion">${Lions.svg(k, m)}</span>`;
 let dailySession = null;
 const go = (v) => { kHush(); if (dailySession) { dailySession = null; solved = false; } view = v; if (v !== "site") room = "site"; render(); window.scrollTo(0, 0); };
-function startCamp(i) { if (area === "kawari") loadVoice().catch(() => {}); dailySession = null; view = "camp"; ci = i; qi = 0; newQ(); intro = 0; render(); window.scrollTo(0, 0); }
+function startCamp(i) { loadVoice().catch(() => {}); dailySession = null; view = "camp"; ci = i; qi = 0; newQ(); intro = 0; render(); window.scrollTo(0, 0); }
 function newQ() { kHush(); miss = 0; solved = false; last = null; X = {}; nl = null; mini = null; m3Drag = false; }
 function matsHTML(bump) { return `<div class="mats" id="mats">${MATS.map((m) => `<span class="mat ${bump === m.key ? "bump" : ""}" title="${m.name}"><img src="${m.img}" alt="${m.name}">${prog.mats[m.key]}</span>`).join("")}${RARES.filter((r) => prog.rare[r.key] > 0).map((r) => `<span class="mat rare ${bump === r.key ? "bump" : ""}" title="${r.name}"><img src="${r.img}" alt="${r.name}">${prog.rare[r.key]}</span>`).join("")}</div>`; }
 function talkHTML(lines, ctl) {
@@ -800,7 +803,7 @@ function vCamp() {
   return `<header class="bar"><button class="back" onclick="go('${dailySession ? "forest" : "map"}')">◀ ${dailySession ? "森へ" : A().name}</button><h1 class="k">${dailySession ? "きょうの 1問" : "キャンプ" + (ci + 1)}　${c.name}</h1><span class="sp"></span>${matsHTML()}</header>
   <main><div class="campv${kw ? " kw" + (kFuri ? " furi" : "") : ""}">
     <section class="qcard">
-      <div class="step">${(dailySession ? [q] : c.qs).map((_, i) => `<i class="${i < stepIndex || (i === stepIndex && solved) ? "ok" : i === stepIndex ? "cur" : ""}"></i>`).join("")} もんだい ${dailySession ? "1／1" : (qi + 1) + "／" + c.qs.length}${kw ? kReadQ() : ""}</div>
+      <div class="step">${(dailySession ? [q] : c.qs).map((_, i) => `<i class="${i < stepIndex || (i === stepIndex && solved) ? "ok" : i === stepIndex ? "cur" : ""}"></i>`).join("")} もんだい ${dailySession ? "1／1" : (qi + 1) + "／" + c.qs.length}${kReadQ()}</div>
       ${kRuby(body.card)}
       ${body.tool ? `<div class="tool">${kRuby(body.tool)}</div>` : ""}
     </section>
@@ -1635,62 +1638,74 @@ function kRuby(h) {
   return h.split(/(<svg[\s\S]*?<\/svg>)/).map((p) => p.startsWith("<svg") ? p : p.replace(/(<[^>]*>)|([^<]+)/g, (m, tag, t) => tag || t.replace(/[^\s、。]+[、。」！？]*/g, (w) => { const y = kYomi(w); return y === w ? w : `<span class="nb">${y}</span>`; }))).join("");
 }
 const kTalk = (lines) => lines.map(([a, b, t, c]) => [a, b, kRuby(t), c]);
-const kReadQ = () => `<span class="kread"><button onclick="kFuriSet()">ふりがな ${kFuri ? "ON" : "OFF"}</button><button onclick="kSpeak('.qcard h3, .kpick:not(.kfree) button',this)">もんだいを きく</button></span>`;
-const kReadHint = () => area === "kawari" ? `<span class="kread"><button onclick="kSpeak('.side .bub',this)">らいおんの 話を きく</button></span>` : "";
+// 読み上げは どの 場所でも 使える（ふりがなは 花畑だけ）。問題は 問いの 文と、分数の 式
+const kQSel = () => area === "kawari" ? ".qcard h3, .kpick:not(.kfree) button" : ".qcard h3, .qcard .fbig";
+const kReadQ = () => `<span class="kread">${area === "kawari" ? `<button onclick="kFuriSet()">ふりがな ${kFuri ? "ON" : "OFF"}</button>` : ""}<button onclick="kSpeak(kQSel(),this)">もんだいを きく</button></span>`;
+const kReadHint = () => `<span class="kread"><button onclick="kSpeak('.side .bub',this)">らいおんの 話を きく</button></span>`;
 function kFuriSet() { kFuri = !kFuri; try { localStorage.setItem("sansu-mori-furigana", kFuri ? "on" : "off"); } catch (e) {} render(); }
 let kTalking = null;
 function kHush() { kTalking = null; kPlay.n++; if (kPlay.src) { try { kPlay.src.stop(); } catch (e) {} kPlay.src = null; } try { speechSynthesis.cancel(); } catch (e) {} }
-// 声に 出す ための 文に する（□・○・記号・読みまちがえやすい ことば）
+// 声に 出す ための 文に する（□・○・記号・読みまちがえやすい ことば）。先に 作った 声が ない 文だけ、端末の 声で 読む
 function kVoice(t) {
-  return t.replace(/\s+/g, " ").replace(/([。？！])[。 ]+/g, "$1 ").replace(/1辺/g, "いっぺん").replace(/2人/g, "ふたり").replace(/何cm/g, "なんセンチメートル").replace(/cm/g, "センチメートル").replace(/○の 行/g, "まるの ぎょう")
-    .replace(/□/g, "しかく").replace(/○/g, "まる").replace(/＋/g, " たす ").replace(/－/g, " ひく ").replace(/×/g, " かける ").replace(/÷/g, " わる ").replace(/＝/g, " は ");
+  return t.replace(/\s+/g, " ").replace(/([。？！])[。 ]+/g, "$1 ").replace(/1辺/g, "いっぺん").replace(/2人/g, "ふたり").replace(/(\d+)\/□/g, "しかくぶんの$1").replace(/分の/g, "ぶんの").replace(/の位/g, "のくらい").replace(/がい数/g, "がいすう").replace(/数直線/g, "すうちょくせん").replace(/・/g, "、").replace(/×を/g, "ばつを")
+    .replace(/cm²/g, "平方センチメートル").replace(/m²/g, "平方メートル").replace(/何cm/g, "なんセンチメートル").replace(/cm/g, "センチメートル").replace(/(\d) ?m(?![a-z])/g, "$1メートル").replace(/○の 行/g, "まるの ぎょう").replace(/[↓↑▲●]/g, (c) => ({ "↓": "やじるし", "↑": "やじるし", "▲": "さんかく", "●": "まる" })[c])
+    .replace(/□/g, "しかく").replace(/○/g, "まる").replace(/＋/g, " たす ").replace(/[－−]/g, " ひく ").replace(/×/g, " かける ").replace(/÷/g, " わる ").replace(/＝/g, " は ");
 }
-// 先に 作った 声（common/voice.js）。花畑に 入ったら 読みこんで おく
+// 先に 作った 声（common/voice-場所.js）。場所に 入ったら 読みこんで おく
 const kPlay = { n: 0, src: null, ctx: null };
-let kVoiceLib = null;
-function loadVoice() {
-  if (window.K_VOICE) return Promise.resolve(window.K_VOICE);
-  if (!kVoiceLib) kVoiceLib = new Promise((ok, ng) => { const s = document.createElement("script"); s.src = "common/voice.js"; s.onload = () => ok(window.K_VOICE); s.onerror = () => { kVoiceLib = null; ng(new Error("voice")); }; document.head.appendChild(s); });
-  return kVoiceLib;
+const kVoiceLib = {};
+function loadVoice(a) {
+  a = a || area;
+  if (window.K_VOICE_DONE && window.K_VOICE_DONE[a]) return Promise.resolve(window.K_VOICE);
+  if (!kVoiceLib[a]) kVoiceLib[a] = new Promise((ok, ng) => { const s = document.createElement("script"); s.src = `common/voice-${a}.js`; s.onload = () => ok(window.K_VOICE); s.onerror = () => { kVoiceLib[a] = null; ng(new Error("voice")); }; document.head.appendChild(s); });
+  return kVoiceLib[a];
 }
 // 画面の 文を、1文ずつに 分ける。問題は にじまらいおん、ふきだしは その らいおんが 読む
-function kLines(sel) {
-  return [...document.querySelectorAll(sel)].flatMap((e) => {
+// 分数（たての 形）は「4分の3」、帯分数は「2と 4分の3」と 読む
+function kLines(sel, root) {
+  return [...(root || document).querySelectorAll(sel)].flatMap((e) => {
     const c = e.cloneNode(true), who = e.closest(".row.hana") ? "h" : "n";
     c.querySelectorAll("rt,small").forEach((r) => r.remove()); c.querySelectorAll("br").forEach((r) => r.replaceWith("。"));
+    c.querySelectorAll(".fx").forEach((f) => { const [n, d] = [...f.children].map((b) => b.textContent), p = f.previousSibling; f.replaceWith(`${p && p.nodeType === 1 && p.classList.contains("fw") ? "と " : " "}${d}分の${n} `); });
     return c.textContent.replace(/\s+/g, " ").split(/(?<=[。！？])/).map((t) => t.trim()).filter((t) => /[^。！？\s」]/.test(t)).map((t) => [who, t]);
   });
 }
+const kKey = ([w, t]) => w + t.replace(/ /g, "");
 async function kSpeak(sel, b) {
   if (kTalking === sel) { kHush(); return; }
   kHush(); kTalking = sel;
   const n = kPlay.n, lines = kLines(sel);
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext; kPlay.ctx = kPlay.ctx || new AC();
-    const up = kPlay.ctx.resume(), V = await loadVoice(), keys = lines.map(([w, t]) => w + t.replace(/ /g, ""));
+  let V = {}, ctx = null;
+  try { const AC = window.AudioContext || window.webkitAudioContext; ctx = kPlay.ctx = kPlay.ctx || new AC(); ctx.resume(); V = await loadVoice(); } catch (e) {}
+  if (n !== kPlay.n) return;
+  // 声が ある 文は らいおんの 声、ない 文（こたえた 数が 入る 文など）は 端末の 声で 読む
+  let said = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const clip = ctx && V && V[kKey(lines[i])], gap = i && lines[i][0] !== lines[i - 1][0] ? 0.25 : 0.05;
+    let ok = false;
+    if (clip) try {
+      const buf = await ctx.decodeAudioData(Uint8Array.from(atob(clip), (c) => c.charCodeAt(0)).buffer);
+      if (n !== kPlay.n) return;
+      const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); kPlay.src = src;
+      await new Promise((go) => { src.onended = go; src.start(ctx.currentTime + gap); }); ok = true;
+    } catch (e) {}
     if (n !== kPlay.n) return;
-    // 1つでも 声が ない 文が あれば（自分で 数を 決めて ためす など）、ぜんぶ 端末の 声で 読む
-    if (!keys.every((k) => V[k])) throw new Error("no clip");
-    await up;
-    for (let i = 0; i < keys.length; i++) {
-      const buf = await kPlay.ctx.decodeAudioData(Uint8Array.from(atob(V[keys[i]]), (c) => c.charCodeAt(0)).buffer);
-      if (n !== kPlay.n) return;
-      const src = kPlay.ctx.createBufferSource(); src.buffer = buf; src.connect(kPlay.ctx.destination); kPlay.src = src;
-      await new Promise((ok) => { src.onended = ok; src.start(kPlay.ctx.currentTime + (i && lines[i][0] !== lines[i - 1][0] ? 0.25 : 0.05)); });
-      if (n !== kPlay.n) return;
-    }
-    kTalking = null; kPlay.src = null;
-  } catch (e) { if (n === kPlay.n) kDevice(sel, b, lines); }
+    if (!ok) ok = await kDevice(lines[i][1]);
+    if (n !== kPlay.n) return;
+    said += ok ? 1 : 0;
+  }
+  kTalking = null; kPlay.src = null;
+  if (lines.length && !said && b) b.textContent = "この 端末では 声が 出ないよ";
 }
-// 端末の 声で 読む
-function kDevice(sel, b, lines) {
-  const no = () => { kTalking = null; b.textContent = "この 端末では 声が 出ないよ"; };
-  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { no(); return; }
-  const u = new SpeechSynthesisUtterance(kVoice(lines.map((l) => l[1]).join(" "))), v = speechSynthesis.getVoices().filter((x) => /^ja/i.test(x.lang));
-  u.lang = "ja-JP"; u.rate = 0.9; if (v.length) u.voice = v.find((x) => x.localService) || v[0];
-  u.onend = () => { if (kTalking === sel) kTalking = null; };
-  u.onerror = (e) => { if (e.error === "canceled" || e.error === "interrupted") return; no(); };
-  kSpeak.u = u; speechSynthesis.speak(u);
+// 端末の 声で 1文 読む（おわったら true）
+function kDevice(t) {
+  return new Promise((done) => {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { done(false); return; }
+    const u = new SpeechSynthesisUtterance(kVoice(t)), v = speechSynthesis.getVoices().filter((x) => /^ja/i.test(x.lang));
+    u.lang = "ja-JP"; u.rate = 0.9; if (v.length) u.voice = v.find((x) => x.localService) || v[0];
+    u.onend = () => done(true); u.onerror = () => done(false);
+    kSpeak.u = u; speechSynthesis.speak(u);
+  });
 }
 
 /* ================= キャンプ場 ================= */
