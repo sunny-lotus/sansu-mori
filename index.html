@@ -222,6 +222,8 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .tool h4{margin:0 0 8px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tool h4 button{font-size:13px;padding:2px 12px;border-radius:999px}
 .nl{width:100%;height:auto;display:block;touch-action:none;cursor:pointer}
+/* スマホの 幅では 数直線が ちぢんで、字が 6〜11px に なって いた。字だけ 大きく する */
+@media (max-width:600px){.nl{overflow:visible;margin:16px 0 8px}.nl text{font-size:26px}}
 .nlctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .nlctl .stepb{padding:4px 12px;font-size:16px}
 .nlctl .val{font-size:28px;min-width:4.5em;text-align:right}
