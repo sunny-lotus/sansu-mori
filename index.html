@@ -155,6 +155,8 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .ansrow button{font-size:20px;font-weight:700;padding:8px 24px}
 .ansrow .lbl{font-size:20px;min-width:5em}
 .methods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.methods .go{justify-content:flex-end;align-items:flex-start}  /* こたえるを 3つの 箱の 横に（1366×768 で 下に はみ出して いた） */
+@media (min-width:821px){.methods:has(.go){grid-template-columns:repeat(3,1fr) auto}}
 .methods .ansrow{flex-direction:column;align-items:stretch;gap:8px}
 .methods .ansrow .lbl{min-width:0}
 .methods .ansrow input{width:100%}
@@ -165,6 +167,9 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .fexp{font-family:"Klee One",serif;font-weight:600}
 .fbig{font-size:36px;margin:4px 0 8px}
 .fans{align-items:center}
+/* たし算・ひき算は「式 ＝ 答えの 箱」を 1行に（1366×768 で 下に 60px はみ出して いた） */
+.frow{display:flex;align-items:center;column-gap:16px;flex-wrap:wrap}
+.frow > :not(.fexp):not(.fans){flex-basis:100%}
 .ansrow input.fin{width:2.4em;padding:2px 6px;text-align:center}
 .fbox{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
 .fbox i{display:block;align-self:stretch;border-top:3px solid var(--ink)}
@@ -950,8 +955,7 @@ function camp3(q) {
       : `<input id="c3-${m}" class="${X.ng && X.ng.includes(m) ? "ng" : ""}" inputmode="numeric" autocomplete="off" aria-label="${MNAME[m]}" value="${X.val && X.val[m] != null ? X.val[m] : ""}" onkeydown="if(event.key==='Enter')c3Check()">`}</div>`; };
   const card = `<h3 class="k">${q.n} を、3つの やり方で 一万の位までの がい数に しよう。</h3>
     ${digitsHTML(q.n, lvl >= 2 || solved ? (lvl >= 3 || solved ? 2 : 1) : 0, look)}
-    <div class="methods">${C3M.map(row).join("")}</div>
-    ${solved ? "" : `<div class="ansrow"><button class="dark" onclick="c3Check()">こたえる</button></div>`}`;
+    <div class="methods">${C3M.map(row).join("")}${solved ? "" : `<div class="ansrow go"><button class="dark" onclick="c3Check()">こたえる</button></div>`}</div>`;
   const tool = `<h4>矢印で 見る：${C3M.map((m) => `<button onclick="showArrow('${m}')">${MNAME[m]}</button>`).join("")}<button onclick="X.anim=[];drawMini()">けす</button></h4>${miniHTML()}`;
   const firstNg = X.ng && X.ng[0], rest = q.n % u, d = Math.floor(q.n / 1000) % 10;
   const tip = { half: `四捨五入は、千の位の 数字で きめるよ。千の位は 「${d}」。`,
@@ -1357,7 +1361,7 @@ function f4(q) {
   const units = Math.max(Math.ceil(N / d), 1);
   if (X.s == null) X.s = 0;
   const st = solved ? 2 : Math.max(X.s, lvl >= 3 ? 2 : lvl >= 2 ? 1 : 0);
-  const card = `<h3 class="k">計算 しよう。</h3><div class="fexp fbig">${fm(x[0], x[1], d)} ＋ ${fm(y[0], y[1], d)} ＝ ${solved ? fShow(N, d) : ""}</div>${fAnsHTML("any", "")}`;
+  const card = `<h3 class="k">計算 しよう。</h3><div class="frow"><div class="fexp fbig">${fm(x[0], x[1], d)} ＋ ${fm(y[0], y[1], d)} ＝ ${solved ? fShow(N, d) : ""}</div>${fAnsHTML("any", "")}</div>`;
   let tapes;
   if (st === 0) tapes = tapeSVG("ft4a", units, d, (i) => (i < Nx ? C_A : null), { whole: (u) => (u + 1) * d <= x[0] * d, wholeFill: C_A, h: 36, label: "1つ目の 数" }) + tapeSVG("ft4b", units, d, (i) => (i < Ny ? C_B : null), { whole: (u) => (u + 1) * d <= y[0] * d, wholeFill: C_B, h: 36, label: "2つ目の 数" });
   else tapes = tapeSVG("ft4", units, d, (i) => (i < Nx ? C_A : i < N ? C_B : null), { whole: (u) => st === 2 && (u + 1) * d <= N, wholeFill: C_W, label: "つないだ テープ" });
@@ -1384,7 +1388,7 @@ function f5(q) {
   const wholes = x[0] - (br ? 1 : 0);
   const can = loose >= y[1];
   const cross = (i) => took && can && i >= Nx - Ny && i < Nx;
-  const card = `<h3 class="k">計算 しよう。</h3><div class="fexp fbig">${fm(x[0], x[1], d)} － ${fm(y[0], y[1], d)} ＝ ${solved ? fShow(N, d) : ""}</div>${fAnsHTML("any", "")}`;
+  const card = `<h3 class="k">計算 しよう。</h3><div class="frow"><div class="fexp fbig">${fm(x[0], x[1], d)} － ${fm(y[0], y[1], d)} ＝ ${solved ? fShow(N, d) : ""}</div>${fAnsHTML("any", "")}</div>`;
   const tool = `<h4>テープで たしかめよう
       <button onclick="X.b=true;render()">1を ばらす</button><button onclick="X.t=true;render()">ひく</button><button onclick="X.b=false;X.t=false;render()">もとに もどす</button></h4>
     ${tapeSVG("ft5", units, d, (i) => (i < Nx ? C_A : null), { whole: (u) => u < wholes && !(took && can && (u + 1) * d > Nx - Ny), wholeFill: C_A, cross, label: "ひかれる 数の テープ" })}
