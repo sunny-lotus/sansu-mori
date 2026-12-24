@@ -831,6 +831,8 @@ function wrong(v) {
   // まちがえた 答えを 入れたまま 見せる（消えると、何と 書いたか わからなく なる）。えらんで あるので、そのまま 打てば 書きかわる
   const ins = [...document.querySelectorAll(".qcard input:not([disabled])")];
   if (ins.length === 1 && !ins[0].value && (typeof v === "number" || typeof v === "string") && String(v) !== "") { ins[0].value = v; ins[0].select(); }
+  // 分数（帯分数・分子・分母）も 入れたまま
+  if (v && typeof v === "object" && "n" in v && "d" in v) { [["fw", v.w], ["fn", v.n], ["fd", v.d]].forEach(([id, x]) => { const e = $(id); if (e && !e.value && x != null) e.value = x; }); }
 }
 function nextQ() {
   // 2回おし・おしっぱなしで 材料が ふえないように（とけた 問題 1つに 1回だけ）
