@@ -826,7 +826,12 @@ function sideHTML(body) {
       : `<div class="lvl">ヒント ${Array.from({ length: top }, (_, i) => i + 1).map((i) => `<i class="${lvl >= i ? "on" : ""}"></i>`).join("")}</div>
          ${lvl < top ? `<button class="more" onclick="kMore()">${lvl === 4 ? "らいおんと いっしょに たしかめる" : "もっと ヒント"}</button>` : ""}`}`;
 }
-function wrong(v) { miss++; last = v; render(); }
+function wrong(v) {
+  miss++; last = v; render();
+  // まちがえた 答えを 入れたまま 見せる（消えると、何と 書いたか わからなく なる）。えらんで あるので、そのまま 打てば 書きかわる
+  const ins = [...document.querySelectorAll(".qcard input:not([disabled])")];
+  if (ins.length === 1 && !ins[0].value && (typeof v === "number" || typeof v === "string") && String(v) !== "") { ins[0].value = v; ins[0].select(); }
+}
 function nextQ() {
   // 2回おし・おしっぱなしで 材料が ふえないように（とけた 問題 1つに 1回だけ）
   if (!solved) return; solved = false;
