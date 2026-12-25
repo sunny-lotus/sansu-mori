@@ -157,6 +157,8 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .ansrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .ansrow input{font-family:"Klee One",serif;font-weight:600;font-size:28px;width:6.5em;padding:4px 16px;border:2px solid var(--ink);border-radius:var(--r);text-align:right;background:var(--white)}
 .ansrow input:focus{outline:3px solid var(--now);outline-offset:2px}
+/* キーボード（Tab）で 動かした とき、いま えらんで いる ものを はっきり 見せる（ブラウザの 1pxの 線は 森の 絵の 上で 見えなかった） */
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #285db3;outline-offset:3px}
 .ansrow input.ok{background:var(--theme-soft)}
 .ansrow input.ng{background:#fbe1dd}
 .ansrow button{font-size:20px;font-weight:700;padding:8px 24px}
