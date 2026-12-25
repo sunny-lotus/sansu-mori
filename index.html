@@ -2047,6 +2047,13 @@ document.addEventListener('animationend', e => {
 });
 // Enter の おしっぱなし（くりかえし入力）は つかわない
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) { e.preventDefault(); e.stopPropagation(); } }, true);
+// 入れる らんが いくつか ある とき、あとの らんが 空なら、Enter で つぎの らんへ すすむ（空の まま こたえて「おしい」に ならない）
+document.addEventListener('keydown', e => {
+  const t = e.target; if (e.key !== 'Enter' || e.isComposing || !t.matches || !t.matches('.qcard input')) return;
+  const all = [...t.closest('.qcard').querySelectorAll('input')].filter(i => i.offsetParent && !i.disabled);
+  const next = all.slice(all.indexOf(t) + 1).find(i => !i.value.trim());
+  if (next) { e.preventDefault(); e.stopPropagation(); next.focus(); }
+}, true);
 document.addEventListener('keydown', e => {
   const node = e.target.closest?.('#board .camp-lion'), delta = {ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[e.key];
   if (!node || view !== 'site' || !delta) return;
