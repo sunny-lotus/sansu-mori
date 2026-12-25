@@ -211,6 +211,7 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .kread button,.side .kread button{font-size:13px;padding:2px 12px;border-radius:999px;color:var(--ink)}
 .step .kread button{padding:0 12px;line-height:18px}
 .kread button{white-space:nowrap}
+@media (max-width:600px){.kread button,.step .kread button{min-height:32px}}  /* スマホでは 高さ 22px で、ゆびで おしにくかった */
 @media(max-width:820px){.step{flex-wrap:wrap}}
 ruby{ruby-position:over}
 rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans-serif}
