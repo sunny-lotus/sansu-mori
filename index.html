@@ -852,6 +852,7 @@ function wrong(v) {
   if (v && typeof v === "object" && "n" in v && "d" in v) { [["fw", v.w], ["fn", v.n], ["fd", v.d]].forEach(([id, x]) => { const e = $(id); if (e && !e.value && x != null) e.value = x; }); }
 }
 function nextQ() {
+  intro = -1; // しょうかいを 読まずに 1問目を といても、2問目で また しょうかいが 出ないように
   // 2回おし・おしっぱなしで 材料が ふえないように（とけた 問題 1つに 1回だけ）
   if (!solved) return; solved = false;
   if (document.activeElement) document.activeElement.blur();
