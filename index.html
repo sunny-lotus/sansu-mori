@@ -663,7 +663,7 @@ function gainRare(key) {
 /* ================= 森の地図 ================= */
 function vForest() {
   const done = prog.cleared.filter(Boolean).length, any = Object.keys(prog.lv).length;
-  const msg = !any && !done ? [["hana", "happy", "さんすうの森へ ようこそ！"], ["niji", "normal", "がい数の 森で 問題を といて、材料を もって かえろう。キャンプ場が すこしずつ 大きく なるよ。"]]
+  const msg = !any && !done ? [["hana", "happy", "さんすうの森へ ようこそ！"], ["niji", "normal", "森や 池、花畑で 問題を といて、材料を もって かえろう。キャンプ場が すこしずつ 大きく なるよ。"]]
     : [["hana", "happy", done === 5 ? "がい数の 森の おくまで 行ったね！ すごい！" : `がい数の 森は キャンプ ${done}／5。ゆっくりで いいよ。`], ["niji", "normal", !prog.area.kawari.some(Boolean) ? "あたらしく 「変わり方の 花畑」に 行けるように なったよ！ 花びらが もらえるんだ。" : !prog.area.bunsu.some(Boolean) ? "あたらしく 「分数の 森」に 行けるように なったよ！ 木の実が もらえるんだ。" : !prog.area.menseki.some(Boolean) ? "あたらしく 「面積の 池」に 行けるように なったよ！ 石が もらえるんだ。" : any ? "キャンプ場も にぎやかに なってきたね。" : "材料が たまったら、キャンプ場で ものを つくってみよう。"]];
   return `<header class="bar"><h1 class="k">さんすうの森</h1><span class="sp"></span>${matsHTML()}
       <button class="link" onclick="readQR()">QRを よみこむ</button><button class="link" onclick="location.href='https://sunny-lotus.github.io/manabi-portal/'">まなびひろばへ</button></header>
