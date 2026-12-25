@@ -85,7 +85,7 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .board.house-room{background-image:linear-gradient(to bottom,transparent 64%,rgba(78,70,66,.24) 67%),var(--room-bg)}
 .areabox{overflow-x:auto;margin:0 0 16px;max-width:100%}\n.campv>*{min-width:0}
 .areasvg{display:block;max-width:100%;height:auto;margin:0 auto;touch-action:none}
-@media (max-width:600px){.areasvg text{font-size:18px}.areasvg[aria-label^="長方形の よこを"] text{font-size:20px}}  /* スマホの 幅で 図が ちぢみ、「たて 4cm」が 12px に なって いた */
+@media (max-width:600px){.areasvg{overflow:visible}.areasvg text{font-size:18px}.areasvg[aria-label^="長方形の よこを"] text{font-size:20px}}  /* スマホの 幅で 図が ちぢみ、「たて 4cm」が 12px に なって いた */
 .m3drag .areasvg{cursor:ew-resize}
 .forest .spot:disabled:hover{transform:translate(-50%,-100%)}
 .forest .guide{position:absolute;right:24px;top:24px;width:320px}
@@ -180,7 +180,7 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .fnote{font-size:13px;margin:8px 0 0}
 .ftape{display:block;width:100%;max-width:640px;height:auto;touch-action:manipulation;user-select:none}
 .fline .ftape{max-width:680px}
-@media (max-width:600px){.ftape text{font-size:26px}}  /* スマホの 幅で テープの 数字が 12px に ちぢんで いた */
+@media (max-width:600px){.ftape text{font-size:26px}.ftape text.cnt{font-size:18px}.ftape text.cnt.sm{font-size:13px}}  /* スマホの 幅で テープの 数字が 12px に ちぢんで いた */
 .fmsg{margin:4px 0 0;font-size:20px}
 /* 変わり方の 花畑 */
 .qcard h3.kq{font-size:20px;margin-bottom:8px}
@@ -1300,7 +1300,7 @@ function f1(q) {
     const X0 = x0 + i * cw, big = i % d === 0;
     g += `<path d="M${X0} ${y - (big ? 14 : 8)}V${y + (big ? 14 : 8)}" stroke="#2b2118" stroke-width="${big ? 3 : 2}"/>`;
     if (big) g += `<text x="${X0}" y="${y + 38}" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2118" font-family="Klee One">${i / d}</text>`;
-    if ((lvl >= 2 || solved) && i > 0 && i <= k) g += `<text x="${X0}" y="${y - 20}" text-anchor="middle" font-size="${cw < 24 ? 11 : 14}" font-weight="700" fill="#c47f00" font-family="BIZ UDPGothic">${i}</text>`;
+    if ((lvl >= 2 || solved) && i > 0 && i <= k) g += `<text class="cnt${cw < 24 ? " sm" : ""}" x="${X0}" y="${y - 20}" text-anchor="middle" font-size="${cw < 24 ? 11 : 14}" font-weight="700" fill="#c47f00" font-family="BIZ UDPGothic">${i}</text>`;
   }
   const ax = x0 + k * cw;
   g += `<path d="M${ax} ${y - 52}V${y - (lvl >= 2 || solved ? 36 : 18)}" stroke="#d9483b" stroke-width="4"/><path d="M${ax - 9} ${y - (lvl >= 2 || solved ? 46 : 28)}L${ax} ${y - (lvl >= 2 || solved ? 34 : 16)}L${ax + 9} ${y - (lvl >= 2 || solved ? 46 : 28)}" fill="none" stroke="#d9483b" stroke-width="4"/>`;
