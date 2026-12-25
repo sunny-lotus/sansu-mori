@@ -1303,7 +1303,7 @@ function f1(q) {
     if ((lvl >= 2 || solved) && i > 0 && i <= k) g += `<text class="cnt${cw < 24 ? " sm" : ""}" x="${X0}" y="${y - 20}" text-anchor="middle" font-size="${cw < 24 ? 11 : 14}" font-weight="700" fill="#c47f00" font-family="BIZ UDPGothic">${i}</text>`;
   }
   const ax = x0 + k * cw;
-  g += `<path d="M${ax} ${y - 52}V${y - (lvl >= 2 || solved ? 36 : 18)}" stroke="#d9483b" stroke-width="4"/><path d="M${ax - 9} ${y - (lvl >= 2 || solved ? 46 : 28)}L${ax} ${y - (lvl >= 2 || solved ? 34 : 16)}L${ax + 9} ${y - (lvl >= 2 || solved ? 46 : 28)}" fill="none" stroke="#d9483b" stroke-width="4"/>`;
+  g += `<path d="M${ax} ${y - (lvl >= 2 || solved ? 60 : 52)}V${y - (lvl >= 2 || solved ? 44 : 18)}" stroke="#d9483b" stroke-width="4"/><path d="M${ax - 9} ${y - (lvl >= 2 || solved ? 54 : 28)}L${ax} ${y - (lvl >= 2 || solved ? 42 : 16)}L${ax + 9} ${y - (lvl >= 2 || solved ? 54 : 28)}" fill="none" stroke="#d9483b" stroke-width="4"/>`;
   const line = `<svg class="ftape" viewBox="0 0 ${W} ${y + 48}" aria-label="0から3までの 数直線。1を ${d}等分">${g}</svg>`;
   const card = `<h3 class="k">↓の めもりは いくつかな？ 仮分数で 答えよう。</h3><div class="fline">${line}</div>${fAnsHTML("improper", fx(k, d) + (k % d === 0 ? `（${k / d}）` : ""))}`;
   const tool = `<h4>テープを タップすると、0から そこまで ぬれるよ <button onclick="X.k=0;render()">けす</button></h4>
