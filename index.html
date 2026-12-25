@@ -85,6 +85,7 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .board.house-room{background-image:linear-gradient(to bottom,transparent 64%,rgba(78,70,66,.24) 67%),var(--room-bg)}
 .areabox{overflow-x:auto;margin:0 0 16px;max-width:100%}\n.campv>*{min-width:0}
 .areasvg{display:block;max-width:100%;height:auto;margin:0 auto;touch-action:none}
+@media (max-width:600px){.areasvg text{font-size:18px}.areasvg[aria-label^="長方形の よこを"] text{font-size:20px}}  /* スマホの 幅で 図が ちぢみ、「たて 4cm」が 12px に なって いた */
 .m3drag .areasvg{cursor:ew-resize}
 .forest .spot:disabled:hover{transform:translate(-50%,-100%)}
 .forest .guide{position:absolute;right:24px;top:24px;width:320px}
