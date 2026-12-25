@@ -843,6 +843,7 @@ function sideHTML(body) {
          ${lvl < top ? `<button class="more" onclick="kMore()">${lvl === 4 ? "らいおんと いっしょに たしかめる" : "もっと ヒント"}</button>` : ""}`}`;
 }
 function wrong(v) {
+  intro = -1; // しょうかいを 読みおえずに 答えても、まちがえたら ヒントを 出す（しょうかいの 文が 出たままに なって いた）
   miss++; last = v; render();
   // まちがえた 答えを 入れたまま 見せる（消えると、何と 書いたか わからなく なる）。えらんで あるので、そのまま 打てば 書きかわる
   const ins = [...document.querySelectorAll(".qcard input:not([disabled])")];
