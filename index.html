@@ -302,7 +302,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .modal .colprev{display:flex;justify-content:center;height:120px;margin:4px 0 8px}
 .modal .colprev img{height:100%;width:auto;max-width:100%;object-fit:contain}
 .modal .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:0 0 16px}
-.modal .sw{display:flex;align-items:center;gap:6px;padding:6px 8px;font-size:14px;text-align:left;white-space:nowrap}
+.modal .sw{display:flex;align-items:center;gap:8px;padding:8px;font-size:13px;text-align:left;white-space:nowrap}
 .modal .sw i{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);flex:none}
 .modal .sw.on{outline:4px solid #f2a516;outline-offset:1px}
 .modal .sw .cost{margin-left:auto;flex-wrap:nowrap}
@@ -1228,7 +1228,7 @@ const fShow = (N, D) => { const { w, n } = fNorm(N, D); return n ? fm(w, n, D) :
 const fTot = (p, d) => p[0] * d + p[1];
 // 答えの らん。mode：any（帯分数でも 仮分数でも）・mixed（帯分数か 整数）・improper（仮分数）・num（分子だけ。分母は c）
 function fAnsHTML(mode, ansHTML, c) {
-  if (solved) return ansHTML ? `<div class="ansrow"><span class="k fexp" style="font-size:30px">${ansHTML}</span></div>` : "";
+  if (solved) return ansHTML ? `<div class="ansrow"><span class="k fexp" style="font-size:28px">${ansHTML}</span></div>` : "";
   X.v = X.v || {};
   const inp = (id, label) => `<input id="${id}" class="fin" inputmode="numeric" autocomplete="off" aria-label="${label}" value="${X.v[id] || ""}" oninput="X.v[this.id]=this.value" onkeydown="if(event.key==='Enter')fCheck()">`;
   const whole = mode === "any" || mode === "mixed" ? `<span class="fcol">${inp("fw", "整数")}<small>整数</small></span>` : "";
