@@ -2330,6 +2330,9 @@ startCamp = function (...args) { const result = beforeStageSound(...args); fores
 
 render();
 checkLoad();
+// 音量の パネルは、外を おすか Esc で とじる（スマホでは お話の 上に かぶさった ままに なって いた）
+document.addEventListener("click", (e) => { const d = document.querySelector(".sound-bar details"); if (d && d.open && !d.contains(e.target)) d.open = false; });
+document.addEventListener("keydown", (e) => { const d = document.querySelector(".sound-bar details"); if (e.key === "Escape" && d && d.open) { d.open = false; d.querySelector("summary").focus(); } });
 </script>
 </body>
 </html>
