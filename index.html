@@ -192,7 +192,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .fnote{font-size:13px;margin:8px 0 0}
 .ftape{display:block;width:100%;max-width:640px;height:auto;touch-action:manipulation;user-select:none}
 .fline .ftape{max-width:680px}
-@media (max-width:600px){.ftape text{font-size:26px}.ftape text.cnt{font-size:18px}.ftape text.cnt.sm{font-size:13px}}  /* スマホの 幅で テープの 数字が 12px に ちぢんで いた */
+@media (max-width:600px){.ftape text{font-size:var(--fs,28px)}.ftape text.cnt{font-size:18px}.ftape text.cnt.sm{font-size:13px}}  /* スマホの 幅で テープの 数字が 12px に ちぢんで いた */
 .fmsg{margin:4px 0 0;font-size:20px}
 /* 変わり方の 花畑 */
 .qcard h3.kq{font-size:20px;margin-bottom:8px}
@@ -240,7 +240,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .tool h4 button{font-size:13px;padding:2px 12px;border-radius:999px}
 .nl{width:100%;height:auto;display:block;touch-action:none;cursor:pointer}
 /* スマホの 幅では 数直線が ちぢんで、字が 6〜11px に なって いた。字だけ 大きく する */
-@media (max-width:600px){.nl{overflow:visible;margin:16px 0 8px}.nl text{font-size:26px}}
+@media (max-width:600px){.nl{overflow:visible;margin:16px 0 8px}.nl text{font-size:29px}}  /* 26px では 375px で 12.1px だった（13px 以上に） */  /* 26px では 375px で 12.1px だった（13px 以上に） */
 .nlctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .nlctl .stepb{padding:4px 12px;font-size:16px}
 .nlctl .val{font-size:28px;min-width:4.5em;text-align:right}
@@ -2013,6 +2013,9 @@ async function qrFile(file) {
 /* ================= 表示 ================= */
 // 面積の 図は スマホで ちぢむので、長さの 字が 13px より 小さく ならないように、ちぢむ ぶん 大きく する
 function fitFigText() {
+  // 分数の テープも（320px の スマホで 11px だった）。がい数の 数直線は 大きく すると 字が 重なるので しない
+  document.querySelectorAll(".qcard svg.ftape").forEach((sv) => { const vb = sv.viewBox && sv.viewBox.baseVal, w = sv.getBoundingClientRect().width;
+    if (!vb || !vb.width || !w) return; const k = vb.width / w; sv.style.setProperty("--fs", k * 13.5 > 28 ? Math.ceil(13.5 * k) + "px" : ""); });
   document.querySelectorAll(".areasvg").forEach((sv) => { const vb = sv.viewBox && sv.viewBox.baseVal, w = sv.getBoundingClientRect().width;
     if (!vb || !vb.width || !w) return; const k = vb.width / w; sv.style.setProperty("--fs", k > 1.05 ? Math.ceil(14 * k) + "px" : ""); });
 }
