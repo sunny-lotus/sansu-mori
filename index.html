@@ -1845,9 +1845,18 @@ function dragEnd(e) {
   if (!drag) return; const b = $("board"), r = b && b.getBoundingClientRect();
   // 動かさずに おした（タップ）ときは、あいて いる 場所に おく。スマホでは キャンプ場が 上の ほうに あって、ドラッグしにくいため
   if (r && drag.sx !== undefined && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 8) {
-    const inRoom = room !== "site", used = [...roomItems(room).map((it) => prog.pos[it.key]).filter(Boolean), ...Object.keys(campLionNames).map((k) => campLionPosition(k))], spots = inRoom ? [[30, 50], [70, 50], [50, 70], [20, 75], [80, 75], [50, 35]] : [[30, 40], [70, 40], [50, 48], [18, 62], [82, 62], [50, 86], [20, 85], [80, 85]];
-    const free = spots.find(([x, y]) => !used.some((u) => u && Math.abs(u[0] - x) < 12 && Math.abs(u[1] - y) < 12)) || spots[Object.keys(prog.pos).length % spots.length];
-    prog.pos[drag.key] = free.slice(); save(); forestSound.effect("place"); campSel = null; campSay = ["hana", "happy", `${itemOf(drag.key).name}を おいたよ。ドラッグで うごかせるよ。`];
+    // ほかの もの・らいおんと かさなる 面積が いちばん 小さい 場所を えらぶ（へやの 中の 大きな ものが かくれないように）
+    const inRoom = room !== "site", bw = r.width, bh = r.height, im = drag.g.querySelector("img");
+    const rects = [...b.querySelectorAll(".it, .camp-lion")].map((n) => { const q = n.getBoundingClientRect(); return [(q.left - r.left) / bw * 100, (q.top - r.top) / bh * 100, (q.right - r.left) / bw * 100, (q.bottom - r.top) / bh * 100]; });
+    const hh = itemOf(drag.key).h + (lvOf(drag.key) - 1) * 4, ww = hh * bh / bw * (im && im.naturalWidth ? im.naturalWidth / im.naturalHeight : 1);
+    let free = inRoom ? [50, 70] : [50, 50], best = Infinity;
+    for (let x = inRoom ? 15 : 20; x <= (inRoom ? 85 : 80); x += 5) for (let y = inRoom ? 50 : 35; y <= (inRoom ? 95 : 86); y += 5) {
+      const a = [x - ww / 2, y - hh, x + ww / 2, y];
+      const lap = rects.reduce((t, q) => t + Math.max(0, Math.min(a[2], q[2]) - Math.max(a[0], q[0])) * Math.max(0, Math.min(a[3], q[3]) - Math.max(a[1], q[1])), 0);
+      const score = lap * 10 + Math.hypot(x - 50, y - (inRoom ? 75 : 55)); // かさならない ところの 中で、まん中に 近い ところ
+      if (score < best) { best = score; free = [x, y]; }
+    }
+    prog.pos[drag.key] = free; save(); forestSound.effect("place"); campSel = null; campSay = ["hana", "happy", `${itemOf(drag.key).name}を おいたよ。ドラッグで うごかせるよ。`];
     drag.g.remove(); drag = null; render(); const nb = $("board"); if (nb && nb.getBoundingClientRect().top < 0) nb.scrollIntoView({ behavior: "smooth", block: "start" }); else if (nb) nb.scrollIntoView({ behavior: "smooth", block: "nearest" }); return;
   }
   if (r && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) {
