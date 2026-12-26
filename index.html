@@ -27,7 +27,7 @@ button:hover{transform:translateY(-4px);box-shadow:0 5px 0 var(--ink)}
 button:active{transform:translateY(1px);box-shadow:0 0 0 var(--ink);transition-duration:.06s}
 button:disabled{opacity:.45;cursor:default}
 button:disabled:hover{transform:none;box-shadow:none}
-.shop button.short>*{opacity:.45} /* 材料が たりない もの。うすく 見せるが、おすと 何が いるか 教えて くれる */
+.shop button.short>*,.pop button.short{opacity:.45} /* 材料が たりない もの。うすく 見せるが、おすと 何が いるか 教えて くれる */
 .dark{background:var(--ink);color:var(--paper)}
 .lion{display:block}
 .lion img{display:block;height:100%;width:auto}
@@ -1817,7 +1817,7 @@ function vSite() {
     <div style="position:relative">${boardHTML(false)}
       ${sel && prog.pos[sel.key] ? `<div class="pop" style="left:${prog.pos[sel.key][0]}%;top:${prog.pos[sel.key][1]}%">
         <b class="k">${sel.name}</b>${door ? `<button class="dark" onclick="enterRoom('${door}')">中に 入る</button>` : ""}
-        ${nextCost(sel) ? `<button class="dark" ${canPay(nextCost(sel)) ? "" : "disabled"} onclick="build('${sel.key}')">大きくする</button>${costHTML(nextCost(sel))}` : `<span class='cost'>${sel.stages.length > 1 ? "いちばん 大きいよ" : "かんせい！"}</span>`}
+        ${nextCost(sel) ? `<button class="dark${canPay(nextCost(sel)) ? "" : " short"}" ${canPay(nextCost(sel)) ? "" : 'aria-disabled="true"'} onclick="build('${sel.key}')">大きくする</button>${costHTML(nextCost(sel))}` : `<span class='cost'>${sel.stages.length > 1 ? "いちばん 大きいよ" : "かんせい！"}</span>`}
         ${hasRareAny() ? `<button class="dark" onclick="colorMenu('${sel.key}')">色を かえる</button>` : ""}
         <button onclick="campSel=null;render()">とじる</button></div>` : ""}
     </div>
@@ -1835,7 +1835,7 @@ function build(key) {
     const lack = Object.entries(c).filter(([m, n]) => (prog.mats[m] || 0) < n);
     const where = (m) => (Object.values(AREAS).find((a) => a.camps.some((k) => k.mat === m)) || {}).name;
     const ws = [...new Set(lack.map(([m]) => where(m)).filter(Boolean))];
-    campSay = ["niji", "think", `${it.name}には、${lack.map(([m, n]) => `${MATS.find((x) => x.key === m).name}が あと ${n - (prog.mats[m] || 0)}こ`).join("、")} いるよ。${ws.length ? ws.join("や ") + "で" : "森の 場所で"} 問題を といて あつめよう！`]; render(); return;
+    campSay = ["niji", "think", `${it.name}${lvOf(key) ? "を 大きく するには" : "には"}、${lack.map(([m, n]) => `${MATS.find((x) => x.key === m).name}が あと ${n - (prog.mats[m] || 0)}こ`).join("、")} いるよ。${ws.length ? ws.join("や ") + "で" : "森の 場所で"} 問題を といて あつめよう！`]; if (lvOf(key)) campSel = null; render(); return; // 「大きくする」から のときは、ふきだしに かさならないよう まどを とじる
   }
   for (const [m, n] of Object.entries(c)) prog.mats[m] -= n;
   prog.lv[key] = lvOf(key) + 1; justBuilt = key; save();
