@@ -320,7 +320,9 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 @media (max-width:820px){
   main{padding:16px}
   .mapwrap,.campv,.campsite{grid-template-columns:1fr}
-  .side{position:static;order:-1}
+  .side{position:static;order:-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  .side>*:not(.kread):not(.lvl):not(.more){flex:1 1 100%} /* スマホでは「らいおんの 話を きく」「ヒント」「もっと ヒント」を 1行に ならべて、問題の カードを 上に（375×667 で「こたえる」が 画面の 外だった） */
+  .side .kread{margin-left:0;order:1}.side .lvl{order:2}.side .more{order:3}
   .bignum .d b,.bignum .d button{width:44px;height:52px;font-size:28px}
   .qcard{padding:16px}
   .qcard h3{font-size:20px}
