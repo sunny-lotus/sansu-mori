@@ -1813,7 +1813,7 @@ function vSite() {
       ${talkHTML([msg])}
       <h2 class="k">つくる</h2>
       <div class="shop">${its.filter((it) => !lvOf(it.key)).map((it) => `<button onclick="build('${it.key}')" ${canPay(nextCost(it)) ? "" : "disabled"}><img src="${campImg(it.stages[0][0])}" alt=""><span><span class="nm k">${it.name}</span><br>${costHTML(nextCost(it))}</span></button>`).join("") || "<p class='k' style='margin:0'>ぜんぶ つくったよ！</p>"}</div>
-      ${notPlaced.length ? `<h2 class="k">おく（おすか、${room === "site" ? "キャンプ場" : "へや"}へ ドラッグ）</h2><div class="tray">${notPlaced.map((it) => `<span class="ti" data-k="${it.key}" onpointerdown="dragStart(event,'${it.key}')"><img src="${campImg(it.stages[lvOf(it.key) - 1][0])}" alt=""${colStyle(it.key)}><span>${it.name}</span></span>`).join("")}</div>` : `<p class="note">${room === "site" ? "おいた ものを おすと、大きく できるよ。" + (Object.keys(DOOR).some((k) => doorOf(k)) ? "テントや 家は、おすと 中に 入れるよ。" : "") : "おいた ものは、ドラッグで うごかせるよ。"}${hasRareAny() ? "きちょうな 素材で、おいた ものの 色を かえられるよ。" : ""}</p>`}
+      ${notPlaced.length ? `<h2 class="k">おく（おすか、${room === "site" ? "キャンプ場" : "へや"}へ ドラッグ）</h2><div class="tray">${notPlaced.map((it) => `<span class="ti" data-k="${it.key}" tabindex="0" role="button" aria-label="${it.name}を おく" onpointerdown="dragStart(event,'${it.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();autoPlace('${it.key}',this.querySelector('img'),true)}"><img src="${campImg(it.stages[lvOf(it.key) - 1][0])}" alt=""${colStyle(it.key)}><span>${it.name}</span></span>`).join("")}</div>` : `<p class="note">${room === "site" ? "おいた ものを おすと、大きく できるよ。" + (Object.keys(DOOR).some((k) => doorOf(k)) ? "テントや 家は、おすと 中に 入れるよ。" : "") : "おいた ものは、ドラッグで うごかせるよ。"}${hasRareAny() ? "きちょうな 素材で、おいた ものの 色を かえられるよ。" : ""}</p>`}
     </aside></div></main>`;
 }
 function build(key) {
@@ -1841,24 +1841,29 @@ function dragStart(e, key) {
   document.body.appendChild(g); drag = { key, g, sx: e.clientX, sy: e.clientY }; dragMove(e);
 }
 function dragMove(e) { if (!drag) return; drag.g.style.left = e.clientX + "px"; drag.g.style.top = e.clientY + "px"; }
+// あいて いる 場所に おく（タップ・キーボード）。スマホでは キャンプ場が 上の ほうに あって、ドラッグしにくいため
+function autoPlace(key, img, kb) {
+  // ほかの もの・らいおんと かさなる 面積が いちばん 小さい 場所を えらぶ（へやの 中の 大きな ものが かくれないように）
+  const b = $("board"), r = b && b.getBoundingClientRect(); if (!r) return;
+  const inRoom = room !== "site", bw = r.width, bh = r.height, im = img;
+  const rects = [...b.querySelectorAll(".it, .camp-lion")].map((n) => { const q = n.getBoundingClientRect(); return [(q.left - r.left) / bw * 100, (q.top - r.top) / bh * 100, (q.right - r.left) / bw * 100, (q.bottom - r.top) / bh * 100]; });
+  const hh = itemOf(key).h + (lvOf(key) - 1) * 4, ww = hh * bh / bw * (im && im.naturalWidth ? im.naturalWidth / im.naturalHeight : 1);
+  let free = inRoom ? [50, 70] : [50, 50], best = Infinity;
+  for (let x = inRoom ? 15 : 20; x <= (inRoom ? 85 : 80); x += 5) for (let y = inRoom ? 50 : 35; y <= (inRoom ? 95 : 86); y += 5) {
+    const a = [x - ww / 2, y - hh, x + ww / 2, y];
+    const lap = rects.reduce((t, q) => t + Math.max(0, Math.min(a[2], q[2]) - Math.max(a[0], q[0])) * Math.max(0, Math.min(a[3], q[3]) - Math.max(a[1], q[1])), 0);
+    const score = lap * 10 + Math.hypot(x - 50, y - (inRoom ? 75 : 55)); // かさならない ところの 中で、まん中に 近い ところ
+    if (score < best) { best = score; free = [x, y]; }
+  }
+  prog.pos[key] = free; save(); forestSound.effect("place"); campSel = null; campSay = ["hana", "happy", `${itemOf(key).name}を おいたよ。ドラッグで うごかせるよ。`];
+  render(); const nb = $("board"); if (nb && nb.getBoundingClientRect().top < 0) nb.scrollIntoView({ behavior: "smooth", block: "start" }); else if (nb) nb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (kb) { const n = document.querySelector(".tray .ti"); if (n) n.focus({ preventScroll: true }); } // キーボードで おいた ときは、つぎの ものに すすむ
+}
 function dragEnd(e) {
   if (!drag) return; const b = $("board"), r = b && b.getBoundingClientRect();
   // 動かさずに おした（タップ）ときは、あいて いる 場所に おく。スマホでは キャンプ場が 上の ほうに あって、ドラッグしにくいため
-  if (r && drag.sx !== undefined && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 8) {
-    // ほかの もの・らいおんと かさなる 面積が いちばん 小さい 場所を えらぶ（へやの 中の 大きな ものが かくれないように）
-    const inRoom = room !== "site", bw = r.width, bh = r.height, im = drag.g.querySelector("img");
-    const rects = [...b.querySelectorAll(".it, .camp-lion")].map((n) => { const q = n.getBoundingClientRect(); return [(q.left - r.left) / bw * 100, (q.top - r.top) / bh * 100, (q.right - r.left) / bw * 100, (q.bottom - r.top) / bh * 100]; });
-    const hh = itemOf(drag.key).h + (lvOf(drag.key) - 1) * 4, ww = hh * bh / bw * (im && im.naturalWidth ? im.naturalWidth / im.naturalHeight : 1);
-    let free = inRoom ? [50, 70] : [50, 50], best = Infinity;
-    for (let x = inRoom ? 15 : 20; x <= (inRoom ? 85 : 80); x += 5) for (let y = inRoom ? 50 : 35; y <= (inRoom ? 95 : 86); y += 5) {
-      const a = [x - ww / 2, y - hh, x + ww / 2, y];
-      const lap = rects.reduce((t, q) => t + Math.max(0, Math.min(a[2], q[2]) - Math.max(a[0], q[0])) * Math.max(0, Math.min(a[3], q[3]) - Math.max(a[1], q[1])), 0);
-      const score = lap * 10 + Math.hypot(x - 50, y - (inRoom ? 75 : 55)); // かさならない ところの 中で、まん中に 近い ところ
-      if (score < best) { best = score; free = [x, y]; }
-    }
-    prog.pos[drag.key] = free; save(); forestSound.effect("place"); campSel = null; campSay = ["hana", "happy", `${itemOf(drag.key).name}を おいたよ。ドラッグで うごかせるよ。`];
-    drag.g.remove(); drag = null; render(); const nb = $("board"); if (nb && nb.getBoundingClientRect().top < 0) nb.scrollIntoView({ behavior: "smooth", block: "start" }); else if (nb) nb.scrollIntoView({ behavior: "smooth", block: "nearest" }); return;
-  }
+  // 動かさずに おした（タップ）ときは、あいて いる 場所に おく
+  if (r && drag.sx !== undefined && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 8) { const k = drag.key, im = drag.g.querySelector("img"); drag.g.remove(); drag = null; autoPlace(k, im); return; }
   if (r && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) {
     // 木のわくの 内がわ（原っぱ）に おさまるように
     const inRoom = room !== "site", x = Math.max(inRoom ? 8 : 12, Math.min(inRoom ? 92 : 88, (e.clientX - r.left) / r.width * 100)), y = Math.max(inRoom ? 16 : 26, Math.min(inRoom ? 97 : 88, (e.clientY - r.top) / r.height * 100));
