@@ -27,6 +27,7 @@ button:hover{transform:translateY(-4px);box-shadow:0 5px 0 var(--ink)}
 button:active{transform:translateY(1px);box-shadow:0 0 0 var(--ink);transition-duration:.06s}
 button:disabled{opacity:.45;cursor:default}
 button:disabled:hover{transform:none;box-shadow:none}
+.shop button.short>*{opacity:.45} /* 材料が たりない もの。うすく 見せるが、おすと 何が いるか 教えて くれる */
 .dark{background:var(--ink);color:var(--paper)}
 .lion{display:block}
 .lion img{display:block;height:100%;width:auto}
@@ -1823,13 +1824,19 @@ function vSite() {
     <aside class="panel">
       ${talkHTML([msg])}
       <h2 class="k">つくる</h2>
-      <div class="shop">${its.filter((it) => !lvOf(it.key)).map((it) => `<button onclick="build('${it.key}')" ${canPay(nextCost(it)) ? "" : "disabled"}><img src="${campImg(it.stages[0][0])}" alt=""><span><span class="nm k">${it.name}</span><br>${costHTML(nextCost(it))}</span></button>`).join("") || "<p class='k' style='margin:0'>ぜんぶ つくったよ！</p>"}</div>
+      <div class="shop">${its.filter((it) => !lvOf(it.key)).map((it) => `<button onclick="build('${it.key}')" ${canPay(nextCost(it)) ? "" : 'class="short" aria-disabled="true"'}><img src="${campImg(it.stages[0][0])}" alt=""><span><span class="nm k">${it.name}</span><br>${costHTML(nextCost(it))}</span></button>`).join("") || "<p class='k' style='margin:0'>ぜんぶ つくったよ！</p>"}</div>
       ${notPlaced.length ? `<h2 class="k">おく（おすか、${room === "site" ? "キャンプ場" : "へや"}へ ドラッグ）</h2><div class="tray">${notPlaced.map((it) => `<span class="ti" data-k="${it.key}" tabindex="0" role="button" aria-label="${it.name}を おく" onpointerdown="dragStart(event,'${it.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();autoPlace('${it.key}',this.querySelector('img'),true)}"><img src="${campImg(it.stages[lvOf(it.key) - 1][0])}" alt=""${colStyle(it.key)}><span>${it.name}</span></span>`).join("")}</div>` : `<p class="note">${room === "site" ? "おいた ものを おすと、大きく できるよ。" + (Object.keys(DOOR).some((k) => doorOf(k)) ? "テントや 家は、おすと 中に 入れるよ。" : "") : "おいた ものは、ドラッグで うごかせるよ。"}${hasRareAny() ? "きちょうな 素材で、おいた ものの 色を かえられるよ。" : ""}</p>`}
     </aside></div></main>`;
 }
 function build(key) {
   const it = itemOf(key), c = nextCost(it);
-  if (!canPay(c)) { campSay = ["niji", "think", `${it.name}には、材料が もう少し いるよ。森の 場所で 問題を といて あつめよう！`]; render(); return; }
+  // たりない ときも おせる。何が あと いくつ いるか、どこで もらえるかを らいおんが 言う（前は おしても 何も おきなかった）
+  if (!canPay(c)) {
+    const lack = Object.entries(c).filter(([m, n]) => (prog.mats[m] || 0) < n);
+    const where = (m) => (Object.values(AREAS).find((a) => a.camps.some((k) => k.mat === m)) || {}).name;
+    const ws = [...new Set(lack.map(([m]) => where(m)).filter(Boolean))];
+    campSay = ["niji", "think", `${it.name}には、${lack.map(([m, n]) => `${MATS.find((x) => x.key === m).name}が あと ${n - (prog.mats[m] || 0)}こ`).join("、")} いるよ。${ws.length ? ws.join("や ") + "で" : "森の 場所で"} 問題を といて あつめよう！`]; render(); return;
+  }
   for (const [m, n] of Object.entries(c)) prog.mats[m] -= n;
   prog.lv[key] = lvOf(key) + 1; justBuilt = key; save();
   campSay = lvOf(key) === 1 ? ["hana", "happy", `${it.name}が できた！ 下の「おく」で おすか、キャンプ場へ ドラッグして おいてね。`] : ["hana", "happy", `${it.name}が 大きく なったよ！`];
