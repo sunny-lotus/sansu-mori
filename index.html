@@ -155,8 +155,9 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .bignum.explore .d{width:56px} /* 上の 答えの 数字と 同じ はばに して、たてに そろえる（「一万の位」など 4文字の 名前で ずれて いた） */
 .bignum.explore .d button{width:44px;height:52px;font-size:28px}
 .bignum.explore .d.on button{background:var(--now-soft)}
-.bignum.explore .d small{text-align:center;word-break:keep-all;line-height:1.3}
-@media(max-width:480px){.bignum.explore{flex-wrap:nowrap}.bignum.explore .d{width:auto;flex:1 1 0;min-width:0}.bignum.explore .d button{width:100%;max-width:44px}} /* スマホで 6けたの とき、とちゅうで 2行に わかれて 位の ならびが くずれて いた */
+.bignum.explore .d small,.bignum.pick .d .top{text-align:center;word-break:keep-all;line-height:1.3}
+.bignum.pick .d{width:56px} /* 「十万の位」など 長い 名前どうしが くっつかないように、カードの はばで 2行に */
+@media(max-width:480px){.bignum.explore,.bignum.pick{flex-wrap:nowrap}.bignum.explore .d,.bignum.pick .d{width:auto;flex:1 1 0;min-width:0}.bignum.explore .d button,.bignum.pick .d button{width:100%;max-width:44px}} /* 320px の スマホで 6けたの 答えの 数字が 2行に わかれて いた */ /* スマホで 6けたの とき、とちゅうで 2行に わかれて 位の ならびが くずれて いた */
 .ansrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .ansrow input{font-family:"Klee One",serif;font-weight:600;font-size:28px;width:6.5em;padding:4px 16px;border:2px solid var(--ink);border-radius:var(--r);text-align:right;background:var(--white)}
 .ansrow input:focus{outline:3px solid var(--now);outline-offset:2px}
@@ -196,6 +197,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 /* 変わり方の 花畑 */
 .qcard h3.kq{font-size:20px;margin-bottom:8px}
 .ktblbox{overflow-x:auto;margin:0 0 16px}
+.ktbl td{white-space:nowrap} /* 「10」が「1」「0」の 2行に わかれないように */
+.campv>.qcard{min-width:0} /* 中の 表が 長くても カードが 画面より 広がらず、表だけ 横に スクロールする（320px で はみ出して いた） */
 .ktbl{border-collapse:collapse;font-family:"Klee One",serif;font-weight:600;font-size:20px}
 .ktbl th,.ktbl td{border:2px solid var(--ink);padding:0 4px;height:40px;text-align:center}
 .ktbl th{text-align:left;padding:0 8px;font-size:16px;line-height:1.3;background:var(--theme-soft)}
@@ -890,9 +893,9 @@ function camp1(q) {
   const ds = String(q.n).split(""), Ln = ds.length, target = Ln - 1 - q.p, lvl = Math.min(miss, 3);
   const showNames = solved || lvl >= 2;
   const card = `<h3 class="k">${PLACES[q.p]}の位の 数字を タップしよう。</h3>
-    <div class="bignum">${ds.map((d, i) => {
+    <div class="bignum pick">${ds.map((d, i) => {
       const cls = solved && i === target ? "right" : X.wrong === i ? "wrong" : lvl >= 3 && i === target ? "target" : "";
-      return `<span class="d ${cls}"><span class="top">${showNames ? PLACES[Ln - 1 - i] + "の位" : ""}</span><button ${solved ? "disabled" : ""} onclick="c1Tap(${i})">${d}</button></span>`;
+      return `<span class="d ${cls}"><span class="top">${showNames ? PLACES[Ln - 1 - i] + "<wbr>の位" : ""}</span><button ${solved ? "disabled" : ""} onclick="c1Tap(${i})">${d}</button></span>`;
     }).join("")}</div>`;
   // さわって しらべよう：おしても 答えに ならない。位の 名前を 教えて くれる（おした 数字の 名前は のこして、ならびを くらべられるように）
   const tool = `<h4>さわって しらべよう（ここは おしても 答えに ならないよ）</h4>
