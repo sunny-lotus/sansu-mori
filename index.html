@@ -176,7 +176,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .methods .ansrow .lbl{min-width:0}
 .methods .ansrow input{width:100%}
 /* 分数の 森 */
-.fx{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;font-size:.82em}
+.fx{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;font-size:20px}
+.talk .fx{font-size:13px}.fmsg .fx{font-size:16px}.qcard h3.kq .fx{font-size:16px} /* 分数の 数字も 13/16/20/28 の どれかに（前は まわりの 0.82ばいで 23px・16.4px・13.1px だった） */
 .fx b{font-weight:inherit;padding:0 3px}.fx b:first-child{border-bottom:2px solid currentColor}
 .fw{margin-left:2px}
 .fexp{font-family:"Klee One",serif;font-weight:600}
@@ -328,6 +329,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
   .bignum .d b,.bignum .d button{width:44px;height:52px;font-size:28px}
   .qcard{padding:16px}
   .qcard h3{font-size:20px}
+  .qcard h3 .fx{font-size:16px}
   .ansrow input{font-size:20px;width:6em}
   .methods{grid-template-columns:1fr;gap:8px}
   header.bar{padding:0 16px;gap:8px}
