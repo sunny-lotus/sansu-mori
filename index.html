@@ -645,7 +645,7 @@ let view = "forest", ci = 0, qi = 0, miss = 0, solved = false, last = null, X = 
 const $ = (id) => document.getElementById(id);
 const L = (k, m) => `<span class="lion">${Lions.svg(k, m)}</span>`;
 let dailySession = null;
-const go = (v) => { kHush(); if (dailySession) { dailySession = null; solved = false; } view = v; if (v !== "site") room = "site"; render(); window.scrollTo(0, 0); };
+const go = (v) => { kHush(); if (dailySession && solved && view === "camp") { finishDaily(); return; } /* とけた あと「森へ」で もどっても ごほうびを わたす */ if (dailySession) { dailySession = null; solved = false; } view = v; if (v !== "site") room = "site"; render(); window.scrollTo(0, 0); };
 function startCamp(i) { loadVoice().catch(() => {}); dailySession = null; view = "camp"; ci = i; qi = 0; newQ(); intro = 0; render(); window.scrollTo(0, 0); }
 function newQ() { kHush(); miss = 0; solved = false; last = null; X = {}; nl = null; mini = null; m3Drag = false; }
 function matsHTML(bump) { return `<div class="mats" id="mats">${MATS.map((m) => `<span class="mat ${bump === m.key ? "bump" : ""}" title="${m.name}"><img src="${m.img}" alt="${m.name}">${prog.mats[m.key]}</span>`).join("")}${RARES.filter((r) => prog.rare[r.key] > 0).map((r) => `<span class="mat rare ${bump === r.key ? "bump" : ""}" title="${r.name}"><img src="${r.img}" alt="${r.name}">${prog.rare[r.key]}</span>`).join("")}</div>`; }
