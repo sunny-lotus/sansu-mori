@@ -85,7 +85,7 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .board.house-room{background-image:linear-gradient(to bottom,transparent 64%,rgba(78,70,66,.24) 67%),var(--room-bg)}
 .areabox{overflow-x:auto;margin:0 0 16px;max-width:100%}\n.campv>*{min-width:0}
 .areasvg{display:block;max-width:100%;height:auto;margin:0 auto;touch-action:none}
-@media (max-width:600px){.areasvg{overflow:visible}.areasvg text{font-size:18px}.areasvg[aria-label^="長方形の よこを"] text{font-size:20px}}  /* スマホの 幅で 図が ちぢみ、「たて 4cm」が 12px に なって いた */
+@media (max-width:600px){.areasvg{overflow:visible}.areasvg text{font-size:var(--fs,18px)}}  /* スマホの 幅で 図が ちぢみ、字が 11px に なって いた。ちぢむ ぶんは fitFigText で 大きく する（18px・20px の きめうちから 変更） */  /* スマホの 幅で 図が ちぢみ、「たて 4cm」が 12px に なって いた */
 .m3drag .areasvg{cursor:ew-resize}
 .forest .spot:disabled:hover{transform:translate(-50%,-100%)}
 .forest .guide{position:absolute;right:24px;top:24px;width:320px}
@@ -1145,7 +1145,7 @@ function m2(q) {
   const { h, w } = q, A = h * w, lvl = Math.min(miss, 3);
   if (X.rows == null) X.rows = 0;
   const grid = X.grid || lvl >= 2 || solved, rows = solved ? h : X.rows;
-  const extra = (ox, oy, s) => atxt(ox + w * s / 2, oy - 12, `よこ ${w}cm`) + atxt(ox - 12, oy + h * s / 2 + 6, `たて ${h}cm`, "end");
+  const extra = (ox, oy, s) => atxt(ox + w * s / 2, oy - 12, `よこ ${w}cm`) + atxt(ox - 12, oy + h * s / 2 - 14, "たて", "end") + atxt(ox - 12, oy + h * s / 2 + 28, `${h}cm`, "end") /* 2行に（スマホで 字を 大きく すると「た」が 左で 切れた） */;
   const card = `<h3 class="k">この 長方形の 面積は 何 cm² かな？</h3>
     <div class="areabox">${areaSVG(w, h, () => true, { grid, fill: (x, y) => (y < rows ? "#fde3a6" : null), extra, label: `たて${h}cm よこ${w}cmの 長方形` })}</div>
     ${mAnsHTML(A, "cm²")}`;
@@ -1169,7 +1169,7 @@ function m3(q) {
   if (X.w == null) X.w = 1;
   const w = solved ? ans : X.w, now = h * w, ok = now === A;
   const card = `<h3 class="k">面積が ${A} cm²、たてが ${h} cm の 長方形が あるよ。よこは 何 cm かな？</h3>${mAnsHTML(ans, "cm")}`;
-  const extra = (ox, oy, s) => atxt(ox + w * s / 2, oy - 12, `よこ ${w}cm`) + atxt(ox - 12, oy + h * s / 2 + 6, `たて ${h}cm`, "end")
+  const extra = (ox, oy, s) => atxt(ox + w * s / 2, oy - 12, `よこ ${w}cm`) + atxt(ox - 12, oy + h * s / 2 - 14, "たて", "end") + atxt(ox - 12, oy + h * s / 2 + 28, `${h}cm`, "end") /* 2行に（スマホで 字を 大きく すると「た」が 左で 切れた） */
     + `<rect x="${ox + w * s - 8}" y="${oy + h * s / 2 - 20}" width="16" height="40" rx="6" fill="#f2a516" stroke="#2b2118" stroke-width="2"/>`;
   const svg = areaSVG(M3MAX, h, (x) => x < w, { maxH: 140, grid: true, fill: () => (ok ? "#cfe9c0" : "#d7eef8"), extra, label: "長方形の よこを のばせる。ゆびで うごかすか、ボタンを おす" });
   const tool = `<h4>よこを のばしたり ちぢめたり してみよう（ゆびでも うごかせるよ）
@@ -2011,12 +2011,18 @@ async function qrFile(file) {
 }
 
 /* ================= 表示 ================= */
+// 面積の 図は スマホで ちぢむので、長さの 字が 13px より 小さく ならないように、ちぢむ ぶん 大きく する
+function fitFigText() {
+  document.querySelectorAll(".areasvg").forEach((sv) => { const vb = sv.viewBox && sv.viewBox.baseVal, w = sv.getBoundingClientRect().width;
+    if (!vb || !vb.width || !w) return; const k = vb.width / w; sv.style.setProperty("--fs", k > 1.05 ? Math.ceil(14 * k) + "px" : ""); });
+}
+addEventListener("resize", () => fitFigText());
 function render() {
   cancelCampLionDrag();
   $("app").innerHTML = view === "forest" ? vForest() : view === "map" ? vMap() : view === "site" ? vSite() : view === "kfree" ? vFree() : vCamp();
   document.body.classList.toggle("outdoor", view === "forest" || view === "map");
   document.body.classList.toggle("forestbg", view === "forest" || view === "map");
-  fitForest();
+  fitForest(); fitFigText();
   const ins = [...document.querySelectorAll(".qcard input:not([disabled])")], first = ins.find((e) => !e.value) || ins[0]; if (first && !solved && intro < 0) first.focus({ preventScroll: true });
 }
 // Positions share the existing local save and QR transfer data.
