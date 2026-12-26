@@ -647,7 +647,7 @@ const L = (k, m) => `<span class="lion">${Lions.svg(k, m)}</span>`;
 let dailySession = null;
 const go = (v) => { kHush();
   // とけた あと「◀」で もどっても、「つぎへ」と 同じように 材料を わたす（さいごの 問題なら クリアの まどを 出す）
-  if (view === "camp" && solved) { if (dailySession || qi === A().camps[ci].qs.length - 1) { nextQ(); return; } solved = false; gain(A().camps[ci].mat, 1); }
+  if (view === "camp" && solved) { if (dailySession || qi === A().camps[ci].qs.length - 1) { nextQ(); return; } solved = false; gain(A().camps[ci].mat, 1); const rare = RARES.find((r) => r.area === area); if (rare && Math.random() < RARE_RATE) setTimeout(() => gainRare(rare.key), 700); }
   if (dailySession) { dailySession = null; solved = false; } view = v; if (v !== "site") room = "site"; render(); window.scrollTo(0, 0); };
 function startCamp(i) { loadVoice().catch(() => {}); dailySession = null; view = "camp"; ci = i; qi = 0; newQ(); intro = 0; render(); window.scrollTo(0, 0); }
 function newQ() { kHush(); miss = 0; solved = false; last = null; X = {}; nl = null; mini = null; m3Drag = false; }
