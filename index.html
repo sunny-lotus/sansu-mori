@@ -354,6 +354,8 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .sound-volumes{position:absolute;right:0;top:100%;width:min(290px,85vw);padding:16px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;box-shadow:0 4px 12px #0002;display:grid;grid-template-columns:1fr;gap:8px}
 .sound-volumes label{display:flex;justify-content:space-between}.sound-volumes input{width:100%;min-height:28px;accent-color:var(--theme)}
 .sound-volumes small{font-size:13px;line-height:1.6}.sound-bar p{margin:0;max-width:1240px;margin-inline:auto;text-align:right;font-size:13px;color:var(--mute)}  /* 11px は きまり（13／16／20／28）より 小さかった */
+/* 広い 画面では「音を出すときは…」を ボタンと 同じ 行に（Chromebook は ブラウザの バーで 高さが 650くらいしか ない。上の 帯を ひくく して 下が 切れないように） */
+@media(min-width:900px){.sound-bar{display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:4px max(16px,calc((100% - 1240px) / 2))}.sound-bar p{order:-1;margin:0}.sound-buttons{margin:0}}
 @media(max-width:480px){.sound-bar{padding:4px 12px}.sound-buttons{gap:6px}.sound-bar p{text-align:center}}
 </style>
 </head>
