@@ -689,7 +689,10 @@ function gainRare(key) {
 function vForest() {
   const done = prog.cleared.filter(Boolean).length, any = Object.keys(prog.lv).length;
   const msg = !any && !done ? [["hana", "happy", "さんすうの森へ ようこそ！"], ["niji", "normal", "森や 池、花畑で 問題を といて、材料を もって かえろう。キャンプ場が すこしずつ 大きく なるよ。"]]
-    : [["hana", "happy", done === 5 ? "がい数の 森の おくまで 行ったね！ すごい！" : `がい数の 森は キャンプ ${done}／5。ゆっくりで いいよ。`], ["niji", "normal", !prog.area.kawari.some(Boolean) ? "あたらしく 「変わり方の 花畑」に 行けるように なったよ！ 花びらが もらえるんだ。" : !prog.area.bunsu.some(Boolean) ? "あたらしく 「分数の 森」に 行けるように なったよ！ 木の実が もらえるんだ。" : !prog.area.menseki.some(Boolean) ? "あたらしく 「面積の 池」に 行けるように なったよ！ 石が もらえるんだ。" : any ? "キャンプ場も にぎやかに なってきたね。" : "材料が たまったら、キャンプ場で ものを つくってみよう。"]];
+    // はなまらいおんは さいごに 行った 場所の ようすを、にじまらいおんは まだ 行って いない 場所を すすめる（前は がい数の 森の 話だけで、どの 場所も 最初から 行けるのに「あたらしく 行けるように なった」と 言って いた）
+    : [(() => { const a = AREAS[area] ? area : "gaisu", n = clr(a).filter(Boolean).length, nm = AREAS[a].name; return ["hana", "happy", n === 5 ? `${nm}の おくまで 行ったね！ すごい！` : `${nm}は キャンプ ${n}\u2060／\u20605。ゆっくりで いいよ。`]; })(),
+      ["niji", "normal", (() => { const gift = { gaisu: "どんぐりや まき", menseki: "石", bunsu: "木の実", kawari: "花びら" }, a = ["gaisu", "menseki", "bunsu", "kawari"].find((k) => !clr(k).some(Boolean));
+        return a ? `「${AREAS[a].name}」には まだ 行って いないね。${gift[a]}が もらえるよ。` : any ? "キャンプ場も にぎやかに なってきたね。" : "材料が たまったら、キャンプ場で ものを つくってみよう。"; })()]];
   return `<header class="bar"><h1 class="k">さんすうの森</h1><span class="sp"></span>${matsHTML()}
       <button class="link" onclick="readQR()">QRを よみこむ</button><button class="link" onclick="location.href='https://sunny-lotus.github.io/manabi-portal/'">まなびひろばへ</button></header>
     <div class="forest" id="forest">
