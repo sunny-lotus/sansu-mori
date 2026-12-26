@@ -1813,7 +1813,7 @@ function vSite() {
       ${talkHTML([msg])}
       <h2 class="k">つくる</h2>
       <div class="shop">${its.filter((it) => !lvOf(it.key)).map((it) => `<button onclick="build('${it.key}')" ${canPay(nextCost(it)) ? "" : "disabled"}><img src="${campImg(it.stages[0][0])}" alt=""><span><span class="nm k">${it.name}</span><br>${costHTML(nextCost(it))}</span></button>`).join("") || "<p class='k' style='margin:0'>ぜんぶ つくったよ！</p>"}</div>
-      ${notPlaced.length ? `<h2 class="k">おく（${room === "site" ? "キャンプ場" : "へや"}へ ドラッグ）</h2><div class="tray">${notPlaced.map((it) => `<span class="ti" data-k="${it.key}" onpointerdown="dragStart(event,'${it.key}')"><img src="${campImg(it.stages[lvOf(it.key) - 1][0])}" alt=""${colStyle(it.key)}><span>${it.name}</span></span>`).join("")}</div>` : `<p class="note">${room === "site" ? "おいた ものを おすと、大きく できるよ。" + (Object.keys(DOOR).some((k) => doorOf(k)) ? "テントや 家は、おすと 中に 入れるよ。" : "") : "おいた ものは、ドラッグで うごかせるよ。"}${hasRareAny() ? "きちょうな 素材で、おいた ものの 色を かえられるよ。" : ""}</p>`}
+      ${notPlaced.length ? `<h2 class="k">おく（おすか、${room === "site" ? "キャンプ場" : "へや"}へ ドラッグ）</h2><div class="tray">${notPlaced.map((it) => `<span class="ti" data-k="${it.key}" onpointerdown="dragStart(event,'${it.key}')"><img src="${campImg(it.stages[lvOf(it.key) - 1][0])}" alt=""${colStyle(it.key)}><span>${it.name}</span></span>`).join("")}</div>` : `<p class="note">${room === "site" ? "おいた ものを おすと、大きく できるよ。" + (Object.keys(DOOR).some((k) => doorOf(k)) ? "テントや 家は、おすと 中に 入れるよ。" : "") : "おいた ものは、ドラッグで うごかせるよ。"}${hasRareAny() ? "きちょうな 素材で、おいた ものの 色を かえられるよ。" : ""}</p>`}
     </aside></div></main>`;
 }
 function build(key) {
@@ -1821,10 +1821,10 @@ function build(key) {
   if (!canPay(c)) { campSay = ["niji", "think", `${it.name}には、材料が もう少し いるよ。森の 場所で 問題を といて あつめよう！`]; render(); return; }
   for (const [m, n] of Object.entries(c)) prog.mats[m] -= n;
   prog.lv[key] = lvOf(key) + 1; justBuilt = key; save();
-  campSay = lvOf(key) === 1 ? ["hana", "happy", `${it.name}が できた！ キャンプ場へ ドラッグして おいてね。`] : ["hana", "happy", `${it.name}が 大きく なったよ！`];
+  campSay = lvOf(key) === 1 ? ["hana", "happy", `${it.name}が できた！ 下の「おく」で おすか、キャンプ場へ ドラッグして おいてね。`] : ["hana", "happy", `${it.name}が 大きく なったよ！`];
   if (key === "house" && lvOf(key) === 2) campSay = ["niji", "happy", "大きい 家が できた！ ぼくたちも あそびに 来たよ！ 家を おすと 中に 入れるよ。"];
   if (key === "tent" && lvOf(key) === 3) campSay = ["hana", "happy", "旗つきの テントが できた！ テントを おすと、中に 入れるよ。"];
-  if (!itemOf(key).stages[1] && room !== "site") campSay = ["hana", "happy", `${it.name}が できた！ へやへ ドラッグして おいてね。`];
+  if (!itemOf(key).stages[1] && room !== "site") campSay = ["hana", "happy", `${it.name}が できた！ 下の「おく」で おすか、へやへ ドラッグして おいてね。`];
   render(); justBuilt = null;
   if (prog.pos[key]) spark(key);
 }
@@ -1838,11 +1838,18 @@ let drag = null;
 function dragStart(e, key) {
   e.preventDefault();
   const it = itemOf(key), g = document.createElement("div"); g.className = "ghost"; g.innerHTML = `<img src="${campImg(it.stages[lvOf(key) - 1][0])}" alt=""${colStyle(key)}>`;
-  document.body.appendChild(g); drag = { key, g }; dragMove(e);
+  document.body.appendChild(g); drag = { key, g, sx: e.clientX, sy: e.clientY }; dragMove(e);
 }
 function dragMove(e) { if (!drag) return; drag.g.style.left = e.clientX + "px"; drag.g.style.top = e.clientY + "px"; }
 function dragEnd(e) {
   if (!drag) return; const b = $("board"), r = b && b.getBoundingClientRect();
+  // 動かさずに おした（タップ）ときは、あいて いる 場所に おく。スマホでは キャンプ場が 上の ほうに あって、ドラッグしにくいため
+  if (r && drag.sx !== undefined && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 8) {
+    const inRoom = room !== "site", used = [...roomItems(room).map((it) => prog.pos[it.key]).filter(Boolean), ...Object.keys(campLionNames).map((k) => campLionPosition(k))], spots = inRoom ? [[30, 50], [70, 50], [50, 70], [20, 75], [80, 75], [50, 35]] : [[30, 40], [70, 40], [50, 48], [18, 62], [82, 62], [50, 86], [20, 85], [80, 85]];
+    const free = spots.find(([x, y]) => !used.some((u) => u && Math.abs(u[0] - x) < 12 && Math.abs(u[1] - y) < 12)) || spots[Object.keys(prog.pos).length % spots.length];
+    prog.pos[drag.key] = free.slice(); save(); forestSound.effect("place"); campSel = null; campSay = ["hana", "happy", `${itemOf(drag.key).name}を おいたよ。ドラッグで うごかせるよ。`];
+    drag.g.remove(); drag = null; render(); const nb = $("board"); if (nb && nb.getBoundingClientRect().top < 0) nb.scrollIntoView({ behavior: "smooth", block: "start" }); else if (nb) nb.scrollIntoView({ behavior: "smooth", block: "nearest" }); return;
+  }
   if (r && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) {
     // 木のわくの 内がわ（原っぱ）に おさまるように
     const inRoom = room !== "site", x = Math.max(inRoom ? 8 : 12, Math.min(inRoom ? 92 : 88, (e.clientX - r.left) / r.width * 100)), y = Math.max(inRoom ? 16 : 26, Math.min(inRoom ? 97 : 88, (e.clientY - r.top) / r.height * 100));
