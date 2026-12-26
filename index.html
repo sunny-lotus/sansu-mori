@@ -852,7 +852,8 @@ function sideHTML(body) {
   if (intro >= 0 && !solved) {
     const introduction = dailySession ? [["hana", "happy", "きょうの 1問だよ！ 前に といた 問題を、いっしょに ためそう。"], ["niji", "normal", "道具も ヒントも つかって いいよ。ゆっくり 考えよう。"]] : A().intro[ci];
     const lines = introduction.slice(0, intro + 1).slice(-2), more = intro < introduction.length - 1;
-    return talkHTML(kTalk(lines), `<div class="ctl">${kReadHint()}<button onclick="intro=-1;render()">とばす</button><button class="dark" onclick="${more ? "intro++" : "intro=-1"};render()">${more ? "つぎへ ▶" : "はじめる ▶"}</button></div>`);
+    // 「とばす」「つぎへ」を いつも となりに（パソコンでは「つぎへ」だけ 下の 行に はなれて いた）
+  return talkHTML(kTalk(lines), `<div class="ctl"><button onclick="intro=-1;render()">とばす</button><button class="dark" onclick="${more ? "intro++" : "intro=-1"};render()">${more ? "つぎへ ▶" : "はじめる ▶"}</button>${kReadHint()}</div>`);
   }
   const top = area === "kawari" ? 5 : 3, lvl = solved ? 0 : Math.min(miss, top); // 花畑は 5だん目で 答えを いっしょに たしかめる（かならず 進める）
   return `${talkHTML(kTalk(body.say))}${kReadHint()}
