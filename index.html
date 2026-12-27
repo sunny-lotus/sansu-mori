@@ -123,7 +123,7 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 @media (min-width:901px) and (max-height:700px){ /* Chromebook の ブラウザ（高さ 650px ほど）で、キャンプ1の テントと 右の キャンプ5が 下に 切れて いた */
   .mapwrap .map{max-height:calc(100vh - 206px)}
   .mapwrap .guide .camps{margin-top:8px!important;gap:4px}
-  .mapwrap .guide .camps button{padding:4px 16px}
+  .mapwrap .guide .camps button{padding:4px 16px} main:has(.mapwrap){padding-bottom:8px} /* 変わり方・がい数の 地図は ふきだしが 5行で、7px だけ スクロールが 出て いた */
   .mapwrap .guide .talk .lion{height:56px}
 }
 .camp{cursor:pointer}
