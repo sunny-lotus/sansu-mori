@@ -248,6 +248,13 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .nlctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .nlctl .stepb{padding:4px 12px;font-size:16px}
 .nlctl .val{font-size:28px;min-width:4.5em;text-align:right}
+.nlctl .grp{display:contents}
+@media(max-width:600px){ /* スマホでは 数 → −の ボタン → ＋の ボタンの 3行に（前は 3行に ばらばらに おれて いた） */
+  .nlctl{justify-content:center}
+  .nlctl .val{order:-2;min-width:0;text-align:center}
+  .nlctl #nlres{order:-1}
+  .nlctl .grp{display:flex;gap:8px;justify-content:center;flex-basis:100%}
+}
 .found{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .found span{border:2px solid var(--theme);background:var(--theme-soft);border-radius:999px;padding:0 16px;font-size:20px}
 .side{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
@@ -815,9 +822,9 @@ function nlSVG() {
 function nlHTML(tryLabel) {
   const steps = [nl.u / 10, nl.u / 100, 1].filter((d, i, a) => d >= 1 && a.indexOf(d) === i);
   return `<div id="nlbox">${nlSVG()}
-    <div class="nlctl">${steps.map((d) => `<button class="stepb" onclick="nlSet(nl.v-${d},true)">−${d}</button>`).join("")}
+    <div class="nlctl"><span class="grp minus">${steps.map((d) => `<button class="stepb" onclick="nlSet(nl.v-${d},true)">−${d}</button>`).join("")}</span>
       <span class="val k" id="nlval">${nl.v}</span>
-      ${steps.slice().reverse().map((d) => `<button class="stepb" onclick="nlSet(nl.v+${d},true)">+${d}</button>`).join("")}
+      <span class="grp plus">${steps.slice().reverse().map((d) => `<button class="stepb" onclick="nlSet(nl.v+${d},true)">+${d}</button>`).join("")}</span>
       ${tryLabel ? `<button class="dark" onclick="nlTry()">${tryLabel}</button>` : ""}
       <span class="note" id="nlres">${MTO[nl.m]} ${rnd(nl.v, nl.m, nl.u)}</span></div></div>`;
 }
