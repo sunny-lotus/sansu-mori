@@ -1513,8 +1513,7 @@ const K_SCENE = {
   },
 };
 const kAnswer = (q) => { const s = K_SCENE[q.s]; return q.t === "x" ? s.f(q.v) : q.t === "y" ? s.g(q.v) : q.t === "step" ? s.f(s.x0 + 1) - s.f(s.x0) : q.ok; };
-function kMove(d) {
-  if (solved) return;
+function kMove(d) { // せいかいした あとも さわれる（前は ボタンが おせるように 見えて うごかなかった）
   const s = K_SCENE[A().camps[ci].qs[qi].s], top = ci === 4 ? s.big : s.max;
   X.n = Math.max(s.x0, Math.min(top, X.n + d)); X.top = Math.max(X.top, X.n); render();
 }
@@ -1591,6 +1590,8 @@ function kCheck(i) {
 function kawari(q) {
   const s = K_SCENE[q.s], lvl = Math.min(miss, 5), fill = q.t === "fill", pick = q.t === "eq" || q.t === "dir", ans = kAnswer(q), COLS = fill ? 4 : 6, end = s.x0 + COLS - 1;
   if (X.n == null) { X.n = s.x0; X.top = s.x0; }
+  // せいかいしたら、図も きかれた 数まで うごかす（前は 表だけ 答えに なって、図は 1回の まま だった）
+  if (solved && !X.sv) { X.sv = true; const tx = q.t === "x" ? q.v : q.t === "y" ? ans : null, cp = ci === 4 ? s.big : s.max; if (tx && tx <= cp) { X.n = tx; X.top = Math.max(X.top, tx); } }
   const askX = q.t === "x" ? q.v : null; // ○を きかれている □。とけるまで「？」
   // ヒント2だん目からは、きかれている ところ（図に かける とき）まで いっしょに うごかす
   const st = !solved && lvl < 4 ? X.st : null, H = (st && st.hl) || {}; // いまの つまずきの 会話と、光らせる ところ
