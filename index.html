@@ -168,6 +168,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .ansrow input.ok{background:var(--theme-soft)}
 .ansrow input.ng{background:#fbe1dd}
 .ansrow button{font-size:20px;font-weight:700;padding:8px 24px}
+.ansrow .pair{display:inline-flex;align-items:center;gap:8px;white-space:nowrap} /* 「□ 以上」「□ 以下」を はなさない（スマホで「以下」だけ 次の 行に おちて いた） */
 .ansrow .lbl{font-size:20px;min-width:5em}
 .methods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
 .methods .go{justify-content:flex-end;align-items:flex-start}  /* こたえるを 3つの 箱の 横に（1366×768 で 下に はみ出して いた） */
@@ -330,7 +331,8 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
   .qcard{padding:16px}
   .qcard h3{font-size:20px}
   .qcard h3 .fx{font-size:16px}
-  .ansrow input{font-size:20px;width:5em} /* 6em だと「cm」の ときに 1px たりず「こたえる」だけ 下の 行に おちた */
+  .ansrow input{font-size:20px;width:5em}
+  .ansrow .pair input{width:96px;padding:4px 8px} /* 100000 の 6けたが 入りきる はば */ /* 6em だと「cm」の ときに 1px たりず「こたえる」だけ 下の 行に おちた */
   .methods{grid-template-columns:1fr;gap:8px}
   header.bar{padding:0 16px;gap:8px}
   header.bar h1{font-size:16px}
@@ -1051,8 +1053,8 @@ function camp5(q) {
   const val = (k) => X.val && X.val[k] != null ? X.val[k] : "";
   const card = `<h3 class="k">${MNAME[q.m]}して、${toPlace(u)}の位までの がい数に したとき、${q.T} に なる 数の はんいを 答えよう。</h3>
     <div class="ansrow">${solved ? `<span class="k" style="font-size:28px">${Lo} 以上　${Hi} 以下</span>`
-      : `<input id="lo" inputmode="numeric" autocomplete="off" aria-label="以上の数" value="${val("lo")}"><span class="k">以上</span>
-         <input id="hi" inputmode="numeric" autocomplete="off" aria-label="以下の数" value="${val("hi")}" onkeydown="if(event.key==='Enter')c5Check()"><span class="k">以下</span>
+      : `<span class="pair"><input id="lo" inputmode="numeric" autocomplete="off" aria-label="以上の数" value="${val("lo")}"><span class="k">以上</span></span>
+         <span class="pair"><input id="hi" inputmode="numeric" autocomplete="off" aria-label="以下の数" value="${val("hi")}" onkeydown="if(event.key==='Enter')c5Check()"><span class="k">以下</span></span>
          <button class="dark" onclick="c5Check()">こたえる</button>`}</div>`;
   const tool = `<h4>さわって たしかめる：▲を うごかすと、${MTO[q.m]} どうなるか わかるよ</h4>${nlHTML("")}`;
   let s;
