@@ -57,7 +57,7 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .cost span{display:flex;align-items:center;gap:2px}
 .cost img{height:20px;width:auto}
 .cost .lack{color:var(--ng)}
-.toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:50;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:4px 16px 4px 8px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;animation:toast 1.8s ease forwards;pointer-events:none}
+.toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:50;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:4px 16px 4px 8px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;animation:toast 1.8s ease forwards;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;word-break:keep-all} /* 画面の 半分の はばで「きらきらど／んぐり」と おれて いた */
 .toast img{height:36px}
 /* きちょうな 素材 */
 .mat.rare{border-color:#c98a1a;background:#fff7d6}
@@ -902,7 +902,7 @@ function nextQ() {
   const top = ci === 4;
   showModal(`<div class="lions">${L("hana", "happy")}${L("niji", "normal")}</div>
     <h2 class="k">${top ? A().end + "に ついた！" : `キャンプ${ci + 1} クリア！`}</h2>
-    <p class="k">${top ? A().name + "を さいごまで すすんだね。すごいよ！" : first ? `テントが 緑に なったよ。おまけの 材料${rare ? `と、きちょうな ${rare.name}` : ""}も もらえるよ。` : "もう一度 クリアできたね。"}</p>
+    <p class="k">${top ? A().name + "を さいごまで すすんだね。すごいよ！" + (first ? `<br>おまけの 材料${rare ? `と、きちょうな ${rare.name}` : ""}も もらえるよ。` : "") : first ? `テントが 緑に なったよ。おまけの 材料${rare ? `と、きちょうな ${rare.name}` : ""}も もらえるよ。` : "もう一度 クリアできたね。"}</p>
     <div class="row">${kFreeOK() ? `<button onclick="closeModal();startFree()">自分で 数を 決めて ためす</button>` : ""}<button onclick="closeModal();go('map')">${A().name}へ</button><button class="dark" onclick="closeModal();go('site')">キャンプ場へ</button></div>`);
 }
 const say = (who, mood, t, hint) => [who, mood, t, hint ? "hint" : ""];
