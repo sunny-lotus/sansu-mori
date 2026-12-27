@@ -701,6 +701,7 @@ function talkHTML(lines, ctl) {
 function gain(key, n) {
   prog.mats[key] += n; save();
   const m = matOf(key), t = document.createElement("div"); t.className = "toast"; t.innerHTML = `<img src="${m.img}" alt="">${m.name} ＋${n}`;
+  const k = document.querySelectorAll(".toast:not(.rare)").length; if (k) t.style.top = (72 + k * 56) + "px"; // 2つ つづけて もらった ときは、下に ならべる（同じ 場所に かさなって 読めなかった）
   document.body.appendChild(t); setTimeout(() => t.remove(), 1900);
   const box = $("mats"); if (box) box.outerHTML = matsHTML(key);
 }
