@@ -328,6 +328,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .modal .qr img{width:max(200px,min(360px,70vw,100vh - 416px));height:auto;aspect-ratio:1;image-rendering:pixelated} /* 1366×768 でも「QRを ほぞんする」が 画面の 下に 切れて いた。高さに 合わせて 小さく（200px より 小さく しない） */
 .modal .lions.sm{height:64px}
 .modal .qrcam video{width:100%;max-width:320px;border:2px solid var(--ink);border-radius:var(--r);background:#000}
+.modal .box:has(.qrcam:not([hidden])) .lions{display:none} /* カメラが うつって いる ときは ライオンの 絵を かくす。スマホで「とじる」などが 画面の 下に 切れて いた */
 .modal .btnlike{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:var(--r);padding:8px 16px;background:var(--white);font-weight:700;cursor:pointer}
 .modal .qr img.qrcard{width:min(360px,70vw);height:auto;aspect-ratio:auto;image-rendering:auto}
 .modal .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
