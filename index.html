@@ -118,6 +118,12 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .map{width:100%;height:auto;display:block}
 /* 1366×768 で 地図が 下に 35px はみ出して スクロールが 出て いたので、高さを おさえる */
 @media (min-width:901px) and (max-height:820px){.mapwrap .map{max-height:540px}}
+@media (min-width:901px) and (max-height:700px){ /* Chromebook の ブラウザ（高さ 650px ほど）で、キャンプ1の テントと 右の キャンプ5が 下に 切れて いた */
+  .mapwrap .map{max-height:calc(100vh - 206px)}
+  .mapwrap .guide .camps{margin-top:8px!important;gap:4px}
+  .mapwrap .guide .camps button{padding:4px 16px}
+  .mapwrap .guide .talk .lion{height:56px}
+}
 .camp{cursor:pointer}
 .camp .pic{transition:transform .18s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center bottom}
 .camp:hover .pic{transform:translateY(-4px) scale(1.08)}
