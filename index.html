@@ -211,6 +211,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .ktbl td.cur{background:var(--now-soft)}
 .ktbl td.ask{outline:3px solid var(--now);outline-offset:-3px}
 .ktbl td.dots{border-top:none;border-bottom:none;min-width:24px}
+@media(max-width:360px){.kflog td:nth-last-child(n+6){display:none}} /* 320px の スマホでは、自分で ためす 表は あたらしい 4つだけ（7れつでは 横に はみ出して いた） */
 .kpick{display:flex;flex-wrap:wrap;gap:16px}
 .kpick button{font-size:20px;padding:8px 16px}
 .kpick button small{display:block;font-size:13px}
@@ -1661,7 +1662,7 @@ function vFree() {
   const row = (n, mark, f) => `<tr><th><span class="k">${n[0]}</span><small>${mark}（${n[1]}）</small></th>${KF.log.map((v) => `<td>${f(v)}</td>`).join("")}<td class="ask">${x === null ? "" : mark === "□" ? x : "？"}</td></tr>`;
   const card = `<div class="kpick kfree" style="margin-bottom:16px">${K_FREE.map(([k, n]) => `<button class="k ${k === KF.s ? "on" : ""}" onclick="kfSet('${k}');render()">${n}</button>`).join("")}</div>
     <h3 class="k kq">${s.head}<br>${x === null ? `□の 数を 自分で 決めよう。1から ${max}まで。` : s.ask(x)}</h3>
-    <div class="ktblbox"><table class="ktbl">${row(s.x, "□", (v) => v)}${row(s.y, "○", s.f)}</table></div>
+    <div class="ktblbox"><table class="ktbl kflog">${row(s.x, "□", (v) => v)}${row(s.y, "○", s.f)}</table></div>
     <div class="ansrow"><input id="a1" inputmode="numeric" autocomplete="off" aria-label="${x === null ? "ためす 数" : "こたえ"}" onkeydown="if(event.key==='Enter')kfGo()"><span class="k" style="font-size:20px">${x === null ? s.x[1] : s.y[1]}</span><button class="dark" onclick="kfGo()">${x === null ? "この 数で ためす" : "こたえる"}</button>${x === null ? "" : `<button onclick="KF.x=null;KF.miss=0;kHush();render()">数を かえる</button>`}</div>`;
   const t = KF.msg ? [say("hana", "think", KF.msg)]
     : x === null ? [say("hana", "happy", KF.done ? "せいかい！ 表に 入ったよ。" : "すきな 数で ためせるよ。"), say("niji", "normal", KF.done ? "つぎは どんな 数に する？ 大きい 数でも 同じ きまりかな？" : "大きい 数でも、きまりは 同じかな？")]
