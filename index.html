@@ -321,10 +321,14 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .modal .colprev{display:flex;justify-content:center;height:120px;margin:4px 0 8px}
 .modal .colprev img{height:100%;width:auto;max-width:100%;object-fit:contain}
 .modal .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:0 0 16px}
+.modal .box:has(.swatches){max-width:640px}
+@media(max-width:600px){.modal .box{padding:16px}.modal .swatches{grid-template-columns:1fr 1fr}} /* 320px で 色が 1れつに なり、まどが 1323px の 高さに なって いた */
+@media(max-height:720px){.modal .colprev{height:64px}} /* ひくい 画面では 絵を 小さく（1366×650 で 下が 切れて いた） */
 .modal .sw{display:flex;align-items:center;gap:8px;padding:8px;font-size:13px;text-align:left;white-space:nowrap}
 .modal .sw i{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);flex:none}
 .modal .sw.on{outline:4px solid #f2a516;outline-offset:1px}
 .modal .sw .cost{margin-left:auto;flex-wrap:nowrap}
+.modal .sw{min-width:0;flex-wrap:wrap;row-gap:0;padding:8px 4px 8px 8px;gap:4px}.modal .sw i{width:16px;height:16px} /* 入らない ときは 素材の しるしを 次の 行へ（名前を 切らない） */
 .modal .colask{border:2px solid #c98a1a;background:#fff7d6;border-radius:var(--r);padding:12px;margin:0 0 8px}
 .modal .colask p{margin:0 0 12px}
 .modal .colhave{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 8px}
