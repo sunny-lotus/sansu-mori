@@ -1059,7 +1059,7 @@ function camp5(q) {
   nl.zone = lvl >= 3 || solved; nl.mark = lvl >= 2;
   const val = (k) => X.val && X.val[k] != null ? X.val[k] : "";
   const card = `<h3 class="k">${MNAME[q.m]}して、${toPlace(u)}の位までの がい数に したとき、${q.T} に なる 数の はんいを 答えよう。</h3>
-    <div class="ansrow">${solved ? `<span class="k" style="font-size:28px">${Lo} 以上　${Hi} 以下</span>`
+    <div class="ansrow">${solved ? `<span class="k" style="font-size:28px"><span class="pair">${Lo} 以上</span>　<span class="pair">${Hi} 以下</span></span>`
       : `<span class="pair"><input id="lo" inputmode="numeric" autocomplete="off" aria-label="以上の数" value="${val("lo")}"><span class="k">以上</span></span>
          <span class="pair"><input id="hi" inputmode="numeric" autocomplete="off" aria-label="以下の数" value="${val("hi")}" onkeydown="if(event.key==='Enter')c5Check()"><span class="k">以下</span></span>
          <button class="dark" onclick="c5Check()">こたえる</button>`}</div>`;
