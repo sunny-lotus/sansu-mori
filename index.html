@@ -274,6 +274,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 
 /* ---------- キャンプ場 ---------- */
 .campsite{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media(min-width:821px) and (max-height:700px){.campsite .board{max-width:calc((100vh - 134px) * 1.5);margin:0 auto}} /* Chromebook の ブラウザ（高さ 650px ほど）で、キャンプ場の 下が 切れて ページが スクロール して いた */
 /* 長おししても 文字や 絵が 選ばれない（青く ならない）ように する */
 .campsite,.campsite *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .campsite img{-webkit-user-drag:none}
