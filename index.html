@@ -196,6 +196,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .frow{display:flex;align-items:center;column-gap:16px;flex-wrap:wrap}
 .frow > :not(.fexp):not(.fans){flex-basis:100%}
 .ansrow input.fin{width:2.4em;padding:2px 6px;text-align:center}
+@media (min-width:821px) and (max-height:700px){.fline .ftape{max-height:88px;width:auto}.ansrow input.fin{line-height:1.2}} /* Chromebook の ブラウザ（高さ 650px ほど）で、分数の キャンプ1の テープが 画面の 下に 切れて いた */
 .fbox{display:inline-flex;flex-direction:column;align-items:center;gap:8px}
 .fbox i{display:block;align-self:stretch;border-top:3px solid var(--ink)}
 .fbox b{font-family:"Klee One",serif;font-size:28px;font-weight:600}
