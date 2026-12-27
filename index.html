@@ -90,6 +90,7 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .m3drag .areasvg{cursor:ew-resize}
 .forest .spot:disabled:hover{transform:translate(-50%,-100%)}
 .forest .guide{position:absolute;right:24px;top:24px;width:320px}
+@media (min-width:901px) and (max-height:700px){.forest .isle{width:120px}.forest .mtn{height:144px}.forest .mini{width:320px}.forest .guide{top:8px}.forest .guide .talk .lion{height:56px}} /* Chromebook の ブラウザ（高さ 650px ほど）で、上の 森が 見出しの 下に かくれ、がい数の 森に ふきだしが かさなって いた */
 /* 821〜1279px（iPad の 横むき など）では、場所と らいおんの ふきだしが 重なり、左の 場所の 名前も 切れて いた。スマホと 同じく じゅんに ならべる */
 @media (min-width:821px) and (max-width:1279px){
   .forest{height:auto!important;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:24px 40px;padding:0 16px 24px}
