@@ -1222,7 +1222,7 @@ function m4(q) {
   const extra = (ox, oy, s) => {
     let t = atxt(ox + W * s / 2, oy + H * s + 28, `${W}${u}`) + atxt(ox - 12, oy + H * s / 2 + 6, `${H}${u}`, "end");
     if (L) t += atxt(ox + (W - cw) * s / 2, oy - 12, `${W - cw}${u}`) + atxt(ox + W * s - 4, oy + ch * s - 8, `${cw}${u}`, "end") + atxt(ox + (W - cw) * s + 6, oy + Math.min(ch * s / 2 + 6, 18), `${ch}${u}`, "start") /* へこみの 2つの 長さが 重ならないよう、たては 上、よこは 右に よせる */ + atxt(ox + W * s + 8, oy + (ch + (H - ch) / 2) * s + 6, `${H - ch}${u}`, "start");
-    const part = (x0, y0, w, h, c) => `<text x="${ox + (x0 + w / 2) * s}" y="${oy + (y0 + h / 2) * s + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="${c}" font-family="BIZ UDPGothic" pointer-events="none" paint-order="stroke" stroke="#fff" stroke-width="4">${w}×${h}＝${w * h}</text>`;
+    const part = (x0, y0, w, h, c) => `<text x="${ox + (x0 + w / 2) * s}" y="${oy + (y0 + h / 2) * s + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="${c}" font-family="BIZ UDPGothic" pointer-events="none" paint-order="stroke" stroke="#fff" stroke-width="4" class="fit2" data-w="${w * s}">${w}×${h}＝${w * h}</text>`;
     if (cut === "v") t += `<path d="M${ox + (W - cw) * s} ${oy + ch * s}V${oy + H * s}" stroke="#d9483b" stroke-width="3" stroke-dasharray="8 6"/>` + part(0, 0, W - cw, H, "#2b2118") + part(W - cw, ch, cw, H - ch, "#2b2118");
     if (cut === "h") t += `<path d="M${ox} ${oy + ch * s}H${ox + (W - cw) * s}" stroke="#d9483b" stroke-width="3" stroke-dasharray="8 6"/>` + part(0, 0, W - cw, ch, "#2b2118") + part(0, ch, W, H - ch, "#2b2118");
     if (cut === "sub") t += `<rect x="${ox}" y="${oy}" width="${W * s}" height="${H * s}" fill="none" stroke="#d9483b" stroke-width="3" stroke-dasharray="8 6"/>` + part(W - cw, 0, cw, ch, "#d9483b") + `<text x="${ox + W * s / 2}" y="${oy + H * s - 14}" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2118" font-family="BIZ UDPGothic" paint-order="stroke" stroke="#fff" stroke-width="4">大きい 長方形 ${W}×${H}＝${W * H}</text>`;
@@ -2040,7 +2040,11 @@ function fitFigText() {
   document.querySelectorAll(".qcard svg.ftape").forEach((sv) => { const vb = sv.viewBox && sv.viewBox.baseVal, w = sv.getBoundingClientRect().width;
     if (!vb || !vb.width || !w) return; const k = vb.width / w; sv.style.setProperty("--fs", k * 13.5 > 28 ? Math.ceil(13.5 * k) + "px" : ""); });
   document.querySelectorAll(".areasvg").forEach((sv) => { const vb = sv.viewBox && sv.viewBox.baseVal, w = sv.getBoundingClientRect().width;
-    if (!vb || !vb.width || !w) return; const k = vb.width / w; sv.style.setProperty("--fs", k > 1.05 ? Math.ceil(14 * k) + "px" : ""); });
+    if (!vb || !vb.width || !w) return; const k = vb.width / w; sv.style.setProperty("--fs", k > 1.05 ? Math.ceil(14 * k) + "px" : "");
+    // 分けた 形の 中の 式が はばに 入らない ときは「3×4」「＝12」の 2行に（スマホで 色の ところから はみ出して いた）
+    sv.querySelectorAll("text.fit2").forEach((t) => { if (t.dataset.full == null) t.dataset.full = t.textContent; t.textContent = t.dataset.full;
+      if (t.getBBox().width > +t.dataset.w - 8) { const [a, b] = t.dataset.full.split("＝"), x = t.getAttribute("x");
+        t.innerHTML = `<tspan x="${x}" dy="-0.6em">${a}</tspan><tspan x="${x}" dy="1.2em">＝${b}</tspan>`; } }); });
 }
 addEventListener("resize", () => fitFigText());
 function render() {
