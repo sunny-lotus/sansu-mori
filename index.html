@@ -88,6 +88,7 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .areasvg{display:block;max-width:100%;height:auto;margin:0 auto;touch-action:none}
 @media (max-width:600px){.areasvg{overflow:visible}.areasvg text{font-size:var(--fs,18px)}}  /* スマホの 幅で 図が ちぢみ、字が 11px に なって いた。ちぢむ ぶんは fitFigText で 大きく する（18px・20px の きめうちから 変更） */  /* スマホの 幅で 図が ちぢみ、「たて 4cm」が 12px に なって いた */
 .m3drag .areasvg{cursor:ew-resize}
+@media (min-width:601px) and (max-height:700px){.areasvg{max-height:calc(100vh - 424px);width:auto;overflow:visible}.areasvg text{font-size:var(--fs,18px)}} /* Chromebook の ブラウザ（高さ 650px ほど）で、面積の 図が 大きく「切り方を ためそう」の ボタンが 画面の 下に 切れて いた。ちぢむ ぶんの 字は fitFigText で 大きく する */
 .forest .spot:disabled:hover{transform:translate(-50%,-100%)}
 .forest .guide{position:absolute;right:24px;top:24px;width:320px}
 @media (min-width:901px) and (max-height:700px){.forest .isle{width:120px}.forest .mtn{height:144px}.forest .mini{width:320px}.forest .guide{top:8px}.forest .guide .talk .lion{height:56px}} /* Chromebook の ブラウザ（高さ 650px ほど）で、上の 森が 見出しの 下に かくれ、がい数の 森に ふきだしが かさなって いた */
