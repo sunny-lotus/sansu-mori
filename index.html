@@ -64,6 +64,7 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .toast.rare{top:128px;background:#fff7d6;border-color:#c98a1a;box-shadow:0 0 0 4px #ffe58a;animation:toast 2.6s ease forwards}
 .toast.rare::before,.toast.rare::after{content:"";position:absolute;width:22px;height:22px;background:#f2c230;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle .7s ease-in-out infinite alternate}
 .toast.rare::before{left:-12px;top:-12px}
+body:has(.modal) .toast.rare{top:auto;bottom:24px} /* さいごの キャンプの クリアの まどが 出て いる とき、きちょうな 材料の お知らせが まどの 上の はしに かさなって いた */
 .toast.rare::after{right:-10px;bottom:-10px;animation-delay:.35s}
 @keyframes twinkle{0%{transform:scale(.5) rotate(0)}100%{transform:scale(1.2) rotate(45deg)}}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-12px)}15%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}
