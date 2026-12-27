@@ -1437,7 +1437,7 @@ function f5(q) {
   const tool = `<h4>テープで たしかめよう
       <button onclick="X.b=true;render()">1を ばらす</button><button onclick="X.t=true;render()">ひく</button><button onclick="X.b=false;X.t=false;render()">もとに もどす</button></h4>
     ${tapeSVG("ft5", units, d, (i) => (i < Nx ? C_A : null), { whole: (u) => u < wholes && !(took && can && (u + 1) * d > Nx - Ny), wholeFill: C_A, cross, label: "ひかれる 数の テープ" })}
-    <p class="k fmsg">${X.t && !can && !br ? `${fx(x[1], d)} から ${fx(y[1], d)} は ひけないね。「1を ばらす」を おしてみよう。` : took && can ? `${fm(y[0], y[1], d)} 分に ×を つけたよ。のこりは いくつ かな？` : br ? `1を ばらして、${fx(1, d)} が ${loose}こ に なったよ。` : "まとまりが 1、ますが " + fx(1, d) + " だよ。"}</p>`;
+    <p class="k fmsg">${X.t && !can && !br ? `${fx(x[1], d)} から ${fx(y[1], d)} は ひけないね。「1を ばらす」を おしてみよう。` : took && can ? `${fm(y[0], y[1], d)} 分に ×を つけたよ。${solved ? `のこりは ${fShow(N, d)} だね。` : "のこりは いくつ かな？"}` : br ? `1を ばらして、${fx(1, d)} が ${loose}こ に なったよ。` : "まとまりが 1、ますが " + fx(1, d) + " だよ。"}</p>`;
   let s;
   if (solved) s = [say("hana", "happy", `せいかい！ ${fShow(N, d)}。`), say("niji", "normal", needBreak ? "1を ばらしたから ひけたんだね。" : "ばっちり！")];
   else if (lvl === 0) s = [say("hana", "normal", "答えを 入れてみよう。"), say("niji", "normal", "下の テープで 「ひく」を ためしても いいよ。")];
