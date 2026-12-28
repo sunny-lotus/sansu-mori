@@ -327,7 +327,8 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .modal p{font-size:16px;margin:0 0 16px}
 .modal .qr img{width:max(200px,min(360px,70vw,100vh - 416px));height:auto;aspect-ratio:1;image-rendering:pixelated} /* 1366×768 でも「QRを ほぞんする」が 画面の 下に 切れて いた。高さに 合わせて 小さく（200px より 小さく しない） */
 .modal .lions.sm{height:64px}
-@media (max-height:600px){.modal .lions.sm{display:none}.modal .box:has(.qr) h2{font-size:20px}.modal .box:has(.qr) .row{flex-wrap:nowrap;gap:8px}.modal .box:has(.qr) .row button{padding:8px 16px}} /* 小さい スマホ（320×568）で「QRを ほぞんする」「とじる」が 画面の 下に 切れて いた。QRは 読める 大きさ（200px）の まま */
+@media (max-height:600px){.modal .lions.sm{display:none}.modal .box:has(.qr) h2{font-size:20px}.modal .box:has(.qr) .row{flex-wrap:nowrap;gap:8px}.modal .box:has(.qr) .row button{padding:8px 16px}}
+@media (max-height:450px) and (min-width:560px){.modal .box:has(.qr){display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;max-width:720px}.modal .box:has(.qr)>.qr{grid-column:2;grid-row:1/span 6;margin:0}.modal .box:has(.qr)>:not(.qr){grid-column:1}} /* スマホを 横に した とき：QRを 右、文と ボタンを 左に（ボタンが 画面の 下に 切れて いた） */ /* 小さい スマホ（320×568）で「QRを ほぞんする」「とじる」が 画面の 下に 切れて いた。QRは 読める 大きさ（200px）の まま */
 .modal .qrcam video{width:100%;max-width:320px;border:2px solid var(--ink);border-radius:var(--r);background:#000}
 .modal .box:has(.qrcam:not([hidden])) .lions{display:none} /* カメラが うつって いる ときは ライオンの 絵を かくす。スマホで「とじる」などが 画面の 下に 切れて いた */
 .modal .btnlike{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:var(--r);padding:8px 16px;background:var(--white);font-weight:700;cursor:pointer}
