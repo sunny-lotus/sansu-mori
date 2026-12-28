@@ -387,6 +387,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
   .forest .isle b{width:40px;height:40px;font-size:20px}
   .forest .spot .tag{font-size:13px;padding:0 8px}
 }
+@media (max-width:600px){.forest{padding-left:16px;padding-right:16px}.forest .spot:not(:has(.mini)){width:calc(50% - 8px)}.forest .spot .tag{white-space:normal;word-break:keep-all;text-align:center;border-radius:14px}.forest .spot .tag .nw{white-space:nowrap}} /* スマホでは 学ぶ 場所を 2れつに（1れつだと 4つめが 画面の ずっと 下で、あることに 気づきにくかった） */
 .board .camp-lion{padding:0;border:0;background:transparent;box-shadow:none;min-width:0;touch-action:none;cursor:grab;transition:none;line-height:0}
 .board.house-room .camp-lion{height:26.4%}
 .board .camp-lion:hover{background:transparent;transform:translate(-50%,-100%)}
@@ -739,10 +740,10 @@ function vForest() {
     <div class="forest" id="forest">
       ${dailyEntryHTML()}
       <button class="spot" style="left:27%;top:96%" onclick="go('site')"><span class="mini">${boardHTML(true)}</span><span class="tag k">きみの キャンプ場</span></button>
-      <button class="spot" style="left:76%;top:70%" onclick="area='gaisu';go('map')"><img class="mtn" src="https://sunny-lotus.github.io/sansu-mori/common/img/gaisu-mori.png" alt=""><span class="tag k">がい数の 森（キャンプ ${done}／5）</span></button>
-      <button class="spot" style="left:13%;top:56%" onclick="area='menseki';go('map')"><span class="isle open"><img src="https://sunny-lotus.github.io/sansu-mori/common/img/spot-ike.png" alt=""></span><span class="tag k">面積の 池（キャンプ ${prog.area.menseki.filter(Boolean).length}／5）</span></button>
-      <button class="spot" style="left:62%;top:30%" onclick="area='bunsu';go('map')"><span class="isle open"><img src="https://sunny-lotus.github.io/sansu-mori/common/img/spot-aki.png" alt=""></span><span class="tag k">分数の 森（キャンプ ${prog.area.bunsu.filter(Boolean).length}／5）</span></button>
-      <button class="spot" style="left:33%;top:32%" onclick="area='kawari';go('map')"><span class="isle open"><img src="https://sunny-lotus.github.io/sansu-mori/common/img/spot-hana.png" alt=""></span><span class="tag k">変わり方の 花畑（キャンプ ${prog.area.kawari.filter(Boolean).length}／5）</span></button>
+      <button class="spot" style="left:76%;top:70%" onclick="area='gaisu';go('map')"><img class="mtn" src="https://sunny-lotus.github.io/sansu-mori/common/img/gaisu-mori.png" alt=""><span class="tag k">がい数の 森<span class="nw">（キャンプ ${done}／5）</span></span></button>
+      <button class="spot" style="left:13%;top:56%" onclick="area='menseki';go('map')"><span class="isle open"><img src="https://sunny-lotus.github.io/sansu-mori/common/img/spot-ike.png" alt=""></span><span class="tag k">面積の 池<span class="nw">（キャンプ ${prog.area.menseki.filter(Boolean).length}／5）</span></span></button>
+      <button class="spot" style="left:62%;top:30%" onclick="area='bunsu';go('map')"><span class="isle open"><img src="https://sunny-lotus.github.io/sansu-mori/common/img/spot-aki.png" alt=""></span><span class="tag k">分数の 森<span class="nw">（キャンプ ${prog.area.bunsu.filter(Boolean).length}／5）</span></span></button>
+      <button class="spot" style="left:33%;top:32%" onclick="area='kawari';go('map')"><span class="isle open"><img src="https://sunny-lotus.github.io/sansu-mori/common/img/spot-hana.png" alt=""></span><span class="tag k">変わり方の 花畑<span class="nw">（キャンプ ${prog.area.kawari.filter(Boolean).length}／5）</span></span></button>
       <div class="guide">${talkHTML(msg)}</div>
     </div>`;
 }
