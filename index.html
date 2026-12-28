@@ -916,7 +916,10 @@ function wrong(v) {
   if (ins.length === 1 && !ins[0].value && (typeof v === "number" || typeof v === "string") && String(v) !== "") { ins[0].value = v; ins[0].select(); }
   // 分数（帯分数・分子・分母）も 入れたまま
   if (v && typeof v === "object" && "n" in v && "d" in v) { [["fw", v.w], ["fn", v.n], ["fd", v.d]].forEach(([id, x]) => { const e = $(id); if (e && !e.value && x != null) e.value = x; }); }
-  // スマホでは らいおんの ヒントが 画面の 上に かくれて、まちがえた ことに 気づけなかった。ヒントが 見える ところまで 少し もどす
+  showLionTalk();
+}
+// スマホでは らいおんの ふきだしが 画面の 上に かくれて、まちがえた ことや とけた ことに 気づけなかった。ふきだしが 見える ところまで 少し もどす
+function showLionTalk() {
   const side = document.querySelector(".campv .side .talk");
   if (side && innerWidth < 900) { const t = side.getBoundingClientRect().top; if (t < 0) scrollBy({ top: t - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
 }
@@ -2093,6 +2096,7 @@ function render() {
   document.body.classList.toggle("outdoor", view === "forest" || view === "map");
   document.body.classList.toggle("forestbg", view === "forest" || view === "map");
   fitForest(); fitFigText();
+  if (view === "camp" && solved && !render.solved) showLionTalk(); render.solved = view === "camp" && solved; // とけた ときも ほめる ふきだしと「つぎの もんだい」が 見えるように
   const ins = [...document.querySelectorAll(".qcard input:not([disabled])")], first = ins.find((e) => !e.value) || ins[0]; if (first && !solved && intro < 0) first.focus({ preventScroll: true });
 }
 // Positions share the existing local save and QR transfer data.
