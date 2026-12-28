@@ -958,7 +958,7 @@ function camp1(q) {
     }).join("")}</div>`;
   // さわって しらべよう：おしても 答えに ならない。位の 名前を 教えて くれる（おした 数字の 名前は のこして、ならびを くらべられるように）
   const tool = `<h4>さわって しらべよう（ここは おしても 答えに ならないよ）</h4>
-    <div class="bignum explore">${ds.map((d, i) => `<span class="d ${X.look === i ? "on" : ""}"><button onclick="X.look=${i};X.seen=[...new Set([...(X.seen||[]),${i}])];X.lookSay=true;render()">${d}</button><small>${(X.seen || []).includes(i) ? PLACES[Ln - 1 - i] + "<wbr>の位" : ""}</small></span>`).join("")}</div>`;
+    <div class="bignum explore">${ds.map((d, i) => `<span class="d ${X.look === i ? "on" : ""}"><button onclick="X.look=${i};X.seen=[...new Set([...(X.seen||[]),${i}])];X.lookSay=true;render();showLionTalk()">${d}</button><small>${(X.seen || []).includes(i) ? PLACES[Ln - 1 - i] + "<wbr>の位" : ""}</small></span>`).join("")}</div>`;
   let s;
   if (solved) s = [say("hana", "happy", `せいかい！ ${PLACES[q.p]}の位は 「${ds[target]}」だね。`)];
   else if (X.lookSay && X.look != null && lvl === 0) s = [say("niji", "normal", `「${ds[X.look]}」は ${PLACES[Ln - 1 - X.look]}の位だよ。右から ${Ln - X.look}つ目。`), say("hana", "idea", `さがして いるのは ${PLACES[q.p]}の位だね。`)];
