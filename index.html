@@ -282,7 +282,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .campsite{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
 @media(min-width:821px) and (max-height:700px){.campsite .board{max-width:calc((100vh - 134px) * 1.5);margin:0 auto}} /* Chromebook の ブラウザ（高さ 650px ほど）で、キャンプ場の 下が 切れて ページが スクロール して いた */
 /* 長おししても 文字や 絵が 選ばれない（青く ならない）ように する */
-@media (max-width:820px) and (min-width:560px) and (max-height:450px){main .campsite{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}main .campsite .shop{grid-template-columns:1fr;max-height:calc(100vh - 184px);min-height:144px;overflow-y:auto;overscroll-behavior:contain}} /* スマホを 横に した とき：キャンプ場と「おく」ものを 左右に ならべる（上下だと、えらぶ ときに キャンプ場が 見えなかった） */
+@media (max-width:820px) and (min-width:560px) and (max-height:450px){main .campsite{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}main .campsite .shop{grid-template-columns:1fr;max-height:calc(100vh - 184px);min-height:144px;overflow-y:auto;overscroll-behavior:contain}main .campsite .panel:has(.tray)>h2:has(+.shop),main .campsite .panel:has(.tray)>.shop{order:3}main .campsite .panel:has(.tray)>.shop{max-height:calc(100vh - 296px);min-height:96px}} /* つくった ものを「おく」たなは「つくる」より 上に（下だと 画面の 外で 見えなかった） */ /* スマホを 横に した とき：キャンプ場と「おく」ものを 左右に ならべる（上下だと、えらぶ ときに キャンプ場が 見えなかった） */
 .campsite,.campsite *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .campsite img{-webkit-user-drag:none}
 /* キャンプ場の 地面：先生の「木のわくと 森の 原っぱ」の絵 */
