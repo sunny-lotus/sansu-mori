@@ -1902,7 +1902,9 @@ function dragStart(e, key) {
   const it = itemOf(key), g = document.createElement("div"); g.className = "ghost"; g.innerHTML = `<img src="${campImg(it.stages[lvOf(key) - 1][0])}" alt=""${colStyle(key)}>`;
   document.body.appendChild(g); drag = { key, g, sx: e.clientX, sy: e.clientY }; dragMove(e);
 }
-function dragMove(e) { if (!drag) return; drag.g.style.left = e.clientX + "px"; drag.g.style.top = e.clientY + "px"; }
+function dragMove(e) { if (!drag) return; drag.g.style.left = e.clientX + "px"; drag.g.style.top = e.clientY + "px"; drag.y = e.clientY;
+  // 指が 画面の 上・下の はしに 来たら、ページを ゆっくり うごかす（スマホでは キャンプ場が 画面の 上の 外に あって、そこまで ドラッグ できなかった）
+  if (!drag.sc) drag.sc = setInterval(() => { if (!drag) return; const y = drag.y; if (y < 56) scrollBy(0, -16); else if (y > innerHeight - 56) scrollBy(0, 16); }, 30); }
 // あいて いる 場所に おく（タップ・キーボード）。スマホでは キャンプ場が 上の ほうに あって、ドラッグしにくいため
 function autoPlace(key, img, kb) {
   // ほかの もの・らいおんと かさなる 面積が いちばん 小さい 場所を えらぶ（へやの 中の 大きな ものが かくれないように）
@@ -1923,8 +1925,8 @@ function autoPlace(key, img, kb) {
 }
 function dragEnd(e) {
   if (!drag) return; const b = $("board"), r = b && b.getBoundingClientRect();
+  clearInterval(drag.sc);
   // 動かさずに おした（タップ）ときは、あいて いる 場所に おく。スマホでは キャンプ場が 上の ほうに あって、ドラッグしにくいため
-  // 動かさずに おした（タップ）ときは、あいて いる 場所に おく
   if (r && drag.sx !== undefined && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 8) { const k = drag.key, im = drag.g.querySelector("img"); drag.g.remove(); drag = null; autoPlace(k, im); return; }
   if (r && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) {
     // 木のわくの 内がわ（原っぱ）に おさまるように
@@ -2136,6 +2138,7 @@ document.addEventListener('pointerup', e => {
   if (d.moved) { prog.pos[lionKey(d.key)] = d.position.map(n=>Math.round(n*10)/10); save(); }
 });
 document.addEventListener('pointercancel', e => { if (campLionDrag?.id === e.pointerId) cancelCampLionDrag(); });
+window.addEventListener("pointercancel", () => { if (!drag) return; clearInterval(drag.sc); drag.g.remove(); drag = null; render(); }); // ドラッグが とちゅうで 止められた ときも、ページの 自動スクロールを 止める
 document.addEventListener('lostpointercapture', e => { if (campLionDrag?.id === e.pointerId) cancelCampLionDrag(); }, true);
 window.addEventListener('blur', cancelCampLionDrag);
 document.addEventListener('click', e => {
