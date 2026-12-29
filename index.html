@@ -268,7 +268,8 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 @media (pointer:coarse),(max-width:600px){.tool h4 button{min-height:40px;padding:4px 16px;font-size:16px}header.bar .link,.ctl button,.side .more{min-height:40px}} /* スマホや タッチでは「折る」「もとに もどす」などが 30px ほどで、指で おしにくかった。上の帯の QR・まなびひろばへ、「もんだいを きく」「らいおんの 話を きく」「とばす」「つぎへ」「もっと ヒント」も 40px に */
 .nl{width:100%;height:auto;display:block;touch-action:none;cursor:pointer}
 /* スマホの 幅では 数直線が ちぢんで、字が 6〜11px に なって いた。字だけ 大きく する */
-@media (max-width:600px){.nl{overflow:visible;margin:16px 0 8px}.nl text{font-size:29px}}  /* 26px では 375px で 12.1px だった（13px 以上に） */  /* 26px では 375px で 12.1px だった（13px 以上に） */
+@media (max-width:600px){.nl{overflow:visible;margin:16px 0 8px}.nl text{font-size:29px}}  /* 26px では 375px で 12.1px だった（13px 以上に） */
+@media (max-width:359px){.nl text{font-size:34px}.nl text.lab{transform:translateY(20px)}.nl{margin-bottom:24px}}  /* 320px では 29px でも 11.1px だったので 34px に。「ここは 上がる」が 数字に かさなるので 下へ ずらす */
 .nlctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .nlctl .stepb{padding:4px 12px;font-size:16px}
 .nlctl .val{font-size:28px;min-width:4.5em;text-align:right}
@@ -1019,8 +1020,8 @@ function miniSVG() {
     s += `<line x1="${MX(x)}" y1="${46 - (big ? 14 : mid ? 11 : 5)}" x2="${MX(x)}" y2="${46 + (big ? 14 : mid ? 11 : 5)}" stroke="#2b2118" stroke-width="${big || mid ? 3 : 1.5}"/>`;
     if (big || mid) s += `<text x="${MX(x)}" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2118" font-family="Klee One">${x}</text>`; }
   if (m.includes("half")) {
-    s += `<text x="${MX(lo + u / 4)}" y="104" text-anchor="middle" font-size="13" fill="#8c7f70" font-family="BIZ UDPGothic">ここは 下がる</text>`;
-    s += `<text x="${MX(lo + u * 3 / 4)}" y="104" text-anchor="middle" font-size="13" fill="#8c7f70" font-family="BIZ UDPGothic">ここは 上がる</text>`;
+    s += `<text class="lab" x="${MX(lo + u / 4)}" y="104" text-anchor="middle" font-size="13" fill="#8c7f70" font-family="BIZ UDPGothic">ここは 下がる</text>`;
+    s += `<text class="lab" x="${MX(lo + u * 3 / 4)}" y="104" text-anchor="middle" font-size="13" fill="#8c7f70" font-family="BIZ UDPGothic">ここは 上がる</text>`;
     const r = rnd(v, "half", u);
     s += `<path d="M${MX(v)} 34 Q${(MX(v) + MX(r)) / 2} 4 ${MX(r)} 34" fill="none" stroke="#2b2118" stroke-width="2" stroke-dasharray="5 5"/>`;
   }
