@@ -1032,7 +1032,7 @@ function miniSVG() {
     s += `<path class="arrowanim" d="M${MX(v)} 46 Q${(MX(v) + MX(r)) / 2} ${k === "down" ? 104 : -8} ${MX(r)} 46" fill="none" stroke="${col[k]}" stroke-width="3"/>`;
     s += `<text x="${MX(r)}" y="${k === "down" ? 112 : 24}" text-anchor="${r === lo ? "start" : "end"}" font-size="13" font-weight="700" fill="${col[k]}" font-family="BIZ UDPGothic">${lab[k]} → ${r}</text>`; });
   s += `<circle cx="${MX(v)}" cy="46" r="10" fill="#f2a516" stroke="#2b2118" stroke-width="2"/>`;
-  s += `<text x="${MX(v)}" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118" font-family="BIZ UDPGothic">${v}</text>`;
+  s += `<text x="${MX(v)}" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" font-family="BIZ UDPGothic">${v}</text>`; // 点線の 弧が 数字に かさなって 読みにくかったので、数字の まわりを カードと 同じ 白で ふちどる
   return `<svg class="nl" id="minisvg" viewBox="0 0 660 116" aria-label="数直線。ゆびで ● を うごかせる">${s}</svg>`;
 }
 const miniHTML = () => `<div id="minibox">${miniSVG()}</div>`;
