@@ -2187,6 +2187,12 @@ document.addEventListener('keydown', e => {
   const next = all.slice(all.indexOf(t) + 1).find(i => !i.value.trim());
   if (next) { e.preventDefault(); e.stopPropagation(); next.focus(); }
 }, true);
+// スマホの キーボードの 決定ボタンに、つぎの らんが あれば「次へ」、なければ「完了」と 出す
+document.addEventListener('focusin', e => {
+  const t = e.target; if (!t.matches || !t.matches('.qcard input')) return;
+  const all = [...t.closest('.qcard').querySelectorAll('input')].filter(i => i.offsetParent && !i.disabled);
+  t.enterKeyHint = all.slice(all.indexOf(t) + 1).some(i => !i.value.trim()) ? 'next' : 'done';
+});
 document.addEventListener('keydown', e => {
   const node = e.target.closest?.('#board .camp-lion'), delta = {ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[e.key];
   if (!node || view !== 'site' || !delta) return;
