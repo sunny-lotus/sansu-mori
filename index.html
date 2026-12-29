@@ -1359,7 +1359,7 @@ function tapeSVG(id, units, d, fill, o = {}) {
   let g = "";
   for (let u = 0; u < units; u++) {
     if (o.whole && o.whole(u)) {
-      g += `<rect x="${x0 + u * U}" y="${y0}" width="${U}" height="${h}" fill="${o.wholeFill || "#9fd38a"}" stroke="#2b2118" stroke-width="1"/><text x="${x0 + u * U + U / 2}" y="${y0 + h / 2 + 8}" text-anchor="middle" font-size="22" font-weight="700" fill="#2b2118" font-family="Klee One" pointer-events="none">1</text>`;
+      g += `<rect x="${x0 + u * U}" y="${y0}" width="${U}" height="${h}" fill="${o.wholeFill || "#9fd38a"}" stroke="#2b2118" stroke-width="1"/><text x="${x0 + u * U + U / 2}" y="${y0 + h / 2 + 8}" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2118" font-family="Klee One" pointer-events="none">1</text>`;
       continue;
     }
     for (let j = 0; j < d; j++) {
@@ -1369,7 +1369,8 @@ function tapeSVG(id, units, d, fill, o = {}) {
       if (o.num && o.num(i)) g += `<text x="${x0 + (i + .5) * cw}" y="${y0 + h / 2 + 6}" text-anchor="middle" font-size="${cw < 22 ? 12 : 16}" font-weight="700" fill="#2b2118" font-family="BIZ UDPGothic" pointer-events="none">${o.num(i)}</text>`;
     }
   }
-  for (let u = 0; u <= units; u++) g += `<path d="M${x0 + u * U} ${y0 - 8}V${y0 + h + 8}" stroke="#2b2118" stroke-width="3"/>` + (o.nums === false ? "" : `<text x="${x0 + u * U}" y="${y0 + h + 30}" text-anchor="middle" font-size="18" font-weight="700" fill="#2b2118" font-family="Klee One">${u}</text>`);
+  // テープの 目もりの 数字は 20px（18px から 変更）、1に まとめた ときの「1」も 20px（22px から 変更）：文字の 大きさの きまり 13／16／20／28 に そろえた
+  for (let u = 0; u <= units; u++) g += `<path d="M${x0 + u * U} ${y0 - 8}V${y0 + h + 8}" stroke="#2b2118" stroke-width="3"/>` + (o.nums === false ? "" : `<text x="${x0 + u * U}" y="${y0 + h + 30}" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2118" font-family="Klee One">${u}</text>`);
   if (o.line != null) g += `<path d="M${x0 + o.line * U} ${y0 - 10}V${y0 + h + 10}" stroke="#d9483b" stroke-width="3" stroke-dasharray="7 5"/>`;
   const H = y0 + h + (o.nums === false ? 12 : 38);
   return `<svg id="${id}" class="ftape" viewBox="0 0 ${W} ${H}" ${o.tap ? `onclick="${o.tap}(event)" style="cursor:pointer"` : ""} aria-label="${o.label || "分数の テープ"}">${g}</svg>`;
