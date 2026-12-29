@@ -1428,9 +1428,9 @@ function f2(q) {
     ${tapeSVG("ft2", units, d, (i) => (i < N ? C_A : null), { whole: (u) => g && (u + 1) * d <= N, wholeFill: C_W, num: nums && !g ? (i) => (i < N ? i + 1 : "") : null, label: "テープ" })}
     <p class="k fmsg">${lvl >= 2 || solved ? (g ? `1が ${W0}こ と、${fx(1, d)} が ${R}こ` : `${fx(1, d)} が ${N}こ`) : g ? "みどりの まとまりが 1だよ。" : `1つの ますが ${fx(1, d)} だよ。`}</p>`;
   let s;
-  if (solved) s = [say("hana", "happy", `せいかい！ ${fx(N, d)} ＝ ${fShow(N, d)}`), say("niji", "normal", `${fx(d, d)} で 1。${k2t ? `${d}こずつ まとめると わかるね。` : `1を ばらすと ${fx(1, d)} が ${d}こ ずつ だね。`}`)];
+  if (solved) s = [say("hana", "happy", `せいかい！ ${fx(N, d)} ＝ ${fShow(N, d)}`), say("niji", "normal", `${fx(d, d)} で 1。${k2t ? `${d}こずつ まとめると わかるね。` : `1を ばらすと ${fx(1, d)} が ${d}こずつ だね。`}`)];
   else if (lvl === 0) s = [say("hana", "normal", "答えを 入れてみよう。"), say("niji", "normal", `下の テープで ${k2t ? "「1に まとめる」" : "「1を ばらす」"}を ためしても いいよ。`)];
-  else if (lvl === 1) s = [say("hana", "think", X.why === "form" ? (k2t ? "それは 仮分数の ままだよ。整数と 分数を あわせた 形に しよう。" : "それは 帯分数の 形だよ。整数を ばらして、分数だけに しよう。") : X.why === "carry" ? "分子が 分母より 大きいよ。まだ 1に まとめられるね。" : `${fx(d, d)} で 1 だったね。`, 1), say("niji", "normal", k2t ? `${fx(N, d)} の 中に、1が いくつ あるかな？` : `1は ${fx(1, d)} が ${d}こ。${q.w}こ 分だと いくつかな？`, 1)];
+  else if (lvl === 1) s = [say("hana", "think", X.why === "form" ? (k2t ? "それは 仮分数の ままだよ。整数と 分数を あわせた 形に しよう。" : "それは 帯分数の 形だよ。整数を ばらして、分数だけに しよう。") : X.why === "carry" ? "分子が 分母より 大きいよ。まだ 1に まとめられるね。" : `${fx(d, d)} で 1 だったね。`, 1), say("niji", "normal", k2t ? `${fx(N, d)} の 中に、1が いくつ あるかな？` : `1は ${fx(1, d)} が ${d}こ。${q.w}こ分だと いくつかな？`, 1)];
   else if (lvl === 2) s = [say("niji", "idea", k2t ? `テープを ${d}こずつ 1に まとめたよ。` : "テープを ばらして 番号を つけたよ。", 1), say("hana", "normal", k2t ? "みどりの 1が いくつと、のこりが いくつ かな？" : "いちばん 大きい 番号が 分子だね！", 1)];
   else s = [say("niji", "idea", k2t ? `いっしょに やろう。${N}こを ${d}こずつ 分けると、${N} ÷ ${d}。みどりの まとまりの 数が 整数、のこりの 数が 分子だよ。` : `いっしょに やろう。${d} × ${q.w} で 1の 分の ますの 数。それに ${q.n} を たすと…`, 1), say("hana", "happy", "下の テープを 数えて、入れてみよう！", 1)];
   return { card, tool, say: s };
