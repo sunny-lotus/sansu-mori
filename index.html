@@ -1714,7 +1714,7 @@ function kfGo() {
 }
 function vFree() {
   const s = K_SCENE[KF.s], x = KF.x, m = Math.min(KF.miss, 3), max = K_FREE.find((f) => f[0] === KF.s)[2];
-  const row = (n, mark, f) => `<tr><th><span class="k">${n[0]}</span><small>${mark}（${n[1]}）</small></th>${KF.log.map((v) => `<td>${f(v)}</td>`).join("")}<td class="ask">${x === null ? "" : mark === "□" ? x : "？"}</td></tr>`;
+  const row = (n, mark, f) => `<tr><th><span class="k">${n[0]}</span><small>${mark}（${n[1]}）</small></th>${KF.log.map((v) => `<td>${f(v)}</td>`).join("")}<td class="ask">${x !== null && mark === "□" ? x : "？"}</td></tr>`; // 数を 決める 前は オレンジの わくが 空っぽで、何の わくか わからなかった。前は「？」を 出す
   const card = `<div class="kpick kfree" style="margin-bottom:16px">${K_FREE.map(([k, n]) => `<button class="k ${k === KF.s ? "on" : ""}" onclick="kfSet('${k}');render()">${n}</button>`).join("")}</div>
     <h3 class="k kq">${s.head}<br>${x === null ? `□の 数を 自分で 決めよう。1から ${max}まで。` : s.ask(x)}</h3>
     <div class="ktblbox"><table class="ktbl kflog">${row(s.x, "□", (v) => v)}${row(s.y, "○", s.f)}</table></div>
