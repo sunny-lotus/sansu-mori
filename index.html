@@ -214,7 +214,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .ftape{display:block;width:100%;max-width:640px;height:auto;touch-action:manipulation;user-select:none}
 .fline .ftape{max-width:680px}
 @media (max-width:600px){.ftape text{font-size:var(--fs,28px)}.ftape text.cnt{font-size:18px}.ftape text.cnt.sm{font-size:13px}}  /* スマホの 幅で テープの 数字が 12px に ちぢんで いた */
-.fmsg{margin:8px 0 0;font-size:20px}
+.fmsg{margin:8px 0 0;font-size:20px}.fmsg .nw{white-space:nowrap}
 /* 変わり方の 花畑 */
 .qcard h3.kq{font-size:20px;margin-bottom:8px}
 .ktblbox{overflow-x:auto;margin:0 0 16px}
@@ -1666,7 +1666,7 @@ function kawari(q) {
   const answer = fill ? (solved ? "" : `<div class="ansrow"><button class="dark" onclick="kFill()">こたえる</button></div>`) : pick ? `<div class="kpick">${q.c.map(btn).join("")}</div>` : mAnsHTML(ans, unit).replaceAll("mCheck()", "kCheck()");
   const card = `<h3 class="k kq">${s.head}<br>${ask}</h3>${table}${answer}`;
   const n = X.n, cap = ci === 4 ? s.big : s.max;
-  const now = `${s.x[0]} ${n}${s.x[1]} → ${s.y[0]} ${yOf(n)}${s.y[1]}`;
+  const now = `<span class="nw">${s.x[0]} ${n}${s.x[1]} →</span> <span class="nw">${s.y[0]} ${yOf(n)}${s.y[1]}</span>`; // スマホで「まわりの 長さ／4cm」と 数だけ 次の 行に 切れて いた
   const numOn = X.num || H.num || (lvl >= 2 && (s.shape || fill));
   const tool = `<h4>${fill ? "さわって 数えよう" : "さわって 表を うめよう"}
       <button onclick="kMove(1)" ${n >= cap ? "disabled" : ""}>${s.add}</button>${ci === 4 ? `<button onclick="kMove(10)" ${n >= cap ? "disabled" : ""}>10 ふやす</button>` : ""}<button onclick="kMove(-1)" ${n <= s.x0 ? "disabled" : ""}>1つ もどす</button>${s.shape ? `<button onclick="X.num=!X.num;render()">${X.num ? "番号を けす" : "まわりに 番号"}</button>` : ""}</h4>
