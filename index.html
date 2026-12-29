@@ -721,8 +721,9 @@ const go = (v) => { kHush();
 function startCamp(i) { loadVoice().catch(() => {}); dailySession = null; view = "camp"; ci = i; qi = 0; newQ(); intro = 0; render(); window.scrollTo(0, 0); }
 function newQ() { kHush(); miss = 0; solved = false; last = null; X = {}; nl = null; mini = null; m3Drag = false; }
 function matsHTML(bump) { return `<div class="mats" id="mats">${MATS.map((m) => `<span class="mat ${bump === m.key ? "bump" : ""}" title="${m.name}"><img src="${m.img}" alt="${m.name}">${prog.mats[m.key]}</span>`).join("")}${RARES.filter((r) => prog.rare[r.key] > 0).map((r) => `<span class="mat rare ${bump === r.key ? "bump" : ""}" title="${r.name}"><img src="${r.img}" alt="${r.name}">${prog.rare[r.key]}</span>`).join("")}</div>`; }
+// 「1に まとめる」／を のように、」の あとの「を」だけが 次の 行に 切れて いた。ボタンの 名前などの 短い「」は、あとの「を」まで ひとまとまりに（見せる 文だけ。声の かぎは もとの 文の まま）
 function talkHTML(lines, ctl) {
-  return `<div class="talk">${lines.map(([who, mood, t, cls]) => `<div class="row ${who} ${cls || ""}">${L(who, mood)}<div class="bub k">${t}</div></div>`).join("")}${ctl || ""}</div>`;
+  return `<div class="talk">${lines.map(([who, mood, t, cls]) => `<div class="row ${who} ${cls || ""}">${L(who, mood)}<div class="bub k">${t.replace(/「[^」<]{1,10}」[をがはにとのもへで]?/g, (m) => `<span style="white-space:nowrap">${m}</span>`)}</div></div>`).join("")}${ctl || ""}</div>`;
 }
 function gain(key, n) {
   prog.mats[key] += n; save();
