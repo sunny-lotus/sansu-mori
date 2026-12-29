@@ -180,6 +180,7 @@ body:has(.modal:not([hidden])) .toast.rare{top:auto!important;bottom:24px} /* �
 .ansrow input:focus{outline:3px solid var(--now);outline-offset:2px}
 /* キーボード（Tab）で 動かした とき、いま えらんで いる ものを はっきり 見せる（ブラウザの 1pxの 線は 森の 絵の 上で 見えなかった） */
 button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #285db3;outline-offset:3px}
+.mapwrap .camp:focus{outline:none}.mapwrap .camp:focus-visible .tag rect{stroke:#285db3;stroke-width:4} /* 地図の キャンプの 絵（SVG）は わくが 出ないので、名前の わくの 色で えらんで いる ことを 見せる */
 .ansrow input.ok{background:var(--theme-soft)}
 .ansrow input.ng{background:#fbe1dd}
 .ansrow button{font-size:20px;font-weight:700;padding:8px 24px}
@@ -2182,6 +2183,11 @@ function stopCampLionWave(node) {
 }
 document.addEventListener('animationend', e => {
   if (e.animationName === 'camp-wave' && e.target.matches?.('#board .camp-lion')) stopCampLionWave(e.target);
+});
+// 地図の キャンプの 絵（role=button）は Tab で えらべるのに、Enter や スペースを おしても 何も おきなかった
+document.addEventListener('keydown', e => {
+  const t = e.target; if (!t.matches || !t.matches('[role="button"]:not(button)') || (e.key !== 'Enter' && e.key !== ' ') || e.repeat) return;
+  e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 });
 // Enter の おしっぱなし（くりかえし入力）は つかわない
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) { e.preventDefault(); e.stopPropagation(); } }, true);
