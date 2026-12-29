@@ -249,6 +249,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .kread button,.side .kread button{font-size:13px;padding:2px 12px;border-radius:999px;color:var(--ink)}
 .step .kread button{padding:0 12px;line-height:18px}
 .kread button{white-space:nowrap}
+.kread button,.step .kread button,.tool h4 button{min-height:32px} /* PC・Chromebook でも「もんだいを きく」や 道具の ボタンが 高さ 22px ほどで 小さすぎた */
 @media (pointer:coarse),(max-width:600px){.kread button,.step .kread button{min-height:40px}}  /* スマホでは 高さ 22px で、ゆびで おしにくかった（32pxから変更：40pxに） */
 @media(max-width:820px){.step{flex-wrap:wrap}}
 ruby{ruby-position:over}
