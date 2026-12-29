@@ -1204,7 +1204,7 @@ function m1(q) {
     ${mAnsHTML(N, "cm²")}`;
   const tool = `<h4>マスを タップすると 1・2・3…と 番号が つくよ（もう一度 おすと けせる）<button onclick="X.order=[];render()">ぜんぶ けす</button></h4><p class="k" style="margin:0;font-size:20px">いま ${X.order.length}こ 数えたよ。</p>`;
   let s;
-  if (solved) s = [say("hana", "happy", `せいかい！ ${N} cm² だね。`), say("niji", "normal", `1cm²の マスが ${N}こ 分の 広さ だよ。`)];
+  if (solved) s = [say("hana", "happy", `せいかい！ ${N} cm² だね。`), say("niji", "normal", `1cm²の マスが ${N}こ分の 広さだよ。`)];
   else if (lvl === 0) s = [say("hana", "normal", "マスを タップして 数えてみよう。"), say("niji", "normal", "数えおわったら、答えを 入れてね。")];
   else if (lvl === 1) s = [say("hana", "think", "おしい！ " + (last !== null && last < N ? "数えて いない マスが あるかも。" : last !== null ? "同じ マスを 2回 数えたかも。" : ""), 1), say("niji", "normal", "番号を つけながら 数えると、数えわすれが ないよ。", 1)];
   else if (lvl === 2) s = [say("niji", "idea", "1だんずつ、何こ あるか 横に 出したよ。", 1), say("hana", "normal", `${rows.filter(Boolean).join(" ＋ ")} を たしてみよう！`, 1)];
