@@ -1407,7 +1407,7 @@ function f1(q) {
     <p class="k fmsg">${kk ? `${fx(1, d)} が ${kk}こ 分` : `1めもりは、1を ${d}こに 分けた 1つ分だよ。`}</p>`;
   let s;
   if (solved) s = [say("hana", "happy", `せいかい！ ${fx(k, d)} だね。`), say("niji", "normal", `${fx(1, d)} の ${k}こ 分。${k >= d ? "分子が 分母より 大きいから、1より 大きいね。" : ""}`)];
-  else if (lvl === 0) s = [say("hana", "normal", `↓の ところまで、${fx(1, d)} が いくつ 分 あるかな？`), say("niji", "normal", "下の テープを ↓の ところまで ぬって、ためしても いいよ。")];
+  else if (lvl === 0) s = [say("hana", "normal", `↓の ところまで、${fx(1, d)} が いくつ分 あるかな？`), say("niji", "normal", "下の テープを ↓の ところまで ぬって、ためしても いいよ。")];
   else if (lvl === 1) s = [say("hana", "think", X.why === "den" ? "分母は、1を いくつに 分けたか だよ。" : "分母は あってるよ！ 分子を もう一度 数えよう。", 1), say("niji", "normal", X.why === "den" ? "0から 1までの 間が、いくつに 分かれて いるか 数えてみよう。" : `0から ↓まで、めもりを いくつ すすんだかな？`, 1)];
   else if (lvl === 2) s = [say("niji", "idea", "めもりに 番号を つけたよ。", 1), say("hana", "normal", "↓の ところの 番号が、分子に なるね！", 1)];
   else s = [say("niji", "idea", `いっしょに テープを ↓まで ぬったよ。${fx(1, d)} が いくつ分 あるかな？`, 1), say("hana", "happy", `その 数を 分子に、${d}を 分母に 入れてみよう！`, 1)];
