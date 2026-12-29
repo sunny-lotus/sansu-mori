@@ -320,10 +320,11 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .shop button{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;text-align:left;padding:4px 8px}
 .shop button>img{height:40px;width:auto;max-width:44px;object-fit:contain;justify-self:center}
 .shop button>span{min-width:0}
+@media (max-width:359px){.shop button{grid-template-columns:32px 1fr;padding:4px}.shop button>img{height:32px;max-width:32px}} /* 320px の 幅で「ハンモック」「らいおんの」が わくから はみ出して いた */
 .shop .cost span{white-space:nowrap}
 @media(min-width:821px){.shop{max-height:330px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}}
 @media(min-width:821px) and (max-height:760px){.panel:has(.tray) .shop{max-height:calc(100vh - 440px);min-height:144px}} /* つくった ものを おく「おく」の たなが、Chromebook の 高さ（650px ほど）では 画面の 下に 切れて いた */
-.shop .nm{font-weight:700;font-size:16px;line-height:1.3}
+.shop .nm{font-weight:700;font-size:16px;line-height:1.3;overflow-wrap:normal} /* 「ツリーハウ／ス」「木の実の か／ざり」と ことばの とちゅうで 切れて いた（文節の すきまでだけ 改行） */
 .tray{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:559px){main .campsite .panel:has(.tray)>h2:has(+.shop),main .campsite .panel:has(.tray)>.shop{order:3}} /* スマホでは 作った ものの「おく」が つくる 一覧の ずっと 下で、ふきだしの「下の おく」が 画面に 見えなかった。おく を 先に */
 .tray .ti{display:flex;flex-direction:column;align-items:center;gap:4px;width:88px;padding:8px;touch-action:none;border:2px solid var(--ink);border-radius:var(--r);background:var(--white);cursor:grab}
@@ -1894,7 +1895,7 @@ function vSite() {
     <aside class="panel">
       ${talkHTML([msg])}
       <h2 class="k">つくる</h2>
-      <div class="shop">${its.filter((it) => !lvOf(it.key)).map((it) => `<button onclick="build('${it.key}')" ${canPay(nextCost(it)) ? "" : 'class="short" aria-disabled="true"'}><img src="${campImg(it.stages[0][0])}" alt=""><span><span class="nm k">${it.name}</span><br>${costHTML(nextCost(it))}</span></button>`).join("") || "<p class='k' style='margin:0'>ぜんぶ つくったよ！</p>"}</div>
+      <div class="shop">${its.filter((it) => !lvOf(it.key)).map((it) => `<button onclick="build('${it.key}')" ${canPay(nextCost(it)) ? "" : 'class="short" aria-disabled="true"'}><img src="${campImg(it.stages[0][0])}" alt=""><span><span class="nm k">${it.name.replace("らいおんの", "らいおんの<wbr>").replace("ツリー", "ツリー<wbr>")}</span><br>${costHTML(nextCost(it))}</span></button>`).join("") || "<p class='k' style='margin:0'>ぜんぶ つくったよ！</p>"}</div>
       ${notPlaced.length ? `<h2 class="k">おく（おすか、${room === "site" ? "キャンプ場" : "へや"}へ ドラッグ）</h2><div class="tray">${notPlaced.map((it) => `<span class="ti" data-k="${it.key}" tabindex="0" role="button" aria-label="${it.name}を おく" onpointerdown="dragStart(event,'${it.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();autoPlace('${it.key}',this.querySelector('img'),true)}"><img src="${campImg(it.stages[lvOf(it.key) - 1][0])}" alt=""${colStyle(it.key)}><span>${it.name}</span></span>`).join("")}</div>` : `<p class="note">${room === "site" ? "おいた ものを おすと、大きく できるよ。" + (Object.keys(DOOR).some((k) => doorOf(k)) ? "テントや 家は、おすと 中に 入れるよ。" : "") : msg[2].includes("ドラッグ") ? "" : "おいた ものは、ドラッグで うごかせるよ。"}${hasRareAny() ? "きちょうな 素材で、おいた ものの 色を かえられるよ。" : ""}</p>`}
     </aside></div></main>`;
 }
