@@ -1246,7 +1246,7 @@ function m3(q) {
   const tool = `<h4>よこを のばしたり ちぢめたり してみよう（ゆびでも うごかせるよ）
       <button onclick="X.w=Math.max(1,X.w-1);render()">◀ ちぢめる</button><button onclick="X.w=Math.min(${M3MAX},X.w+1);render()">のばす ▶</button></h4>
     <div class="areabox m3drag">${svg}</div>
-    <p class="k" style="margin:0;font-size:20px;color:${ok ? "#2c8a5c" : "inherit"}">たて ${h} × よこ ${w} ＝ ${now} cm²${ok ? "　ぴったり！" : now > A ? "　大きすぎる" : "　まだ 小さい"}</p>`;
+    <p class="k" style="margin:0;font-size:20px;color:${ok ? "#2c8a5c" : "inherit"}">たて ${h} × よこ ${w} ＝ ${now} cm²　<span style="white-space:nowrap">${ok ? "ぴったり！" : now > A ? "大きすぎる" : "まだ 小さい"}</span></p>`; // 「まだ／小さい」と 切れて いた
   let s;
   if (solved) s = [say("hana", "happy", `せいかい！ よこは ${ans} cm。`), say("niji", "normal", `${h} × ${ans} ＝ ${A}。${A} ÷ ${h} でも 出せるよ。`)];
   else if (lvl === 0) s = [say("hana", "normal", "よこの 長さを 考えて 入れてみよう。"), say("niji", "normal", "下で よこを のばして ためしても いいよ。")];
