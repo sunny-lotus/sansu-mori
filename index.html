@@ -1039,8 +1039,17 @@ function miniSVG() {
   s += `<text x="${MX(v)}" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" font-family="BIZ UDPGothic">${v}</text>`; // 点線の 弧が 数字に かさなって 読みにくかったので、数字の まわりを カードと 同じ 白で ふちどる
   return `<svg class="nl" id="minisvg" viewBox="0 0 660 116" aria-label="数直線。ゆびで ● を うごかせる">${s}</svg>`;
 }
-const miniHTML = () => `<div id="minibox">${miniSVG()}</div>`;
-function drawMini() { const b = $("minibox"); if (b) b.innerHTML = miniSVG(); }
+// ● は ゆびや マウスでしか うごかせなかった。キーボードでも うごかせるように（←→で 小さく、↑↓で 1目もり）
+const miniAria = () => `role="slider" tabindex="0" aria-label="数直線の ●" aria-valuemin="${mini.lo}" aria-valuemax="${mini.lo + mini.u}" aria-valuenow="${mini.v}"`;
+const miniHTML = () => `<div id="minibox" ${miniAria()}>${miniSVG()}</div>`;
+function drawMini() { const b = $("minibox"); if (b) { b.innerHTML = miniSVG(); b.setAttribute("aria-valuenow", mini.v); } }
+document.addEventListener("keydown", (e) => {
+  if (!e.target.closest || !e.target.closest("#minibox") || !mini) return;
+  const k = { ArrowLeft: -mini.u / 100, ArrowRight: mini.u / 100, ArrowDown: -mini.u / 10, ArrowUp: mini.u / 10 }[e.key];
+  const to = e.key === "Home" ? mini.lo : e.key === "End" ? mini.lo + mini.u : k === undefined ? null : mini.v + k;
+  if (to === null) return; e.preventDefault();
+  mini.v = Math.max(mini.lo, Math.min(mini.lo + mini.u, Math.round(to))); drawMini();
+});
 function moveMini(e) { const svg = $("minisvg"); if (!svg) return; const x = svgX(svg, e, 660), step = mini.u / 100;
   mini.v = Math.max(mini.lo, Math.min(mini.lo + mini.u, Math.round((mini.lo + (x - 40) / 580 * mini.u) / step) * step)); drawMini(); }
 
