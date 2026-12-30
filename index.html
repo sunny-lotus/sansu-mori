@@ -229,6 +229,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .ktbl th,.ktbl td{border:2px solid var(--ink);padding:0 4px;height:40px;text-align:center}
 .ktbl th{text-align:left;padding:0 8px;font-size:16px;line-height:1.3;background:var(--theme-soft)}
 .ktbl th small{display:block;font-size:13px}
+.ktbl th:has(rt){padding-top:4px;padding-bottom:4px} .talk .bub:has(rt){line-height:1.9} /* 変わり方の 表の 見出しと らいおんの ふきだしで、1行目の ふりがなが 上の 線に かさなって いた（表は 上下の すきまが 0、ふきだしは 行の 高さが たりなかった） */
 .ktbl td{min-width:44px;background:var(--white)}
 .ktbl td.cur{background:var(--now-soft)}
 .ktbl td.ask{outline:3px solid var(--now);outline-offset:-3px}
