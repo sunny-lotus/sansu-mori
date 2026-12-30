@@ -720,7 +720,9 @@ let dailySession = null;
 const go = (v) => { kHush();
   // とけた あと「◀」で もどっても、「つぎへ」と 同じように 材料を わたす（さいごの 問題なら クリアの まどを 出す）
   if (view === "camp" && solved) { if (dailySession || qi === A().camps[ci].qs.length - 1) { nextQ(); return; } solved = false; gain(A().camps[ci].mat, 1); const rare = RARES.find((r) => r.area === area); if (rare && Math.random() < RARE_RATE) setTimeout(() => gainRare(rare.key), 700); }
-  if (dailySession) { dailySession = null; solved = false; } view = v; if (v !== "site") room = "site"; render(); window.scrollTo(0, 0); };
+  if (dailySession) { dailySession = null; solved = false; } view = v; if (v !== "site") room = "site"; render(); window.scrollTo(0, 0);
+  // スマホを よこに した とき（高さが ひくい）、地図の キャンプが 画面の 下に かくれて いたので、つぎの キャンプまで 見せる
+  if (v === "map" && innerHeight < 500) { const c = document.querySelector(".mapwrap .camp.now") || document.querySelector(".mapwrap .camp"); if (c) { const r = c.getBoundingClientRect(); if (r.bottom > innerHeight - 8) window.scrollTo(0, r.top + r.height / 2 - innerHeight / 2); } } };
 function startCamp(i) { loadVoice().catch(() => {}); dailySession = null; view = "camp"; ci = i; qi = 0; newQ(); intro = 0; render(); window.scrollTo(0, 0); }
 function newQ() { kHush(); miss = 0; solved = false; last = null; X = {}; nl = null; mini = null; m3Drag = false; }
 function matsHTML(bump) { return `<div class="mats" id="mats">${MATS.map((m) => `<span class="mat ${bump === m.key ? "bump" : ""}" title="${m.name}"><img src="${m.img}" alt="${m.name}">${prog.mats[m.key]}</span>`).join("")}${RARES.filter((r) => prog.rare[r.key] > 0).map((r) => `<span class="mat rare ${bump === r.key ? "bump" : ""}" title="${r.name}"><img src="${r.img}" alt="${r.name}">${prog.rare[r.key]}</span>`).join("")}</div>`; }
