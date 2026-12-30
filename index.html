@@ -358,7 +358,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .modal .colprev img{height:100%;width:auto;max-width:100%;object-fit:contain}
 .modal .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:0 0 16px}
 .modal .box:has(.swatches){max-width:640px}
-.modal .box:has(.swatches)>.row:last-child{position:sticky;bottom:0;background:var(--white);margin:0 -8px;padding:8px 0 16px} /* 色の まどが 画面より 高い とき（スマホ）、「とじる」が いつも 画面の 下に 見えるように */
+.modal .box:has(.swatches)>.row:last-child{position:sticky;bottom:-16px;background:var(--white);margin:0 -8px;padding:8px 0 16px} /* 色の まどが 画面より 高い とき（スマホ）、「とじる」が いつも 画面の 下に 見えるように bottom を -16px に（まどの 外がわの 上下の すきま 16px の ぶん。0 だと「とじる」の 下から 色の ボタンが のぞいて いた） */
 @media(max-width:600px){.modal .box{padding:16px}.modal .swatches{grid-template-columns:1fr 1fr}} /* 320px で 色が 1れつに なり、まどが 1323px の 高さに なって いた */
 @media(max-height:720px){.modal .colprev{height:64px}} /* ひくい 画面では 絵を 小さく（1366×650 で 下が 切れて いた） */
 .modal .sw{display:flex;align-items:center;gap:8px;padding:8px;font-size:13px;text-align:left;white-space:nowrap}
