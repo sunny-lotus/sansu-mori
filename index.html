@@ -313,6 +313,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .board .spark{position:absolute;pointer-events:none;width:24px;height:24px;background:#f2c230;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spark .9s ease-out forwards;z-index:3}
 @keyframes spark{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-160%) scale(1.3)}}
 .pop{position:absolute;z-index:4;background:var(--white);border:2px solid var(--ink);border-radius:var(--r);padding:8px;display:flex;flex-direction:column;gap:8px;min-width:180px;transform:translate(-50%,8px)}
+.pop.up{transform:translate(-50%,calc(-100% - 8px))} /* 下の ほうに おいた ものは、まどを 上に 出す（下に 出すと 板から はみ出して、らいおんの ことばに かぶさって いた） */
 .pop button{font-size:13px;padding:4px 8px}
 .panel{display:flex;flex-direction:column;gap:8px}
 .panel h2{margin:0;font-size:20px}
@@ -1896,7 +1897,7 @@ function vSite() {
     <button class="link" onclick="showQR()">べつの 端末で つづける（QR）</button><button class="link" onclick="readQR()">QRを よみこむ</button>${matsHTML()}</header>
   <main><div class="campsite">
     <div style="position:relative">${boardHTML(false)}
-      ${sel && prog.pos[sel.key] ? `<div class="pop" style="left:${prog.pos[sel.key][0]}%;top:${prog.pos[sel.key][1]}%">
+      ${sel && prog.pos[sel.key] ? `<div class="pop${prog.pos[sel.key][1] > 55 ? " up" : ""}" style="left:${prog.pos[sel.key][0]}%;top:${prog.pos[sel.key][1] > 55 ? prog.pos[sel.key][1] - sel.h - (lvOf(sel.key) - 1) * 4 : prog.pos[sel.key][1]}%">
         <b class="k">${sel.name}</b>${door ? `<button class="dark" onclick="enterRoom('${door}')">中に 入る</button>` : ""}
         ${nextCost(sel) ? `<button class="dark${canPay(nextCost(sel)) ? "" : " short"}" ${canPay(nextCost(sel)) ? "" : 'aria-disabled="true"'} onclick="build('${sel.key}')">大きくする</button>${costHTML(nextCost(sel))}` : `<span class='cost'>${sel.stages.length > 1 ? "いちばん 大きいよ" : "かんせい！"}</span>`}
         ${hasRareAny() ? `<button class="dark" onclick="colorMenu('${sel.key}')">色を かえる</button>` : ""}
