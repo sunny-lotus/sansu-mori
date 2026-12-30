@@ -330,7 +330,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .shop button{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;text-align:left;padding:4px 8px}
 .shop button>img{height:40px;width:auto;max-width:44px;object-fit:contain;justify-self:center}
 .shop button>span{min-width:0}
-@media(min-width:821px){.shop button{grid-template-columns:36px 1fr;padding:4px 8px 4px 4px}.shop button>img{max-width:36px;height:36px}} /* PC・Chromebook では よこの たなが せまく、「ツリーハウス」が「ツリー／ハウス」の 2行に おれて いた。絵の はばを 少し せまく */
+@media(min-width:821px),(min-width:360px) and (max-width:600px){.shop button{grid-template-columns:36px 1fr;padding:4px 8px 4px 4px}.shop button>img{max-width:36px;height:36px}} /* PC・Chromebook では よこの たなが せまく、「ツリーハウス」が「ツリー／ハウス」の 2行に おれて いた。絵の はばを 少し せまく（375px の スマホでも 同じ） */
 @media (max-width:359px){.shop button{grid-template-columns:32px 1fr;padding:4px}.shop button>img{height:32px;max-width:32px}} /* 320px の 幅で「ハンモック」「らいおんの」が わくから はみ出して いた */
 .shop .cost span{white-space:nowrap}
 @media(min-width:821px){.shop{max-height:330px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}}
