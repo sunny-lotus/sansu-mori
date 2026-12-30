@@ -1866,7 +1866,7 @@ function colorHTML(key) {
         <div class="row"><button onclick="colAsk='';colRedraw('${key}')">やめる</button><button class="dark" onclick="setCol('${key}','${colAsk}',true)">つかう</button></div></div>`; })() : `
     <p class="k">${colMsg || "はじめての 色は、きちょうな 素材を 1こ つかうよ。<br>一度 手に 入れた 色は、何回でも えらべるよ。"}</p>
     <div class="swatches">${sw("", "もとの 色", "#ffffff", null)}${RARES.map((r) => r.colors.map(([code, name, hex]) => sw(code, name, hex, r)).join("")).join("")}</div>
-    <p class="note">きらきらどんぐりは がい数の 森、しんじゅは 面積の 池で ときどき 見つかるよ。</p>
+    <p class="note">きらきらどんぐりは <span class="nb">がい数の 森</span>、しんじゅは <span class="nb">面積の 池</span>、きんの 木の実は <span class="nb">分数の 森</span>、にじの 花びらは <span class="nb">変わり方の 花畑</span>で ときどき 見つかるよ。</p>
     <div class="row"><button class="dark" onclick="closeModal()">とじる</button></div>`}`;
 }
 function setCol(key, code, ok) {
