@@ -330,10 +330,11 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .shop button{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;text-align:left;padding:4px 8px}
 .shop button>img{height:40px;width:auto;max-width:44px;object-fit:contain;justify-self:center}
 .shop button>span{min-width:0}
+@media(min-width:821px){.shop button{grid-template-columns:36px 1fr;padding:4px 8px 4px 4px}.shop button>img{max-width:36px;height:36px}} /* PC・Chromebook では よこの たなが せまく、「ツリーハウス」が「ツリー／ハウス」の 2行に おれて いた。絵の はばを 少し せまく */
 @media (max-width:359px){.shop button{grid-template-columns:32px 1fr;padding:4px}.shop button>img{height:32px;max-width:32px}} /* 320px の 幅で「ハンモック」「らいおんの」が わくから はみ出して いた */
 .shop .cost span{white-space:nowrap}
 @media(min-width:821px){.shop{max-height:330px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}}
-@media(min-width:821px),(max-width:820px) and (min-width:560px) and (max-height:450px){.shop{padding-right:8px}} /* 中で スクロールする「つくる」の たなで、スクロールの 棒が カードの 右の わくに かさなって いた */
+@media(min-width:821px),(max-width:820px) and (min-width:560px) and (max-height:450px){.shop{padding-right:4px;scrollbar-width:thin}} /* スクロールの 棒は 細く（Chromebook の 高さでは たなが せまく なり、名前が 2行に おれて いた）。 中で スクロールする「つくる」の たなで、スクロールの 棒が カードの 右の わくに かさなって いた */
 @media(min-width:821px) and (max-height:760px){.panel:has(.tray) .shop{max-height:calc(100vh - 440px);min-height:144px}} /* つくった ものを おく「おく」の たなが、Chromebook の 高さ（650px ほど）では 画面の 下に 切れて いた */
 .shop .nm{font-weight:700;font-size:16px;line-height:1.3;overflow-wrap:normal} /* 「ツリーハウ／ス」「木の実の か／ざり」と ことばの とちゅうで 切れて いた（文節の すきまでだけ 改行） */
 .tray{display:flex;gap:8px;flex-wrap:wrap}
