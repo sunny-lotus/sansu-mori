@@ -59,6 +59,7 @@ body.outdoor header.bar{background:rgba(251,247,240,.85)}
 .cost .lack{color:var(--ng)}
 .toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:50;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:4px 16px 4px 8px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;animation:toast 1.8s ease forwards;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;word-break:keep-all} /* 画面の 半分の はばで「きらきらど／んぐり」と おれて いた */
 .toast:not(.rare){top:calc(72px + var(--k,0) * 56px)}
+.toast{width:max-content;max-width:calc(100vw - 32px)}@media (max-width:400px){.toast.rare{font-size:16px}} /* left:50% だと 使える はばが 画面の 半分に なり、スマホで「きちょうな きらきらどんぐり！」が 2行に 折れて いた */
 .toast img{height:36px}
 /* きちょうな 素材 */
 .mat.rare{border-color:#c98a1a;background:#fff7d6}
