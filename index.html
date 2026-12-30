@@ -279,7 +279,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .nlctl .stepb{padding:4px 12px;font-size:16px}
 .nlctl .val{font-size:28px;min-width:4.5em;text-align:right}
 .nlctl .grp{display:contents}
-@media(max-width:600px){ /* スマホでは 数 → −の ボタン → ＋の ボタンの 3行に（前は 3行に ばらばらに おれて いた） */
+@media(max-width:600px),(max-width:900px) and (max-height:500px){ /* スマホでは 数 → −の ボタン → ＋の ボタンの 3行に（前は 3行に ばらばらに おれて いた）。スマホを よこに した ときも 同じ（問題の わくが せまく、「+1000」だけ 下の 行に おちて いた） */
   .nlctl{justify-content:center}
   .nlctl .val{order:-2;min-width:0;text-align:center}
   .nlctl #nlres{order:-1}
