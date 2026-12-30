@@ -313,7 +313,8 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .board .spark{position:absolute;pointer-events:none;width:24px;height:24px;background:#f2c230;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spark .9s ease-out forwards;z-index:3}
 @keyframes spark{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-160%) scale(1.3)}}
 .pop{position:absolute;z-index:4;background:var(--white);border:2px solid var(--ink);border-radius:var(--r);padding:8px;display:flex;flex-direction:column;gap:8px;min-width:180px;transform:translate(-50%,8px)}
-.pop.up{transform:translate(-50%,calc(-100% - 8px))} /* 下の ほうに おいた ものは、まどを 上に 出す（下に 出すと 板から はみ出して、らいおんの ことばに かぶさって いた） */
+.pop.up{transform:translate(-50%,calc(-100% - 8px))}
+@media (max-width:600px){.pop{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-width:240px}.pop>b,.pop>.cost{order:0}.pop>button{order:1}} /* スマホの 小さな 板では、たてに ならべると まどが 板より 高く なり、材料の 数に かぶさって いた。名前と 材料を 1行に、ボタンを 2つずつ ならべて ひくく する */ /* 下の ほうに おいた ものは、まどを 上に 出す（下に 出すと 板から はみ出して、らいおんの ことばに かぶさって いた） */
 .pop button{font-size:13px;padding:4px 8px}
 .panel{display:flex;flex-direction:column;gap:8px}
 .panel h2{margin:0;font-size:20px}
@@ -2126,12 +2127,19 @@ function fitFigText() {
         t.innerHTML = `<tspan x="${x}" dy="-0.6em">${a}</tspan><tspan x="${x}" dy="1.2em">＝${b}</tspan>`; } }); });
 }
 addEventListener("resize", () => fitFigText());
+// はしに おいた ものの まどが、板の 外（画面の 外）に 切れないように、左右を 板の 中へ よせる
+function fitPop() {
+  const p = document.querySelector(".pop"), w = p && p.parentElement; if (!p || !w) return;
+  const pr = p.getBoundingClientRect(), wr = w.getBoundingClientRect();
+  const dx = pr.left < wr.left ? wr.left - pr.left : pr.right > wr.right ? wr.right - pr.right : 0;
+  if (dx) p.style.marginLeft = dx + "px";
+}
 function render() {
   cancelCampLionDrag();
   $("app").innerHTML = view === "forest" ? vForest() : view === "map" ? vMap() : view === "site" ? vSite() : view === "kfree" ? vFree() : vCamp();
   document.body.classList.toggle("outdoor", view === "forest" || view === "map");
   document.body.classList.toggle("forestbg", view === "forest" || view === "map");
-  fitForest(); fitFigText();
+  fitForest(); fitFigText(); fitPop();
   if (view === "camp" && solved && !render.solved) showLionTalk(); render.solved = view === "camp" && solved; // とけた ときも ほめる ふきだしと「つぎの もんだい」が 見えるように
   const ins = [...document.querySelectorAll(".qcard input:not([disabled])")], first = ins.find((e) => !e.value) || ins[0]; if (first && !solved && intro < 0) first.focus({ preventScroll: true });
 }
