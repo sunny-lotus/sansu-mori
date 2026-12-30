@@ -1879,7 +1879,7 @@ function boardHTML(mini) {
   const lions = r === "tent" ? "" : campLionsHTML(mini, r);
   const its = roomItems(r).map((it) => { const lv = lvOf(it.key), p = prog.pos[it.key];
     if (!lv || !p) return "";
-    return `<span class="it ${justBuilt === it.key ? "new" : ""} ${campSel === it.key && !mini ? "sel" : ""}" data-k="${it.key}" style="left:${p[0]}%;top:${p[1]}%;height:${it.h + (lv - 1) * 4}%"><img src="${campImg(it.stages[lv - 1][0])}" alt="${it.name}"${colStyle(it.key)}></span>`; }).join("");
+    return `<span class="it ${justBuilt === it.key ? "new" : ""} ${campSel === it.key && !mini ? "sel" : ""}" data-k="${it.key}"${mini ? "" : ` tabindex="0" role="button" aria-label="${it.name}（やじるしキーで うごかす）"`} style="left:${p[0]}%;top:${p[1]}%;height:${it.h + (lv - 1) * 4}%"><img src="${campImg(it.stages[lv - 1][0])}" alt="${it.name}"${colStyle(it.key)}></span>`; }).join("");
   return `<div class="board ${r === "house" ? "room house-room" : r === "tent" ? "room" : ""}" ${mini ? "" : 'id="board"'} ${r !== "site" ? `style="--room-bg:url('${ROOM_BG[r]}')"` : ""}>${its}${lions}</div>`;
 }
 const doorOf = (key) => DOOR[key] && lvOf(key) >= DOOR[key].lv ? DOOR[key].room : null;
@@ -1956,7 +1956,7 @@ function autoPlace(key, img, kb) {
     const score = lap * 10 + Math.hypot(x - 50, y - (inRoom ? 75 : 55)); // かさならない ところの 中で、まん中に 近い ところ
     if (score < best) { best = score; free = [x, y]; }
   }
-  prog.pos[key] = free; save(); forestSound.effect("place"); campSel = null; campSay = ["hana", "happy", `${itemOf(key).name}を おいたよ。ドラッグで うごかせるよ。`];
+  prog.pos[key] = free; save(); forestSound.effect("place"); campSel = null; campSay = ["hana", "happy", `${itemOf(key).name}を おいたよ。${kb ? "やじるしキー" : "ドラッグ"}で うごかせるよ。`];
   render(); const nb = $("board"); if (nb && nb.getBoundingClientRect().top < 0) nb.scrollIntoView({ behavior: "smooth", block: "start" }); else if (nb) nb.scrollIntoView({ behavior: "smooth", block: "nearest" });
   if (kb) { const n = document.querySelector(".tray .ti"); if (n) n.focus({ preventScroll: true }); } // キーボードで おいた ときは、つぎの ものに すすむ
 }
@@ -1984,6 +1984,16 @@ document.addEventListener("pointerdown", (e) => {
   window.addEventListener("pointerup", () => { window.removeEventListener("pointermove", mv); if (!moved) { campSel = campSel === key ? null : key; render(); } }, { once: true });
 });
 
+// おいた ものは ドラッグでしか うごかせなかった。キーボードでも えらんで（Enter）、やじるしで うごかせるように
+document.addEventListener("keydown", (e) => {
+  const t = e.target.closest && e.target.closest("#board .it"); if (view !== "site" || !t) return;
+  const key = t.dataset.k, d = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key];
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); campSel = campSel === key ? null : key; }
+  else if (d && prog.pos[key]) { e.preventDefault(); const inRoom = room !== "site", p = prog.pos[key];
+    prog.pos[key] = [Math.max(inRoom ? 8 : 12, Math.min(inRoom ? 92 : 88, p[0] + d[0])), Math.max(inRoom ? 16 : 26, Math.min(inRoom ? 97 : 88, p[1] + d[1]))]; save(); }
+  else return;
+  render(); const n = document.querySelector(`#board .it[data-k="${key}"]`); if (n) n.focus({ preventScroll: true });
+});
 /* ================= QR と おしらせ ================= */
 function showModal(html) { if (document.activeElement) document.activeElement.blur(); const m = $("modal"); m.innerHTML = `<div class="box">${html}</div>`; m.hidden = false; }
 function closeModal() { if (typeof qrStop === "function") qrStop(); $("modal").hidden = true; }
