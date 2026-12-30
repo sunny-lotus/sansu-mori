@@ -2127,6 +2127,16 @@ function fitFigText() {
         t.innerHTML = `<tspan x="${x}" dy="-0.6em">${a}</tspan><tspan x="${x}" dy="1.2em">＝${b}</tspan>`; } }); });
 }
 addEventListener("resize", () => fitFigText());
+// はしに おいた 大きな ものが、板から 左右に 切れて 見えないように、中へ よせて 場所を おぼえ直す
+function fitItems() {
+  const b = $("board"); if (!b || view !== "site") return; const r = b.getBoundingClientRect(); if (!r.width) return;
+  b.querySelectorAll(".it").forEach((n) => {
+    const im = n.querySelector("img"); if (im && !im.complete) { im.addEventListener("load", fitItems, { once: true }); return; }
+    const q = n.getBoundingClientRect(), p = prog.pos[n.dataset.k]; if (!p || !q.width || q.width >= r.width) return;
+    const dx = q.left < r.left ? r.left - q.left : q.right > r.right ? r.right - q.right : 0; if (!dx) return;
+    p[0] = Math.round(p[0] + dx / r.width * 100 + Math.sign(dx)); n.style.left = p[0] + "%"; save();
+  });
+}
 // はしに おいた ものの まどが、板の 外（画面の 外）に 切れないように、左右を 板の 中へ よせる
 function fitPop() {
   const p = document.querySelector(".pop"), w = p && p.parentElement; if (!p || !w) return;
@@ -2139,7 +2149,7 @@ function render() {
   $("app").innerHTML = view === "forest" ? vForest() : view === "map" ? vMap() : view === "site" ? vSite() : view === "kfree" ? vFree() : vCamp();
   document.body.classList.toggle("outdoor", view === "forest" || view === "map");
   document.body.classList.toggle("forestbg", view === "forest" || view === "map");
-  fitForest(); fitFigText(); fitPop();
+  fitForest(); fitFigText(); fitItems(); fitPop();
   if (view === "camp" && solved && !render.solved) showLionTalk(); render.solved = view === "camp" && solved; // とけた ときも ほめる ふきだしと「つぎの もんだい」が 見えるように
   const ins = [...document.querySelectorAll(".qcard input:not([disabled])")], first = ins.find((e) => !e.value) || ins[0]; if (first && !solved && intro < 0) first.focus({ preventScroll: true });
 }
