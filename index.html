@@ -108,6 +108,7 @@ body:has(.modal:not([hidden])) .toast.rare{top:auto!important;bottom:24px} /* �
 }
 .forest .daily-entry{position:absolute;left:24px;top:24px;max-width:240px;z-index:1;background:var(--white);text-align:left;padding:8px 16px}
 .daily-entry span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.daily-entry:disabled{opacity:1;background:var(--paper);border-style:dashed;box-shadow:none;transform:none}.daily-entry:disabled span{color:var(--ink)} /* きょうの 1問を といた あとの「また あした！」が、うすく（0.45）なって 森の 絵に とけ、下の 小さい 字が ほとんど 読めなかった */
 @media(max-width:820px){.forest .daily-entry{position:static;max-width:none;align-self:stretch;width:calc(100% - 32px);box-sizing:border-box;margin:0 16px}} /* 前は 画面の はしまで のびて、ふきだしと はばが そろって いなかった */
 
 /* らいおんの 会話（森・山・キャンプで つかう） */
