@@ -460,6 +460,7 @@ main .panel:has(.tray) .shop:not(:has(button)){display:block;min-height:0;height
 /* ================= 問題（先生チェックは まだ） ================= */
 const PLACES = ["一", "十", "百", "千", "一万", "十万"];
 const MNAME = { half: "四捨五入", up: "切り上げ", down: "切り捨て" };
+const MDO = { half: "四捨五入して", up: "切り上げて", down: "切り捨てて" }; // 「切り上げして」「切り捨てして」に なって いた
 const MTO = { half: "四捨五入すると", up: "切り上げると", down: "切り捨てると" };
 const CAMPS = [
   { name: "位の なまえ", mat: "donguri", qs: [{ n: 58372, p: 3 }, { n: 64915, p: 4 }, { n: 37208, p: 2 }, { n: 91546, p: 1 }, { n: 250813, p: 5 }, { n: 473062, p: 4 }] },
@@ -504,7 +505,7 @@ const F_CAMPS = [
   { name: "ひき算", mat: "konomi", qs: [{ x: [3, 0], y: [0, 2], d: 3 }, { x: [2, 1], y: [0, 5], d: 7 }, { x: [3, 3], y: [0, 7], d: 8 }, { x: [4, 0], y: [1, 2], d: 5 }, { x: [2, 1], y: [0, 3], d: 4 }, { x: [3, 2], y: [1, 5], d: 6 }] },
 ];
 const F_INTRO = [
-  [["hana", "happy", "分数の 森へ ようこそ！"], ["niji", "normal", "1を 同じ 大きさに 分けた 1つ分を 「分の1」と いうよ。1を 4つに 分けたら 1つ分は 4分の1。"], ["hana", "idea", "下の テープを タップすると、0から ぬれるよ。↑の ところまで ぬってみよう！"]],
+  [["hana", "happy", "分数の 森へ ようこそ！"], ["niji", "normal", "1を 同じ 大きさに 分けた 1つ分を 「□分の1」と いうよ。1を 4つに 分けたら 1つ分は 4分の1。"], ["hana", "idea", "下の テープを タップすると、0から ぬれるよ。↑の ところまで ぬってみよう！"]],
   [["niji", "normal", "分子が 分母と 同じか 大きい 分数を 仮分数、整数と 分数を あわせた 分数を 帯分数と いうよ。"], ["hana", "idea", "下の テープで 「1に まとめる」「1を ばらす」を ためしてみて！"]],
   [["hana", "happy", "テープを 折ると、分け方は かわるのに、ぬった ところの 長さは かわらないんだって！"], ["niji", "normal", "下の 「折る」を おしてみよう。ぬった ところの 数は どう かわるかな？"]],
   [["niji", "normal", "分数の たし算は、1/□ が いくつ分 あるかを たすよ。"], ["hana", "idea", "下の 「つなぐ」で 2本の テープを つないでみよう。はみ出した ところは 「1に まとめる」！"]],
@@ -1109,7 +1110,7 @@ function camp4(q) {
   const u = 10000;
   if (!nl) { nlInit(q.m, q.T, u, q.T - u); X.found = []; }
   const lvl = Math.min(miss, 3); nl.mark = lvl >= 2; nl.zone = lvl >= 3 || solved;
-  const card = `<h3 class="k">${MNAME[q.m]}して 一万の位までの がい数に したとき、${q.T} に なる 数を ${FIND}つ 見つけよう。</h3>
+  const card = `<h3 class="k">${MDO[q.m]} 一万の位までの がい数に したとき、${q.T} に なる 数を ${FIND}つ 見つけよう。</h3>
     ${nlHTML(solved ? "" : "この 数で ためす")}
     <div class="found">${(X.found || []).map((f) => `<span class="k">${f}</span>`).join("")}</div>`;
   let s;
@@ -1139,7 +1140,7 @@ function camp5(q) {
   if (!nl) nlInit(q.m, q.T, u, q.m === "up" ? q.T - u : q.m === "down" ? q.T + u : q.T);
   nl.zone = lvl >= 3 || solved; nl.mark = lvl >= 2;
   const val = (k) => X.val && X.val[k] != null ? X.val[k] : "";
-  const card = `<h3 class="k">${MNAME[q.m]}して、${toPlace(u)}の位までの がい数に したとき、${q.T} に なる 整数の はんいを 答えよう。</h3>
+  const card = `<h3 class="k">${MDO[q.m]}、${toPlace(u)}の位までの がい数に したとき、${q.T} に なる 整数の はんいを 答えよう。</h3>
     <div class="ansrow">${solved ? `<span class="k" style="font-size:28px"><span class="pair">${Lo} 以上</span>　<span class="pair">${Hi} 以下</span></span>`
       : `<span class="pair"><input id="lo" inputmode="numeric" autocomplete="off" aria-label="以上の数" value="${val("lo")}"><span class="k">以上</span></span>
          <span class="pair"><input id="hi" inputmode="numeric" autocomplete="off" aria-label="以下の数" value="${val("hi")}" onkeydown="if(event.key==='Enter')c5Check()"><span class="k">以下</span></span>
