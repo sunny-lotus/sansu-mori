@@ -668,7 +668,7 @@ function load() {
   return b;
 }
 // 前の きろくに ない 材料や 場所を おぎなう
-function fixProg(p) { p.mats = Object.assign({ donguri: 0, maki: 0, tane: 0, ishi: 0, konomi: 0, hanabira: 0 }, p.mats); p.area = Object.assign({ menseki: [false, false, false, false, false], bunsu: [false, false, false, false, false], kawari: [false, false, false, false, false] }, p.area); p.rare = Object.assign({ kira: 0, shinju: 0, kinnomi: 0, nijibira: 0 }, p.rare); p.col = p.col || {}; p.at = p.at && typeof p.at === "object" ? p.at : {}; p.daily = validDailyDate(p.daily) ? p.daily : ""; return p; }
+function fixProg(p) { p.mats = Object.assign({ donguri: 0, maki: 0, tane: 0, ishi: 0, konomi: 0, hanabira: 0 }, p.mats); p.area = Object.assign({ menseki: [false, false, false, false, false], bunsu: [false, false, false, false, false], kawari: [false, false, false, false, false] }, p.area); p.rare = Object.assign({ kira: 0, shinju: 0, kinnomi: 0, nijibira: 0 }, p.rare); p.col = p.col || {}; p.at = p.at && typeof p.at === "object" ? p.at : {}; p.again = p.again && typeof p.again === "object" ? p.again : {}; p.daily = validDailyDate(p.daily) ? p.daily : ""; return p; }
 let prog = fixProg(load());
 function save() { try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) {} }
 // 学ぶ 場所。がい数の 森の きろくは 前と 同じ prog.cleared、ほかは prog.area に のこす
@@ -739,7 +739,7 @@ const L = (k, m) => `<span class="lion">${Lions.svg(k, m)}</span>`;
 let dailySession = null;
 const go = (v) => { kHush();
   // とけた あと「◀」で もどっても、「つぎへ」と 同じように 材料を わたす（さいごの 問題なら クリアの まどを 出す）
-  if (view === "camp" && solved) { if (dailySession || qi === A().camps[ci].qs.length - 1) { nextQ(); return; } solved = false; setAt(qi + 1); gain(A().camps[ci].mat, 1); const rare = RARES.find((r) => r.area === area); if (rare && Math.random() < RARE_RATE) setTimeout(() => gainRare(rare.key), 700); }
+  if (view === "camp" && solved) { if (dailySession || qi === A().camps[ci].qs.length - 1) { nextQ(); return; } solved = false; noteAgain(); setAt(qi + 1); gain(A().camps[ci].mat, 1); const rare = RARES.find((r) => r.area === area); if (rare && Math.random() < RARE_RATE) setTimeout(() => gainRare(rare.key), 700); }
   if (dailySession) { dailySession = null; solved = false; } view = v; if (v !== "site") room = "site"; render(); window.scrollTo(0, 0);
   // スマホを よこに した とき（高さが ひくい）、地図の キャンプが 画面の 下に かくれて いたので、つぎの キャンプまで 見せる
   if (v === "map" && innerHeight < 500) { const c = document.querySelector(".mapwrap .camp.now") || document.querySelector(".mapwrap .camp"); if (c) { const r = c.getBoundingClientRect(); if (r.bottom > innerHeight - 8) window.scrollTo(0, r.top + r.height / 2 - innerHeight / 2); } } };
@@ -747,6 +747,8 @@ const go = (v) => { kHush();
 let cont = false; // つづきから 入った ときだけ「1問目から」の ボタンを 出す
 function atOf(i) { const n = prog.at[area + i]; return Number.isInteger(n) && n > 0 && n < A().camps[i].qs.length ? n : 0; }
 function setAt(n) { if (n > 0) prog.at[area + ci] = n; else delete prog.at[area + ci]; save(); }
+// まちがえたり ヒントを 見たり した 問題を おぼえておき、「きょうの 1問」で 先に 出す。1回で とけたら けす。この端末だけ（子どもには 見せない。QR には 入れない）
+function noteAgain() { const k = area + ci + "-" + qi; if (miss > 0) prog.again[k] = 1; else delete prog.again[k]; }
 function startCamp(i, first) { loadVoice().catch(() => {}); dailySession = null; view = "camp"; ci = i; if (first) setAt(0); qi = atOf(i); cont = qi > 0; newQ(); intro = cont ? -1 : 0; render(); window.scrollTo(0, 0); }
 function newQ() { kHush(); miss = 0; solved = false; last = null; X = {}; nl = null; mini = null; m3Drag = false; }
 function matsHTML(bump) { return `<div class="mats" id="mats">${MATS.map((m) => `<span class="mat ${bump === m.key ? "bump" : ""}" title="${m.name}"><img src="${m.img}" alt="${m.name}">${prog.mats[m.key]}</span>`).join("")}${RARES.filter((r) => prog.rare[r.key] > 0).map((r) => `<span class="mat rare ${bump === r.key ? "bump" : ""}" title="${r.name}"><img src="${r.img}" alt="${r.name}">${prog.rare[r.key]}</span>`).join("")}</div>`; }
@@ -805,7 +807,8 @@ function startDaily() {
   prog = fixProg(load());
   const choices = dailyChoices();
   if (!choices.length || prog.daily === localDay()) { render(); return; }
-  dailySession = choices[Math.floor(Math.random() * choices.length)];
+  const again = choices.filter((c) => prog.again[c.area + c.camp + "-" + c.question]), from = again.length ? again : choices;
+  dailySession = from[Math.floor(Math.random() * from.length)];
   area = dailySession.area; ci = dailySession.camp; qi = dailySession.question;
   view = "camp"; room = "site"; newQ(); intro = 0; render(); window.scrollTo(0, 0);
 }
@@ -821,7 +824,7 @@ function finishDaily() {
   const material = AREAS[session.area].camps[session.camp].mat;
   const rare = RARES.find(r => r.area === session.area);
   // Record the day and both rewards in one save, before accepting more input.
-  prog.daily = localDay();
+  prog.daily = localDay(); noteAgain();
   prog.mats[material]++;
   prog.rare[rare.key]++;
   save();
@@ -973,6 +976,7 @@ function nextQ() {
   if (!solved) return; solved = false; cont = false;
   if (document.activeElement) document.activeElement.blur();
   if (dailySession) { finishDaily(); return; }
+  noteAgain();
   // 1問 おわるごとに 材料を もらえる（まちがえても、ヒントを つかっても もらえる）
   gain(A().camps[ci].mat, 1);
   // きちょうな 素材は ときどき 出る。キャンプを はじめて クリアした ときは かならず 1こ
