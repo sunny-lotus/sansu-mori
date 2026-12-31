@@ -273,6 +273,8 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 @media(max-width:820px){.kflog:not(:has(td:nth-child(4))) th{font-size:16px}.kflog:not(:has(td:nth-child(4))) td{font-size:20px;min-width:44px}} /* 自分で ためす 表は、はじめは 1〜2れつしか なく 横が あいて いるのに、見出しが 13px で 小さく つまって いた。れつが 少ない うちは ふつうの 大きさに */
 @media(max-width:360px){.ktbl td{min-width:22px;padding:0 1px}.ktbl td input{width:22px}.ktbl th{padding:0 2px}.ktbl td.dots{min-width:12px}} /* 320px で、変わり方の キャンプ5の 表（…30 まで ある）が 横に はみ出して、スクロールしないと 見えなかった */
 .tool{margin-top:16px;padding-top:16px;border-top:2px dashed var(--line)}
+/* 同じ 低い 画面で、まだ 下が 切れる 問題（変わり方の 花だん・階だん、面積の キャンプ3 など）が あった。問題文を 20px に、答えの らんを 表の 右に ならべる */
+@media (min-width:821px) and (max-height:700px){.qcard h3{font-size:20px}.qcard .ktblbox:has(+ .ansrow){float:left;margin:0 24px 8px 0}.qcard .ktblbox + .ansrow{padding-top:32px}.qcard .ktblbox + .ansrow input{width:4em}.qcard .tool{clear:both}main:has(.qcard){padding-top:8px;padding-bottom:8px}body:has(.qcard) header.bar{padding-top:0;padding-bottom:0}}
 @media (min-width:821px) and (max-height:700px){.qcard{padding:16px 24px}.qcard h3{margin-bottom:8px}.tool{margin-top:8px;padding-top:8px}} /* Chromebook の ブラウザ（高さ 650px ほど）で、分数の テープなどが 画面の 下に 切れて いた */
 .tool h4{margin:0 0 8px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tool h4 button{font-size:13px;padding:2px 12px;border-radius:999px}
