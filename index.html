@@ -278,6 +278,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 @media (min-width:821px) and (max-height:700px){.qcard{padding:16px 24px}.qcard h3{margin-bottom:8px}.tool{margin-top:8px;padding-top:8px}} /* Chromebook の ブラウザ（高さ 650px ほど）で、分数の テープなどが 画面の 下に 切れて いた */
 .tool h4{margin:0 0 8px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tool h4 button{font-size:13px;padding:2px 12px;border-radius:999px}
+.methods:has(rt){align-items:end} /* 「切り上げ」だけ ふりがなが なく、らんが 上に ずれて いた */
 .tool h4 button:has(rt){padding-top:8px;padding-bottom:2px;line-height:1.2} /* 「まわりに 番号」「1回 切る」など ふりがなの ある ボタンで、ふりがなが ボタンの 上の 線に かさなって いた */
 @media (pointer:coarse),(max-width:600px){.tool h4 button{min-height:40px;padding:4px 16px;font-size:16px}header.bar .link,.ctl button,.side .more{min-height:40px}} /* スマホや タッチでは「折る」「もとに もどす」などが 30px ほどで、指で おしにくかった。上の帯の QR・まなびひろばへ、「もんだいを きく」「らいおんの 話を きく」「とばす」「つぎへ」「もっと ヒント」も 40px に */
 .nl{width:100%;height:auto;display:block;touch-action:none;cursor:pointer}
@@ -1770,28 +1771,30 @@ function vFree() {
 // 読みは、花畑に 出てくる ことばを 1つずつ 見て 手で 書いた。［漢字, 読み, あとに つづく字］。ことばを 足したら、ここにも 足す
 let kFuri = true; try { kFuri = localStorage.getItem("sansu-mori-furigana") !== "off"; } catch (e) {}
 const K_YOMI = `正三角形:せいさんかくけい 三角形:さんかくけい 正方形:せいほうけい 花畑:はなばたけ 花+だん:か 花:はな 回数:かいすう 本数:ほんすう 番号:ばんごう 計算:けいさん 反対:はんたい 片方:かたほう 自分:じぶん 問題:もんだい 道具:どうぐ 一度:いちど 正方形:せいほうけい 算:ざん 上:うえ 読:よ 教:おし 書:か 新:あたら 来:こ 多:おお 少:すく 指:ゆび 広:ひろ 外:そと 中:なか 気+づ:き 気:き 目:め 左:ひだり 何倍:なんばい 何本:なんぼん 何回:なんかい 何才:なんさい 何:なん 数+え:かぞ 数:かず 変:か 方:かた 表:ひょう 切:き 答:こた 入+っ:はい 入+る:はい 入:い 下:した 図:ず 作:つく 番:ばん 赤:あか 青:あお 分+け:わ 分:ぶん 色:いろ 横:よこ 長:なが 階:かい 式:しき 弟:おとうと 兄:にい 年:ねん 才:さい 回:かい 倍:ばい 見:み 左:ひだり 右:みぎ 行:ぎょう 小:ちい 大:おお 知:し 同:おな 合:あ 考:かんが 出+せ:だ 出+し:だ 出:で 前:まえ 調:しら 線:せん 光:ひか 先:さき 決:き 思:おも 問:もん`.split(" ").map((w) => { const [a, y] = w.split(":"), [k, n] = a.split("+"); return [k, y, n || ""]; });
+// ほかの 3つの 場所（がい数・面積・分数）は、4年生より 上の 字や 算数の ことばだけに つける（ぜんぶに つけると 図が 画面の 下に 切れる）
+const K_YOMI2 = `四捨五入:ししゃごにゅう 仮分数:かぶんすう 帯分数:たいぶんすう 数直線:すうちょくせん 正方形:せいほうけい 長方形:ちょうほうけい 平方:へいほう 面積:めんせき 整数:せいすう 分子:ぶんし 分母:ぶんぼ 等分:とうぶん 等+し:ひと 以上:いじょう 以下:いか 矢印:やじるし 位:くらい 捨+て:す 折+る:お 折+っ:お 折+ろ:お 折+り:お`.split(" ").map((w) => { const [a, y] = w.split(":"), [k, n] = a.split("+"); return [k, y, n || ""]; });
 const kHon = (d) => ("1680".includes(d) ? "ぽん" : d === "3" ? "ぼん" : "ほん");
 function kYomi(t) {
   let o = "";
   for (let i = 0; i < t.length;) {
-    if (t.startsWith("2人", i)) { o += "<ruby>2人<rt>ふたり</rt></ruby>"; i += 2; continue; }
-    const w = K_YOMI.find(([k, , n]) => t.startsWith(k + n, i));
+    if (area === "kawari" && t.startsWith("2人", i)) { o += "<ruby>2人<rt>ふたり</rt></ruby>"; i += 2; continue; }
+    const w = (area === "kawari" ? K_YOMI : K_YOMI2).find(([k, , n]) => t.startsWith(k + n, i));
     if (w) { o += `<ruby>${w[0]}<rt>${w[1]}</rt></ruby>`; i += w[0].length; continue; }
     if (t[i] === "辺") { o += `<ruby>辺<rt>${t[i - 1] === "1" ? "ぺん" : "へん"}</rt></ruby>`; i++; continue; }
-    if (t[i] === "本") { o += `<ruby>本<rt>${kHon(t[i - 1] || "")}</rt></ruby>`; i++; continue; }
+    if (area === "kawari" && t[i] === "本") { o += `<ruby>本<rt>${kHon(t[i - 1] || "")}</rt></ruby>`; i++; continue; }
     o += t[i++];
   }
   return o;
 }
 // 文字の ところだけに つける（図の 中と、タグの 中は さわらない）。文節の とちゅうで 改行しない
 function kRuby(h) {
-  if (area !== "kawari" || !kFuri) return h;
+  if (!kFuri) return h;
   return h.split(/(<svg[\s\S]*?<\/svg>)/).map((p) => p.startsWith("<svg") ? p : p.replace(/(<[^>]*>)|([^<]+)/g, (m, tag, t) => tag || t.replace(/[^\s、。]+[、。」！？]*/g, (w) => { const y = kYomi(w); return y === w ? w : `<span class="nb">${y}</span>`; }))).join("");
 }
 const kTalk = (lines) => lines.map(([a, b, t, c]) => [a, b, kRuby(t), c]);
-// 読み上げは どの 場所でも 使える（ふりがなは 花畑だけ）。問題は 問いの 文と、分数の 式
+// 読み上げは どの 場所でも 使える。問題は 問いの 文と、分数の 式
 const kQSel = () => area === "kawari" ? ".qcard h3, .kpick:not(.kfree) button" : ".qcard h3, .qcard .fbig";
-const kReadQ = () => `<span class="kread">${area === "kawari" ? `<button onclick="kFuriSet()">ふりがな ${kFuri ? "ON" : "OFF"}</button>` : ""}<button onclick="kSpeak(kQSel(),this)">もんだいを きく</button></span>`;
+const kReadQ = () => `<span class="kread"><button onclick="kFuriSet()">ふりがな ${kFuri ? "ON" : "OFF"}</button><button onclick="kSpeak(kQSel(),this)">もんだいを きく</button></span>`;
 const kReadHint = () => `<span class="kread"><button onclick="kSpeak('.side .bub',this)">らいおんの 話を きく</button></span>`;
 function kFuriSet() { kFuri = !kFuri; try { localStorage.setItem("sansu-mori-furigana", kFuri ? "on" : "off"); } catch (e) {} render(); }
 let kTalking = null;
