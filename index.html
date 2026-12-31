@@ -32,7 +32,7 @@ button:disabled:hover{transform:none;box-shadow:none}
 .lion{display:block}
 .lion img{display:block;height:100%;width:auto}
 header.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:56px;height:auto;padding:8px 24px;background:rgba(251,247,240,.92);border-bottom:2px solid var(--line);position:relative;z-index:2}
-header.bar h1{margin:0;font-size:20px;white-space:nowrap}
+header.bar h1{margin:0;font-size:20px;white-space:nowrap}header.bar h1:has(rt){line-height:1.2;padding-top:8px}.camps button:has(rt){line-height:1.2}
 header.bar .back{border:none;background:none;padding:8px 0;font-weight:700}
 header.bar .back:hover{transform:none;box-shadow:none}
 header.bar .sp{flex:1}
@@ -137,6 +137,7 @@ body:has(.modal:not([hidden])) .toast.rare{top:auto!important;bottom:24px} /* �
   .mapwrap .guide .camps{margin-top:8px!important;gap:4px}
   .mapwrap .guide .camps button{padding:4px 16px} main:has(.mapwrap){padding-bottom:8px} /* 変わり方・がい数の 地図は ふきだしが 5行で、7px だけ スクロールが 出て いた */
   .mapwrap .guide .talk .lion{height:56px}
+  .mapwrap .guide{margin-top:-80px} /* 右上の 空いた ところから 始める（「つづき 3問目」や ふりがなで 一覧が のびても、下が 切れない） */
 }
 .camp{cursor:pointer}
 .camp .pic{transition:transform .18s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center bottom}
@@ -151,8 +152,8 @@ body:has(.modal:not([hidden])) .toast.rare{top:auto!important;bottom:24px} /* �
 .done .num{background:var(--theme);color:var(--white)}
 .now .num{background:var(--now)}
 .title{display:flex;align-items:baseline;gap:16px;margin:0 0 8px}
-.title h2{margin:0;font-size:28px;text-shadow:0 0 6px #fff}
-.title span{color:var(--mute);text-shadow:0 0 6px #fff}
+.title h2{margin:0;word-break:keep-all;font-size:28px;text-shadow:0 0 6px #fff}
+.title span{white-space:nowrap;color:var(--mute);text-shadow:0 0 6px #fff}
 .forestbg .title{background:rgba(251,247,240,.92);border-radius:14px;padding:8px 16px;width:fit-content}.forestbg .title span{color:var(--ink)} /* 地図の 上では 木の 絵に かさなって「キャンプ 5／5」が 読めなかった（わくは つけず、紙の 色の 下じきだけ） */
 
 /* ---------- キャンプの中 ---------- */
@@ -274,7 +275,7 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 @media(max-width:360px){.ktbl td{min-width:22px;padding:0 1px}.ktbl td input{width:22px}.ktbl th{padding:0 2px}.ktbl td.dots{min-width:12px}} /* 320px で、変わり方の キャンプ5の 表（…30 まで ある）が 横に はみ出して、スクロールしないと 見えなかった */
 .tool{margin-top:16px;padding-top:16px;border-top:2px dashed var(--line)}
 /* 同じ 低い 画面で、まだ 下が 切れる 問題（変わり方の 花だん・階だん、面積の キャンプ3 など）が あった。問題文を 20px に、答えの らんを 表の 右に ならべる */
-@media (min-width:821px) and (max-height:700px){.qcard h3{font-size:20px}.qcard .ktblbox:has(+ .ansrow){float:left;margin:0 24px 8px 0}.qcard .ktblbox + .ansrow{padding-top:32px}.qcard .ktblbox + .ansrow input{width:4em}.qcard .tool{clear:both}main:has(.qcard){padding-top:8px;padding-bottom:8px}body:has(.qcard) header.bar{padding-top:0;padding-bottom:0}}
+@media (min-width:821px) and (max-height:700px){.qcard h3{font-size:20px}.qcard .ktblbox:has(+ .ansrow){float:left;margin:0 24px 8px 0}.qcard .ktblbox + .ansrow{padding-top:32px}.qcard .ktblbox + .ansrow input{width:4em}.qcard .tool{clear:both}main:has(.qcard){padding-top:8px;padding-bottom:8px}body:has(.qcard) header.bar{padding-top:0;padding-bottom:0}body:has(.qcard) header.bar h1:has(rt){padding-top:0}}
 @media (min-width:821px) and (max-height:700px){.qcard{padding:16px 24px}.qcard h3{margin-bottom:8px}.tool{margin-top:8px;padding-top:8px}} /* Chromebook の ブラウザ（高さ 650px ほど）で、分数の テープなどが 画面の 下に 切れて いた */
 .tool h4{margin:0 0 8px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tool h4 button{font-size:13px;padding:2px 12px;border-radius:999px}
@@ -852,7 +853,7 @@ function vMap() {
   const done = clr().filter(Boolean).length;
   const msg = done === 5 ? [["hana", "happy", `${a.end}に ついたね！ 何回でも 来て いいよ。`]]
     : [["hana", "happy", done ? `キャンプ${done}まで 来たね。つぎは キャンプ${nowCamp() + 1}。` : `${a.name}へ ようこそ！`], ["niji", "normal", "キャンプで 何回でも 休んで いいよ。まちがえても、ぼくたちが すぐ 横に いるからね。"]];
-  return `<header class="bar"><button class="back" onclick="go('forest')">◀ 森へ</button><h1 class="k">${a.name}</h1><span class="sp"></span>${matsHTML()}</header>
+  return `<header class="bar"><button class="back" onclick="go('forest')">◀ 森へ</button><h1 class="k">${kRuby(a.name)}</h1><span class="sp"></span>${matsHTML()}</header>
     <main><div class="title"><h2 class="k">${a.name}</h2><span>キャンプ ${done}／5</span></div>
     <div class="mapwrap">
       <svg class="map" viewBox="0 0 860 560" aria-label="${a.name}の 地図">
@@ -862,7 +863,7 @@ function vMap() {
         ${pts.map(([x, y], i) => campSVG(i, x, y, [true, false, true, false, false][i])).join("")}
       </svg>
       <aside class="guide">${talkHTML(msg)}
-        <div class="camps" style="margin-top:16px">${a.camps.map((c, i) => `<button class="${stateOf(i)}" onclick="startCamp(${i})"><span class="num">${i + 1}</span><span class="k">${c.name}</span>${atOf(i) ? `<span class="at">つづき ${atOf(i) + 1}問目</span>` : ""}</button>`).join("")}${kFreeOK() ? `<button onclick="startFree()"><span class="num">？</span><span class="k">自分で 数を 決めて ためす</span></button>` : ""}</div>
+        <div class="camps" style="margin-top:16px">${a.camps.map((c, i) => `<button class="${stateOf(i)}" onclick="startCamp(${i})"><span class="num">${i + 1}</span><span class="k">${kRuby(c.name)}</span>${atOf(i) ? `<span class="at">つづき ${atOf(i) + 1}問目</span>` : ""}</button>`).join("")}${kFreeOK() ? `<button onclick="startFree()"><span class="num">？</span><span class="k">${kRuby("自分で 数を 決めて ためす")}</span></button>` : ""}</div>
       </aside></div></main>`;
 }
 
@@ -926,7 +927,7 @@ function moveNL(e) { const svg = $("nlsvg"); if (!svg) return; const x = svgX(sv
 function vCamp() {
   const c = A().camps[ci], q = c.qs[qi], body = A().fns[ci](q), kw = area === "kawari";
   const stepIndex = dailySession ? 0 : qi;
-  return `<header class="bar"><button class="back" onclick="go('${dailySession ? "forest" : "map"}')">◀ ${dailySession ? "森へ" : A().name}</button><h1 class="k">${dailySession ? "きょうの 1問" : "キャンプ" + (ci + 1)}　${c.name}</h1><span class="sp"></span>${matsHTML()}</header>
+  return `<header class="bar"><button class="back" onclick="go('${dailySession ? "forest" : "map"}')">◀ ${dailySession ? "森へ" : A().name}</button><h1 class="k">${dailySession ? "きょうの 1問" : "キャンプ" + (ci + 1)}　${kRuby(c.name)}</h1><span class="sp"></span>${matsHTML()}</header>
   <main><div class="campv${kw ? " kw" + (kFuri ? " furi" : "") : ""}">
     <section class="qcard">
       <div class="step">${(dailySession ? [q] : c.qs).map((_, i) => `<i class="${i < stepIndex || (i === stepIndex && solved) ? "ok" : i === stepIndex ? "cur" : ""}"></i>`).join("")} もんだい ${dailySession ? "1／1" : (qi + 1) + "／" + c.qs.length}${kReadQ()}</div>
@@ -1762,7 +1763,7 @@ function vFree() {
     : m === 1 ? [say("niji", "idea", s.rule, 1)]
     : m === 2 ? [say("niji", "idea", `式に すると ${s.eq}。`, 1), say("hana", "happy", s.fx(x) + "計算して、入れてみよう！", 1)]
     : [say("niji", "idea", `いっしょに たしかめよう。答えは ${s.f(x)}${s.y[1]} だよ。`, 1), say("hana", "happy", "同じ 数を 入れて、先へ すすもう！", 1)];
-  return `<header class="bar"><button class="back" onclick="go('map')">◀ ${A().name}</button><h1 class="k">自分で 数を 決めて ためす</h1><span class="sp"></span>${matsHTML()}</header>
+  return `<header class="bar"><button class="back" onclick="go('map')">◀ ${A().name}</button><h1 class="k">${kRuby("自分で 数を 決めて ためす")}</h1><span class="sp"></span>${matsHTML()}</header>
   <main><div class="campv kw${kFuri ? " furi" : ""}"><section class="qcard"><div class="step">${kReadQ()}</div>${kRuby(card)}</section>
   <aside class="side">${talkHTML(kTalk(t))}${kReadHint()}${x !== null && m < 3 ? `<button class="more" onclick="KF.miss++;render()">もっと ヒント</button>` : ""}</aside></div></main>`;
 }
