@@ -1304,10 +1304,10 @@ function m4(q) {
   const extra = (ox, oy, s) => {
     let t = atxt(ox + W * s / 2, oy + H * s + 28, `${W}${u}`) + atxt(ox - 12, oy + H * s / 2 + 6, `${H}${u}`, "end");
     if (L) t += atxt(ox + (W - cw) * s / 2, oy - 12, `${W - cw}${u}`) + (cut === "sub" ? atxt(ox + (W - cw / 2) * s, oy + ch * s + 22, `${cw}${u}`) + atxt(ox + (W - cw) * s - 8, oy + ch * s / 2 + 6, `${ch}${u}`, "end") /* 「ひく」の ときは 赤い ところに 式が 入るので、長さは 青い がわに（スマホで「3cm」と「3×2＝6」が 重なって いた） */ : atxt(ox + W * s - 4, oy + ch * s - 8, `${cw}${u}`, "end") + atxt(ox + (W - cw) * s + 6, oy + Math.min(ch * s / 2 + 6, 18), `${ch}${u}`, "start")) /* へこみの 2つの 長さが 重ならないよう、たては 上、よこは 右に よせる */ + atxt(ox + W * s + 8, oy + (ch + (H - ch) / 2) * s + 6, `${H - ch}${u}`, "start");
-    const part = (x0, y0, w, h, c) => `<text x="${ox + (x0 + w / 2) * s}" y="${oy + (y0 + h / 2) * s + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="${c}" font-family="BIZ UDPGothic" pointer-events="none" paint-order="stroke" stroke="#fff" stroke-width="4" class="fit2" data-w="${w * s}">${w}×${h}＝${w * h}</text>`;
+    const part = (x0, y0, w, h, c) => `<text x="${ox + (x0 + w / 2) * s}" y="${oy + (y0 + h / 2) * s + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="${c}" font-family="BIZ UDPGothic" pointer-events="none" paint-order="stroke" stroke="#fff" stroke-width="4" class="fit2" data-w="${w * s}">${h}×${w}＝${w * h}</text>`; // キャンプ2で ならった「たて × よこ」の じゅん（前は よこ × たて だった）
     if (cut === "v") t += `<path d="M${ox + (W - cw) * s} ${oy + ch * s}V${oy + H * s}" stroke="#d9483b" stroke-width="3" stroke-dasharray="8 6"/>` + part(0, 0, W - cw, H, "#2b2118") + part(W - cw, ch, cw, H - ch, "#2b2118");
     if (cut === "h") t += `<path d="M${ox} ${oy + ch * s}H${ox + (W - cw) * s}" stroke="#d9483b" stroke-width="3" stroke-dasharray="8 6"/>` + part(0, 0, W - cw, ch, "#2b2118") + part(0, ch, W, H - ch, "#2b2118");
-    if (cut === "sub") t += `<rect x="${ox}" y="${oy}" width="${W * s}" height="${H * s}" fill="none" stroke="#d9483b" stroke-width="3" stroke-dasharray="8 6"/>` + part(W - cw, 0, cw, ch, "#d9483b") + `<text x="${ox + W * s / 2}" y="${oy + H * s - 14}" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2118" font-family="BIZ UDPGothic" paint-order="stroke" stroke="#fff" stroke-width="4">大きい 長方形 ${W}×${H}＝${W * H}</text>`;
+    if (cut === "sub") t += `<rect x="${ox}" y="${oy}" width="${W * s}" height="${H * s}" fill="none" stroke="#d9483b" stroke-width="3" stroke-dasharray="8 6"/>` + part(W - cw, 0, cw, ch, "#d9483b") + `<text x="${ox + W * s / 2}" y="${oy + H * s - 14}" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2118" font-family="BIZ UDPGothic" paint-order="stroke" stroke="#fff" stroke-width="4">大きい 長方形 ${H}×${W}＝${W * H}</text>`;
     return t;
   };
   const under = cut === "sub" ? (ox, oy, s) => `<rect x="${ox + (W - cw) * s}" y="${oy}" width="${cw * s}" height="${ch * s}" fill="#fbe1dd"/>` : null;
@@ -1326,7 +1326,7 @@ function m4(q) {
     : lvl === 2 ? [say("niji", "idea", `1${u2}の マスで 考えると、1だんに ${W}こ、${H}だん あるよ。`, 1), say("hana", "normal", "下の 「マスを 見る」を おしてみて！", 1)]
     : [say("niji", "idea", `${H} × ${W} ＝ ${W * H}。`, 1), say("hana", "happy", "入れてみよう！", 1)];
   else if (lvl === 1) s = [say("hana", "think", last === W * H ? "へこんで いる ところも 入れちゃったみたい。そこは ふくまないよ。" : last === a1 || last === a2 || last === (W - cw) * ch || last === W * (H - ch) ? "1つの 長方形だけ だね。のこりの 部分も たそう。" : "おしい！ 2つの 長方形に 分けて 考えよう。", 1), say("niji", "normal", "下の 「たてに 切る」を おしてみて。", 1)];
-  else if (lvl === 2) s = [say("niji", "idea", `たてに 切ると、${W - cw}×${H} と ${cw}×${H - ch} の 2つに なるよ。`, 1), say("hana", "normal", "それぞれの 面積を 出して、たそう！", 1)];
+  else if (lvl === 2) s = [say("niji", "idea", `たてに 切ると、${H}×${W - cw} と ${H - ch}×${cw} の 2つに なるよ。`, 1), say("hana", "normal", "それぞれの 面積を 出して、たそう！", 1)];
   else s = [say("niji", "idea", `${a1} ＋ ${a2} ＝ ${ans}。`, 1), say("hana", "happy", `大きい 長方形から ひいても、${W * H} − ${cw * ch} ＝ ${ans}。同じに なるね！`, 1)];
   return { card, tool, say: s };
 }
