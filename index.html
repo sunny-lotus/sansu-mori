@@ -1904,7 +1904,10 @@ function enterRoom(r) { room = r; campSel = null; campSay = null; render(); wind
 function vSite() {
   const sel = campSel ? itemOf(campSel) : null, its = roomItems();
   const notPlaced = its.filter((it) => lvOf(it.key) && !prog.pos[it.key]);
-  const first = room === "tent" ? ["hana", "happy", "テントの 中だよ！ 材料で ものを つくって、すきな 場所に おこう。"]
+  const allMade = its.every((it) => lvOf(it.key)); // ぜんぶ つくった あとも「ものを つくって」「家具を つくって」と 言いつづけて いた
+  const first = allMade && notPlaced.length ? ["hana", "happy", "ぜんぶ つくれたね！ 「おく」の 中から えらんで、すきな 場所に かざろう。"]
+    : allMade && room !== "site" ? ["niji", "happy", "すてきな へやに なったね！ おいた ものは、ドラッグで うごかせるよ。"]
+    : room === "tent" ? ["hana", "happy", "テントの 中だよ！ 材料で ものを つくって、すきな 場所に おこう。"]
     : room === "house" ? ["niji", "happy", "ぼくたちの 家へ ようこそ！ 家具を つくって かざろう。"]
     : Object.keys(prog.lv).length ? ["hana", "happy", "すてきな キャンプ場だね！ おいた ものは、ドラッグで うごかせるよ。"] : ["hana", "happy", "ここが きみの キャンプ場！ 材料を つかって ものを つくろう。"];
   const msg = campSay || first, door = sel && doorOf(sel.key);
