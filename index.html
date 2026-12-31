@@ -216,6 +216,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .fcol{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
 .fcol small{font-size:13px}
 .fnote{font-size:13px;margin:8px 0 0}
+.neednote{font-size:16px;font-weight:700;margin:8px 0 0;grid-column:1/-1;flex-basis:100%}.qcard input.need{border-color:var(--now);background:#fff7d6}
 .ftape{display:block;width:100%;max-width:640px;height:auto;touch-action:manipulation;user-select:none}
 .fline .ftape{max-width:680px}
 @media (max-width:600px),(max-width:900px) and (max-height:500px){.ftape text{font-size:var(--fs,28px)}.ftape text.cnt{font-size:18px}.ftape text.cnt.sm{font-size:13px}}  /* スマホの 幅で テープの 数字が 12px に ちぢんで いた。スマホを よこに した ときも 11px ほどに なって いた */
@@ -2256,7 +2257,31 @@ document.addEventListener('keydown', e => {
   const all = [...t.closest('.qcard').querySelectorAll('input')].filter(i => i.offsetParent && !i.disabled);
   const next = all.slice(all.indexOf(t) + 1).find(i => !i.value.trim());
   if (next) { e.preventDefault(); e.stopPropagation(); next.focus(); }
+  else if (needAns(t.closest('.qcard'))) { e.preventDefault(); e.stopPropagation(); }
 }, true);
+// 何も 入れずに「こたえる」を おしても 何も おきず、こわれたように 見えた（がい数の キャンプ3では まちがいに なって いた）。
+// 空の らんを 光らせて 知らせる。まちがいには 数えない。整数の らん（fw）は、分数が あれば 空でも よい
+function needAns(card) {
+  const ins = [...card.querySelectorAll('input')].filter(i => i.offsetParent && !i.disabled), has = i => num(i.value) !== null;
+  const fw = ins.find(i => i.id === 'fw'), rest = ins.filter(i => i !== fw);
+  let miss_ = rest.filter(i => !has(i));
+  if (fw && has(fw) && miss_.length === rest.length) miss_ = []; // 整数だけの 答え
+  if (!miss_.length) return false;
+  card.querySelectorAll('.neednote').forEach(n => n.remove());
+  miss_.forEach(i => i.classList.add('need'));
+  const rows = card.querySelectorAll('.ansrow'), n = document.createElement('p');
+  n.className = 'neednote k'; n.setAttribute('role', 'status'); n.textContent = '光って いる らんに 数を 入れてね。';
+  (rows[rows.length - 1] || miss_[0].closest('table') || miss_[0]).after(n); miss_[0].focus();
+  return true;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.qcard button'); if (!b || !/こたえる|ためす/.test(b.textContent)) return;
+  if (needAns(b.closest('.qcard'))) { e.preventDefault(); e.stopPropagation(); }
+}, true);
+document.addEventListener('input', e => {
+  const c = e.target.closest && e.target.closest('.qcard'); if (!c) return;
+  e.target.classList.remove('need'); if (!c.querySelector('input.need')) c.querySelectorAll('.neednote').forEach(n => n.remove());
+});
 // スマホの キーボードの 決定ボタンに、つぎの らんが あれば「次へ」、なければ「完了」と 出す
 document.addEventListener('focusin', e => {
   const t = e.target; if (!t.matches || !t.matches('.qcard input')) return;
