@@ -339,9 +339,9 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .shop .nm{font-weight:700;font-size:16px;line-height:1.3;overflow-wrap:normal} /* 「ツリーハウ／ス」「木の実の か／ざり」と ことばの とちゅうで 切れて いた（文節の すきまでだけ 改行） */
 .tray{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:559px){main .campsite .panel:has(.tray)>h2:has(+.shop),main .campsite .panel:has(.tray)>.shop{order:3}} /* スマホでは 作った ものの「おく」が つくる 一覧の ずっと 下で、ふきだしの「下の おく」が 画面に 見えなかった。おく を 先に */
-.tray .ti{display:flex;flex-direction:column;align-items:center;gap:4px;width:88px;padding:8px;touch-action:none;border:2px solid var(--ink);border-radius:var(--r);background:var(--white);cursor:grab}
+.tray .ti{display:flex;flex-direction:column;align-items:center;gap:4px;width:104px;padding:8px;touch-action:none;border:2px solid var(--ink);border-radius:var(--r);background:var(--white);cursor:grab}
 .tray .ti img{height:44px;width:auto;pointer-events:none}
-.tray .ti span{font-size:13px;font-weight:700}
+.tray .ti span{font-size:13px;font-weight:700;text-align:center;line-height:1.4} /* 「らいおんの／家」「ツリーハ／ウス」と おれて 左に よって いたので、箱を 88→104px に して 1行に。2行の 名前は まん中に */
 .ghost{position:fixed;pointer-events:none;z-index:30;transform:translate(-50%,-100%);opacity:.85}
 .ghost img{height:96px;width:auto}
 .note{font-size:13px;color:var(--mute);margin:0}
