@@ -250,6 +250,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .ktbl td input.ng{background:#fbe1dd}
 .kpick button.hit{outline:3px solid var(--now);outline-offset:2px}
 .ktbl td.hl{background:#ffe08a;outline:3px solid var(--now);outline-offset:-3px}
+.cont{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:16px}.cont button{font-size:13px;padding:4px 16px;border-radius:999px;min-height:40px}
+.camps .at{margin-left:auto;font-size:13px;white-space:nowrap}
 .kwhere{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .kwhere button{font-size:16px;padding:4px 12px}
 .kfree button.on{background:var(--now-soft)}
@@ -662,7 +664,7 @@ function load() {
   return b;
 }
 // 前の きろくに ない 材料や 場所を おぎなう
-function fixProg(p) { p.mats = Object.assign({ donguri: 0, maki: 0, tane: 0, ishi: 0, konomi: 0, hanabira: 0 }, p.mats); p.area = Object.assign({ menseki: [false, false, false, false, false], bunsu: [false, false, false, false, false], kawari: [false, false, false, false, false] }, p.area); p.rare = Object.assign({ kira: 0, shinju: 0, kinnomi: 0, nijibira: 0 }, p.rare); p.col = p.col || {}; p.daily = validDailyDate(p.daily) ? p.daily : ""; return p; }
+function fixProg(p) { p.mats = Object.assign({ donguri: 0, maki: 0, tane: 0, ishi: 0, konomi: 0, hanabira: 0 }, p.mats); p.area = Object.assign({ menseki: [false, false, false, false, false], bunsu: [false, false, false, false, false], kawari: [false, false, false, false, false] }, p.area); p.rare = Object.assign({ kira: 0, shinju: 0, kinnomi: 0, nijibira: 0 }, p.rare); p.col = p.col || {}; p.at = p.at && typeof p.at === "object" ? p.at : {}; p.daily = validDailyDate(p.daily) ? p.daily : ""; return p; }
 let prog = fixProg(load());
 function save() { try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) {} }
 // 学ぶ 場所。がい数の 森の きろくは 前と 同じ prog.cleared、ほかは prog.area に のこす
@@ -733,11 +735,15 @@ const L = (k, m) => `<span class="lion">${Lions.svg(k, m)}</span>`;
 let dailySession = null;
 const go = (v) => { kHush();
   // とけた あと「◀」で もどっても、「つぎへ」と 同じように 材料を わたす（さいごの 問題なら クリアの まどを 出す）
-  if (view === "camp" && solved) { if (dailySession || qi === A().camps[ci].qs.length - 1) { nextQ(); return; } solved = false; gain(A().camps[ci].mat, 1); const rare = RARES.find((r) => r.area === area); if (rare && Math.random() < RARE_RATE) setTimeout(() => gainRare(rare.key), 700); }
+  if (view === "camp" && solved) { if (dailySession || qi === A().camps[ci].qs.length - 1) { nextQ(); return; } solved = false; setAt(qi + 1); gain(A().camps[ci].mat, 1); const rare = RARES.find((r) => r.area === area); if (rare && Math.random() < RARE_RATE) setTimeout(() => gainRare(rare.key), 700); }
   if (dailySession) { dailySession = null; solved = false; } view = v; if (v !== "site") room = "site"; render(); window.scrollTo(0, 0);
   // スマホを よこに した とき（高さが ひくい）、地図の キャンプが 画面の 下に かくれて いたので、つぎの キャンプまで 見せる
   if (v === "map" && innerHeight < 500) { const c = document.querySelector(".mapwrap .camp.now") || document.querySelector(".mapwrap .camp"); if (c) { const r = c.getBoundingClientRect(); if (r.bottom > innerHeight - 8) window.scrollTo(0, r.top + r.height / 2 - innerHeight / 2); } } };
-function startCamp(i) { loadVoice().catch(() => {}); dailySession = null; view = "camp"; ci = i; qi = 0; newQ(); intro = 0; render(); window.scrollTo(0, 0); }
+// キャンプの とちゅうで やめても、つぎは つづきの もんだいから（前は いつも 1問目に もどって いた）。この端末だけに のこし、QR には 入れない
+let cont = false; // つづきから 入った ときだけ「1問目から」の ボタンを 出す
+function atOf(i) { const n = prog.at[area + i]; return Number.isInteger(n) && n > 0 && n < A().camps[i].qs.length ? n : 0; }
+function setAt(n) { if (n > 0) prog.at[area + ci] = n; else delete prog.at[area + ci]; save(); }
+function startCamp(i, first) { loadVoice().catch(() => {}); dailySession = null; view = "camp"; ci = i; if (first) setAt(0); qi = atOf(i); cont = qi > 0; newQ(); intro = cont ? -1 : 0; render(); window.scrollTo(0, 0); }
 function newQ() { kHush(); miss = 0; solved = false; last = null; X = {}; nl = null; mini = null; m3Drag = false; }
 function matsHTML(bump) { return `<div class="mats" id="mats">${MATS.map((m) => `<span class="mat ${bump === m.key ? "bump" : ""}" title="${m.name}"><img src="${m.img}" alt="${m.name}">${prog.mats[m.key]}</span>`).join("")}${RARES.filter((r) => prog.rare[r.key] > 0).map((r) => `<span class="mat rare ${bump === r.key ? "bump" : ""}" title="${r.name}"><img src="${r.img}" alt="${r.name}">${prog.rare[r.key]}</span>`).join("")}</div>`; }
 // 「1に まとめる」／を のように、」の あとの「を」だけが 次の 行に 切れて いた。ボタンの 名前などの 短い「」は、あとの「を」まで ひとまとまりに。「48 − 6 ＝ 42」の ような 式も、とちゅうで 切らない（見せる 文だけ。声の かぎは もとの 文の まま）
@@ -853,7 +859,7 @@ function vMap() {
         ${pts.map(([x, y], i) => campSVG(i, x, y, [true, false, true, false, false][i])).join("")}
       </svg>
       <aside class="guide">${talkHTML(msg)}
-        <div class="camps" style="margin-top:16px">${a.camps.map((c, i) => `<button class="${stateOf(i)}" onclick="startCamp(${i})"><span class="num">${i + 1}</span><span class="k">${c.name}</span></button>`).join("")}${kFreeOK() ? `<button onclick="startFree()"><span class="num">？</span><span class="k">自分で 数を 決めて ためす</span></button>` : ""}</div>
+        <div class="camps" style="margin-top:16px">${a.camps.map((c, i) => `<button class="${stateOf(i)}" onclick="startCamp(${i})"><span class="num">${i + 1}</span><span class="k">${c.name}</span>${atOf(i) ? `<span class="at">つづき ${atOf(i) + 1}問目</span>` : ""}</button>`).join("")}${kFreeOK() ? `<button onclick="startFree()"><span class="num">？</span><span class="k">自分で 数を 決めて ためす</span></button>` : ""}</div>
       </aside></div></main>`;
 }
 
@@ -936,7 +942,7 @@ function sideHTML(body) {
   return talkHTML(kTalk(lines), `<div class="ctl"><button onclick="intro=-1;render()">とばす</button><button class="dark" onclick="${more ? "intro++" : "intro=-1"};render()">${more ? "つぎへ ▶" : "はじめる ▶"}</button>${kReadHint()}</div>`);
   }
   const top = area === "kawari" ? 5 : 3, lvl = solved ? 0 : Math.min(miss, top); // 花畑は 5だん目で 答えを いっしょに たしかめる（かならず 進める）
-  return `${talkHTML(kTalk(body.say))}${kReadHint()}
+  return `${cont && !solved && !dailySession ? `<div class="cont"><span class="k">前の つづきから だよ。</span><button onclick="startCamp(ci,true)">1問目から</button></div>` : ""}${talkHTML(kTalk(body.say))}${kReadHint()}
     ${area === "kawari" && !solved && lvl < 4 && X.st && X.st.where ? `<div class="kwhere"><button class="k" onclick="kWhere('ask')">${kRuby("なにを きかれてるか")}</button><button class="k" onclick="kWhere('see')">${kRuby("図の 見方")}</button><button class="k" onclick="kWhere('calc')">${kRuby("計算")}</button></div>` : ""}
     ${solved ? `<button class="dark" onclick="nextQ()">${dailySession ? "きょうの 1問を おわる" : qi < A().camps[ci].qs.length - 1 ? "つぎの もんだい ▶" : "キャンプ クリア！"}</button>`
       : `<div class="lvl">ヒント ${Array.from({ length: top }, (_, i) => i + 1).map((i) => `<i class="${lvl >= i ? "on" : ""}"></i>`).join("")}</div>
@@ -960,17 +966,17 @@ function showLionTalk() {
 function nextQ() {
   intro = -1; // しょうかいを 読まずに 1問目を といても、2問目で また しょうかいが 出ないように
   // 2回おし・おしっぱなしで 材料が ふえないように（とけた 問題 1つに 1回だけ）
-  if (!solved) return; solved = false;
+  if (!solved) return; solved = false; cont = false;
   if (document.activeElement) document.activeElement.blur();
   if (dailySession) { finishDaily(); return; }
   // 1問 おわるごとに 材料を もらえる（まちがえても、ヒントを つかっても もらえる）
   gain(A().camps[ci].mat, 1);
   // きちょうな 素材は ときどき 出る。キャンプを はじめて クリアした ときは かならず 1こ
   const rare = RARES.find((r) => r.area === area), lucky = rare && Math.random() < RARE_RATE;
-  if (qi < A().camps[ci].qs.length - 1) { qi++; newQ(); render(); if (lucky) setTimeout(() => gainRare(rare.key), 700); return; }
+  if (qi < A().camps[ci].qs.length - 1) { qi++; setAt(qi); newQ(); render(); if (lucky) setTimeout(() => gainRare(rare.key), 700); return; }
   const first = !clr()[ci];
   if (rare && (first || lucky)) setTimeout(() => gainRare(rare.key), first ? 1800 : 900);
-  clr()[ci] = true; save(); forestSound.effect("clear");
+  clr()[ci] = true; setAt(0); forestSound.effect("clear");
   const bonus = A().camps[ci].mat; // あとで わたすので、いまの キャンプの 材料を おぼえておく
   if (first) setTimeout(() => gain(bonus, 2), 900);
   const top = ci === 4;
