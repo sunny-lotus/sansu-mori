@@ -342,6 +342,8 @@ rt{font-size:10px;line-height:1;font-weight:700;font-family:"BIZ UDPGothic",sans
 .tray .ti{display:flex;flex-direction:column;align-items:center;gap:4px;width:104px;padding:8px;touch-action:none;border:2px solid var(--ink);border-radius:var(--r);background:var(--white);cursor:grab}
 .tray .ti img{height:44px;width:auto;pointer-events:none}
 .tray .ti span{font-size:13px;font-weight:700;text-align:center;line-height:1.4} /* 「らいおんの／家」「ツリーハ／ウス」と おれて 左に よって いたので、箱を 88→104px に して 1行に。2行の 名前は まん中に */
+@media (max-width:359px){.tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tray .ti{width:auto;padding:8px 0}.tray .ti img{max-width:72px;object-fit:contain}} /* 320px の スマホでは 104px の 箱だと 2れつに なり、右が あいて たてに 長かった */
+main .panel:has(.tray) .shop:not(:has(button)){display:block;min-height:0;height:auto} /* ぜんぶ つくった あとも「つくる」の たなの 高さが のこり、「おく」が 画面の 下に 切れて いた */
 .ghost{position:fixed;pointer-events:none;z-index:30;transform:translate(-50%,-100%);opacity:.85}
 .ghost img{height:96px;width:auto}
 .note{font-size:13px;color:var(--mute);margin:0}
